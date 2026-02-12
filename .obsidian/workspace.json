@@ -94,7 +94,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "未命名.base",
+                "file": "USER.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -104,7 +104,7 @@
                 "unlinkedCollapsed": true
               },
               "icon": "links-coming-in",
-              "title": "未命名 的反向链接列表"
+              "title": "USER 的反向链接列表"
             }
           },
           {
@@ -169,8 +169,7 @@
       }
     ],
     "direction": "horizontal",
-    "width": 300,
-    "collapsed": true
+    "width": 300
   },
   "left-ribbon": {
     "hiddenItems": {
@@ -186,6 +185,8 @@
   },
   "active": "a30829e319d0b554",
   "lastOpenFiles": [
+    "gtd/011-Area/新闻/linuxdo/2026-02-07-国际新闻.md",
+    "USER.md",
     "TOOLS.md",
     "SOUL.md",
     "MEMORY.md",
@@ -211,9 +212,7 @@
     "memory/2026-02-09.md",
     "memory/2026-02-10.md",
     "memory/2026-02-08.md",
-    "memory/2026-02-07.md",
     "memory",
-    "gtd/011-Area/新闻/linuxdo/2026-02-12-国际新闻.md",
     "gtd/011-Area/新闻/linuxdo",
     "gtd/011-Area/新闻",
     "gtd/010-Project/_someday",
