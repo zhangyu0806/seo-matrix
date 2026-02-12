@@ -60,23 +60,35 @@
 ## 技术配置
 
 - Telegram已连接 (user ID: 8502006371)
-- 默认模型: zai/glm-5 (200k ctx)，从glm-4.7升级
-- glm-4.7无vision能力，glm-5可以看图片
-- 用户是 lite 套餐
+- 默认模型: 当前主要使用kiro模型（claude-opus-4-6-20260206支持vision）
+- glm-4.7无vision能力，不要用它处理图片
+- 用户是 lite 套餐，可能有模型使用限制
 - 配置路径: /root/.openclaw/openclaw.json
+- Brave Search API: BSA_hZA8YL1CBB6Qp4fSeeTTeXgG2dz（已配置）
 
 ## GTD文件系统
 
-workspace下建立了完整GTD系统（gtd/目录）：000-Task、010-Project、011-Area（新闻/财务/创造/关系/健康/学习）、012-Resource、020-OKR
+用户用Obsidian + obsidian-git管理workspace：
+- gtd/000-Task、010-Project（active/archive/_someday）、011-Area（新闻/财务/创造/关系/健康/学习）
+- gtd/012-Resource、020-OKR、030-Goal.md、040-Vision.md、050-Weekly-Review.md
+- 根目录：scripts/、聚念相关文档
 
-## Cron任务
+## Cron新闻抓取任务
 
-- linux.do AI热门帖子：每天4:40和14:00（北京时间）抓取
-- 输出可存到 gtd/011-Area/新闻/linuxdo/
+每天2次（4:40和14:00北京时间），使用RSS源抓取4类新闻：
+- 国内：新华网、人民网、央视新闻RSS
+- 国际：BBC、CNN、路透社RSS
+- AI：MIT Technology Review、VentureBeat AI RSS
+- linux.do：https://linux.do/tag/444-tag/444.rss
+- 输出路径：gtd/011-Area/新闻/{国内,国际,AI,linuxdo}/YYYY-MM-DD-*.md
+- Job ID: 8085ae63-aa54-4867-900c-b3b12e13aeb8
 
 ## 教训
 
-- glm-4.7看不到图片文字，不要瞎猜，直接承认让用户发文字
+- **确认能力再行动：** glm-4.7看不到图片，遇到图片内容直接承认并要求文字版，不要瞎猜
+- **用户本机修改优先：** Obsidian同步过来的结构比远程瞎猜可靠
+- **套餐限制：** lite套餐可能限制某些模型在isolated session的使用
+- **RSS > 搜索：** 新闻抓取用RSS更稳定，避免API key和反爬问题
 
 ---
 
