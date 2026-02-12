@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "gtd/011-Area/新闻/linuxdo/2026-02-12-AI新闻.md",
+                "file": "gtd/011-Area/新闻/国内/2026-02-12-国内新闻.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "2026-02-12-AI新闻"
+              "title": "2026-02-12-国内新闻"
             }
           }
         ]
@@ -94,7 +94,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "gtd/011-Area/新闻/linuxdo/2026-02-12-AI新闻.md",
+                "file": "gtd/011-Area/新闻/国内/2026-02-12-国内新闻.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -104,7 +104,7 @@
                 "unlinkedCollapsed": true
               },
               "icon": "links-coming-in",
-              "title": "2026-02-12-AI新闻 的反向链接列表"
+              "title": "2026-02-12-国内新闻 的反向链接列表"
             }
           },
           {
@@ -185,6 +185,11 @@
   },
   "active": "a30829e319d0b554",
   "lastOpenFiles": [
+    "gtd/011-Area/新闻/国际/2026-02-12.md",
+    "gtd/011-Area/新闻/国内/2026-02-12.md",
+    "gtd/011-Area/新闻/AI/2026-02-12.md",
+    "gtd/011-Area/新闻/linuxdo/2026-02-12.md",
+    "gtd/011-Area/新闻/linuxdo/2026-02-12-AI新闻.md",
     "gtd/011-Area/新闻/linuxdo/2026-02-12-linuxdo热帖.md",
     "news_国际_2026-02-12.md",
     "news_国内_2026-02-12.md",
@@ -194,12 +199,7 @@
     "scripts/fetch_news_native.py",
     "scripts/fetch_news.py",
     "scripts",
-    "gtd/011-Area/新闻/国际/2026-02-12.md",
-    "gtd/011-Area/新闻/国内/2026-02-12.md",
-    "gtd/011-Area/新闻/linuxdo/2026-02-12.md",
-    "gtd/011-Area/新闻/AI/2026-02-12.md",
     "gtd/011-Area/新闻/AI/2026-02-12-AI新闻.md",
-    "gtd/011-Area/新闻/linuxdo/2026-02-12-AI新闻.md",
     "gtd/011-Area/新闻/国际/2026-02-12-国际新闻.md",
     "USER.md",
     "gtd/011-Area/新闻/国际",
