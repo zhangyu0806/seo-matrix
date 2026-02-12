@@ -185,6 +185,13 @@
   },
   "active": "a30829e319d0b554",
   "lastOpenFiles": [
+    "scripts/fetch_news_native.py",
+    "scripts/fetch_news.py",
+    "scripts",
+    "gtd/011-Area/新闻/国际/2026-02-12.md",
+    "gtd/011-Area/新闻/国内/2026-02-12.md",
+    "gtd/011-Area/新闻/linuxdo/2026-02-12.md",
+    "gtd/011-Area/新闻/AI/2026-02-12.md",
     "gtd/011-Area/新闻/AI/2026-02-12-AI新闻.md",
     "gtd/011-Area/新闻/linuxdo/2026-02-12-AI新闻.md",
     "gtd/011-Area/新闻/国际/2026-02-12-国际新闻.md",
@@ -212,14 +219,7 @@
     "gtd/010-Project/_someday/木工工作室.md",
     "gtd/010-Project/变现方向调研-2026Q1.md",
     "gtd/011-Area/AI工作流手册.md",
-    "聚念-商业化运营计划.md",
-    "聚念-代码审查报告.md",
-    "memory/code-sync-plan.md",
-    "memory/2026-02-06.md",
     "未命名.base",
-    "memory/2026-02-11.md",
-    "memory",
-    "gtd/011-Area/新闻/linuxdo",
-    "gtd/011-Area/新闻"
+    "memory"
   ]
 }
