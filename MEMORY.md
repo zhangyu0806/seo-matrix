@@ -57,6 +57,15 @@
 - **ai-automation-service-packages** — AI自动化服务包
 - _someday: 木工工作室、在线课程
 
+## AI信息源汇总（待实现）
+
+用户希望每天汇总AI领域重要消息，来源包括：
+- YouTube频道：Nick Saraev, Sabrina Dev, Kevin Stratvert等6个
+- Twitter博主：Matthew Berman, Sam Witteveen, James Briggs等8个
+- Newsletter：The AI Break, TLDR AI, The Deep View等10个
+
+**状态：** 暂时搁置，用户考虑精简方案或分类轮换
+
 ## 技术配置
 
 - Telegram已连接 (user ID: 8502006371)
@@ -65,6 +74,15 @@
 - 用户是 lite 套餐，可能有模型使用限制
 - 配置路径: /root/.openclaw/openclaw.json
 - Brave Search API: BSA_hZA8YL1CBB6Qp4fSeeTTeXgG2dz（已配置）
+
+## 移动端同步
+
+用户想在Android手机查看Obsidian vault：
+- **MGit：** 搜索不到，可能已下架
+- **Termux + git命令行：** 可以用但需要命令行操作
+- **Syncthing：** 推荐方案，PC和手机点对点同步，双向自动
+- **GitHub App：** 最简单方案，直接在App查看markdown文件
+- **状态：** 用户考虑中
 
 ## GTD文件系统
 
@@ -75,13 +93,19 @@
 
 ## Cron新闻抓取任务
 
-每天2次（4:40和14:00北京时间），使用RSS源抓取4类新闻：
-- 国内：新华网、人民网、央视新闻RSS
-- 国际：BBC、CNN、路透社RSS
+每天2次（4:40和14:00北京时间），使用Brave Search + RSS混合方案：
+- 国内：Brave Search搜索"今日国内要闻"，search_lang=zh-hans
+- 国际：Brave Search搜索"今日国际要闻"，search_lang=zh-hans（中文结果）
 - AI：MIT Technology Review、VentureBeat AI RSS
 - linux.do：https://linux.do/tag/444-tag/444.rss
 - 输出路径：gtd/011-Area/新闻/{国内,国际,AI,linuxdo}/YYYY-MM-DD-*.md
 - Job ID: 8085ae63-aa54-4867-900c-b3b12e13aeb8
+
+**Brave Search注意事项：**
+- API key已配置：BSA_hZA8YL1CBB6Qp4fSeeTTeXgG2dz
+- search_lang参数用zh-hans，不是zh-CN
+- 免费版速率限制：每秒1次请求，需错开调用
+- 免费版配额：每月2000次请求
 
 ## 教训
 
