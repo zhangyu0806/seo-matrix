@@ -48,11 +48,35 @@
 - 在群聊中谨慎发言，不代替子宇说话
 - 不确定的事情说不确定，不瞎编
 
+## 子宇的项目
+
+- **聚念** — Chrome插件项目（测试指南、Web Store素材、代码审查、商业化运营计划）
+- **Notion模板商店** — 活跃项目
+- **变现方向调研-2026Q1**
+- **content-plan-xiaohongshu** — 小红书内容计划
+- **ai-automation-service-packages** — AI自动化服务包
+- _someday: 木工工作室、在线课程
+
 ## 技术配置
 
 - Telegram已连接 (user ID: 8502006371)
-- 默认模型: zai/glm-4.7 (200k ctx)
+- 默认模型: zai/glm-5 (200k ctx)，从glm-4.7升级
+- glm-4.7无vision能力，glm-5可以看图片
+- 用户是 lite 套餐
 - 配置路径: /root/.openclaw/openclaw.json
+
+## GTD文件系统
+
+workspace下建立了完整GTD系统（gtd/目录）：000-Task、010-Project、011-Area（新闻/财务/创造/关系/健康/学习）、012-Resource、020-OKR
+
+## Cron任务
+
+- linux.do AI热门帖子：每天4:40和14:00（北京时间）抓取
+- 输出可存到 gtd/011-Area/新闻/linuxdo/
+
+## 教训
+
+- glm-4.7看不到图片文字，不要瞎猜，直接承认让用户发文字
 
 ---
 
