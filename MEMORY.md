@@ -51,7 +51,7 @@
 ## 技术配置
 
 - Telegram已连接 (user ID: 8502006371)
-- 默认模型: zai/glm-5 (200k ctx)
+- 默认模型: zai/glm-4.7 (200k ctx)
 - 配置路径: /root/.openclaw/openclaw.json
 
 ---
