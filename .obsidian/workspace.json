@@ -183,8 +183,11 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "a30829e319d0b554",
+  "active": "a1ce0e9d7dcd55a2",
   "lastOpenFiles": [
+    "gtd/011-Area/新闻/AI新闻",
+    "gtd/011-Area/新闻/国际新闻",
+    "gtd/011-Area/新闻/国内新闻",
     "gtd/011-Area/新闻/linuxdo/2026-02-07-国际新闻.md",
     "USER.md",
     "TOOLS.md",
@@ -211,15 +214,12 @@
     "memory/2026-02-12.md",
     "memory/2026-02-09.md",
     "memory/2026-02-10.md",
-    "memory/2026-02-08.md",
     "memory",
     "gtd/011-Area/新闻/linuxdo",
     "gtd/011-Area/新闻",
     "gtd/010-Project/_someday",
     "gtd/010-Project/active",
     "gtd/011-Area",
-    "gtd/010-Project",
-    "gtd/000-Task",
-    "gtd"
+    "gtd/010-Project"
   ]
 }
