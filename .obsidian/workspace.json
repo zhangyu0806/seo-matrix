@@ -185,6 +185,11 @@
   },
   "active": "a30829e319d0b554",
   "lastOpenFiles": [
+    "news_国际_2026-02-12.md",
+    "news_国内_2026-02-12.md",
+    "news_linux_do_2026-02-12.md",
+    "news_fetcher.py",
+    "news_AI_2026-02-12.md",
     "scripts/fetch_news_native.py",
     "scripts/fetch_news.py",
     "scripts",
@@ -215,11 +220,6 @@
     "gtd/040-Vision.md",
     "gtd/030-Goal.md",
     "gtd/000-Task/000-Task.md",
-    "gtd/010-Project/_someday/在线课程.md",
-    "gtd/010-Project/_someday/木工工作室.md",
-    "gtd/010-Project/变现方向调研-2026Q1.md",
-    "gtd/011-Area/AI工作流手册.md",
-    "未命名.base",
-    "memory"
+    "gtd/010-Project/_someday/在线课程.md"
   ]
 }
