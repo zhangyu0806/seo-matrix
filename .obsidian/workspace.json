@@ -11,10 +11,14 @@
             "id": "a30829e319d0b554",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {},
+              "type": "markdown",
+              "state": {
+                "file": "news_linux_do_2026-02-12.md",
+                "mode": "source",
+                "source": false
+              },
               "icon": "lucide-file",
-              "title": "新标签页"
+              "title": "news_linux_do_2026-02-12"
             }
           }
         ]
@@ -90,6 +94,7 @@
             "state": {
               "type": "backlink",
               "state": {
+                "file": "news_linux_do_2026-02-12.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -99,7 +104,7 @@
                 "unlinkedCollapsed": true
               },
               "icon": "links-coming-in",
-              "title": "反向链接"
+              "title": "news_linux_do_2026-02-12 的反向链接列表"
             }
           },
           {
@@ -180,6 +185,9 @@
   },
   "active": "a30829e319d0b554",
   "lastOpenFiles": [
+    "news_AI_2026-02-12.md",
+    "news_国内_2026-02-12.md",
+    "news_国际_2026-02-12.md",
     "gtd/011-Area/新闻/国际/2026-02-12-早.md",
     "gtd/011-Area/新闻/国内/2026-02-12-早.md",
     "gtd/011-Area/新闻/AI/2026-02-12-AI新闻.md",
@@ -192,11 +200,8 @@
     "gtd/011-Area/新闻/国际/2026-02-12.md",
     "gtd/011-Area/新闻/国内/2026-02-12.md",
     "gtd/011-Area/新闻/AI/2026-02-12.md",
-    "news_国际_2026-02-12.md",
-    "news_国内_2026-02-12.md",
     "news_linux_do_2026-02-12.md",
     "news_fetcher.py",
-    "news_AI_2026-02-12.md",
     "scripts/fetch_news_native.py",
     "scripts/fetch_news.py",
     "scripts",
