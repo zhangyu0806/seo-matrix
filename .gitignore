@@ -1,0 +1,19 @@
+# 忽略Obsidian的冲突文件
+.obsidian/
+.obsidian/workspace.json
+
+# 但保留新闻文件
+gtd/011-Area/新闻/
+!gtd/011-Area/新闻/国内/
+!gtd/011-Area/新闻/国际/
+!gtd/011-Area/新闻/AI/
+!gtd/011-Area/新闻/linuxdo/
+
+# 忽略其他系统文件
+.DS_Store
+*.swp
+*.log
+
+# 保留配置文件
+.openclaw/
+*.json
