@@ -2,8 +2,8 @@
 .obsidian/
 .obsidian/workspace.json
 
-# 但保留新闻文件
-gtd/011-Area/新闻/
+# 保留新闻文件（子目录在下面否定规则中）
+# gtd/011-Area/新闻/
 !gtd/011-Area/新闻/国内/
 !gtd/011-Area/新闻/国际/
 !gtd/011-Area/新闻/AI/
