@@ -11,14 +11,10 @@
             "id": "a30829e319d0b554",
             "type": "leaf",
             "state": {
-              "type": "markdown",
-              "state": {
-                "file": "gtd/011-Area/新闻/国内/2026-02-12-国内新闻.md",
-                "mode": "source",
-                "source": false
-              },
+              "type": "empty",
+              "state": {},
               "icon": "lucide-file",
-              "title": "2026-02-12-国内新闻"
+              "title": "新标签页"
             }
           }
         ]
@@ -94,7 +90,6 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "gtd/011-Area/新闻/国内/2026-02-12-国内新闻.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -104,7 +99,7 @@
                 "unlinkedCollapsed": true
               },
               "icon": "links-coming-in",
-              "title": "2026-02-12-国内新闻 的反向链接列表"
+              "title": "反向链接"
             }
           },
           {
@@ -183,14 +178,20 @@
       "obsidian-git:Open Git source control": false
     }
   },
-  "active": "a30829e319d0b554",
+  "active": "a1ce0e9d7dcd55a2",
   "lastOpenFiles": [
+    "gtd/011-Area/新闻/国内/2026-02-12-早.md",
+    "gtd/011-Area/新闻/AI/2026-02-12-AI新闻.md",
+    "gtd/011-Area/新闻/linuxdo/2026-02-12.md",
+    "gtd/011-Area/新闻/linuxdo/2026-02-12-linuxdo热帖.md",
+    "gtd/011-Area/新闻/linuxdo/2026-02-12-AI新闻.md",
+    "gtd/011-Area/新闻/linuxdo/2026-02-12-早.md",
+    "gtd/011-Area/新闻/AI/2026-02-12-早.md",
+    "gtd/011-Area/新闻/国内/2026-02-12-国内新闻.md",
+    "gtd/011-Area/新闻/国际/2026-02-12-早.md",
     "gtd/011-Area/新闻/国际/2026-02-12.md",
     "gtd/011-Area/新闻/国内/2026-02-12.md",
     "gtd/011-Area/新闻/AI/2026-02-12.md",
-    "gtd/011-Area/新闻/linuxdo/2026-02-12.md",
-    "gtd/011-Area/新闻/linuxdo/2026-02-12-AI新闻.md",
-    "gtd/011-Area/新闻/linuxdo/2026-02-12-linuxdo热帖.md",
     "news_国际_2026-02-12.md",
     "news_国内_2026-02-12.md",
     "news_linux_do_2026-02-12.md",
@@ -199,11 +200,9 @@
     "scripts/fetch_news_native.py",
     "scripts/fetch_news.py",
     "scripts",
-    "gtd/011-Area/新闻/AI/2026-02-12-AI新闻.md",
     "gtd/011-Area/新闻/国际/2026-02-12-国际新闻.md",
     "USER.md",
     "gtd/011-Area/新闻/国际",
-    "gtd/011-Area/新闻/国内/2026-02-12-国内新闻.md",
     "gtd/011-Area/新闻/国内",
     "gtd/011-Area/新闻/AI",
     "gtd/011-Area/新闻/AI新闻",
@@ -216,10 +215,6 @@
     "IDENTITY.md",
     "HEARTBEAT.md",
     "AGENTS.md",
-    "gtd/README.md",
-    "gtd/050-Weekly-Review.md",
-    "gtd/040-Vision.md",
-    "gtd/030-Goal.md",
-    "gtd/000-Task/000-Task.md"
+    "gtd/README.md"
   ]
 }
