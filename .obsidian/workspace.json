@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "gtd/011-Area/新闻/AI/2026-02-17-AI新闻.md",
+                "file": "memory/2026-02-16-system.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "2026-02-17-AI新闻"
+              "title": "2026-02-16-system"
             }
           }
         ]
@@ -94,7 +94,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "gtd/011-Area/新闻/AI/2026-02-17-AI新闻.md",
+                "file": "memory/2026-02-16-system.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -104,7 +104,7 @@
                 "unlinkedCollapsed": true
               },
               "icon": "links-coming-in",
-              "title": "2026-02-17-AI新闻 的反向链接列表"
+              "title": "2026-02-16-system 的反向链接列表"
             }
           },
           {
@@ -185,22 +185,28 @@
   },
   "active": "a30829e319d0b554",
   "lastOpenFiles": [
+    "memory/2026-02-12.md",
+    "gtd/README.md",
+    "gtd/050-Weekly-Review.md",
+    "gtd/040-Vision.md",
+    "gtd/030-Goal.md",
+    "gtd/020-OKR/2026-02.md",
+    "gtd/011-Area/新闻/RSS源调研-2026-02-17.md",
+    "gtd/011-Area/新闻/问题诊断-2026-02-17.md",
+    "gtd/011-Area/新闻/AI/2026-02-17-AI新闻.md",
+    "gtd/011-Area/新闻/AI/2026-02-16-AI新闻.md",
     "gtd/011-Area/新闻/国内/2026-02-17-国内新闻.md",
     "gtd/011-Area/新闻/国内/2026-02-16-国内新闻.md",
     "gtd/011-Area/新闻/国际/2026-02-17-国际新闻.md",
     "gtd/011-Area/新闻/国际/2026-02-16-国际新闻.md",
     "gtd/011-Area/新闻/linuxdo/2026-02-17-linuxdo.md",
-    "gtd/011-Area/新闻/AI/2026-02-17-AI新闻.md",
     "gtd/011-Area/新闻/linuxdo/2026-02-15-linuxdo.md",
-    "gtd/011-Area/新闻/问题诊断-2026-02-17.md",
-    "gtd/011-Area/新闻/RSS源调研-2026-02-17.md",
     "gtd/011-Area/新闻/linuxdo/2026-02-14-linuxdo新闻.md",
     "gtd/011-Area/新闻/linuxdo/2026-02-16-linuxdo.md",
     "memory/2026-02-16.md",
     "memory/2026-02-16-system.md",
     "memory/2026-02-16-progress.md",
     "memory/2026-02-16-daily-report.md",
-    "gtd/020-OKR/2026-02.md",
     "gtd/020-OKR",
     "gtd/010-Project/active/企业文档自动化/code/word_generator.py",
     "gtd/010-Project/active/企业文档自动化/code/excel_cleaner.py",
@@ -214,12 +220,6 @@
     "gtd/010-Project/active/Anki学习卡片/code/pdf_to_anki.py",
     "gtd/010-Project/active/Anki学习卡片/code",
     "gtd/000-Tasks/2026-02-16.md",
-    "HEARTBEAT.md",
-    "gtd/011-Area/新闻/AI/2026-02-16-AI新闻.md",
-    "gtd/011-Area/新闻/国际/2026-02-15-国际要闻.md",
-    "gtd/011-Area/新闻/国内/2026-02-15-国内要闻.md",
-    "gtd/011-Area/新闻/AI/2026-02-15-AI新闻.md",
-    "IDENTITY.md",
-    "AGENTS.md"
+    "HEARTBEAT.md"
   ]
 }
