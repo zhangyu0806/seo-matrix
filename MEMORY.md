@@ -97,7 +97,7 @@
 - 国内：Brave Search搜索"今日国内要闻"，search_lang=zh-hans
 - 国际：Brave Search搜索"今日国际要闻"，search_lang=zh-hans（中文结果）
 - AI：MIT Technology Review、VentureBeat AI RSS
-- linux.do：Brave Search搜索"linux.do今日热门"或"linux.do最新讨论"（RSS已404，改用搜索）
+- linux.do：web_fetch获取 https://tophub.today/n/3moBlqVdN5（LINUX DO最新话题聚合页）
 - 输出路径：gtd/011-Area/新闻/{国内,国际,AI,linuxdo}/YYYY-MM-DD-*.md
 - Job ID: 8085ae63-aa54-4867-900c-b3b12e13aeb8
 
