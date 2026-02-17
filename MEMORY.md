@@ -93,9 +93,9 @@
 
 ## Cron新闻抓取任务
 
-每天2次（4:40和14:00北京时间），使用Brave Search + RSS混合方案：
-- 国内：Brave Search搜索"今日国内要闻"，search_lang=zh-hans
-- 国际：Brave Search搜索"今日国际要闻"，search_lang=zh-hans（中文结果）
+每天2次（4:40和14:00北京时间），全部使用可靠RSS源：
+- 国内：中国新闻网RSS https://www.chinanews.com/rss/china.xml
+- 国际：中国新闻网RSS https://www.chinanews.com/rss/world.xml
 - AI：MIT Technology Review、VentureBeat AI RSS
 - linux.do：web_fetch获取 https://tophub.today/n/3moBlqVdN5（LINUX DO最新话题聚合页）
 - 输出路径：gtd/011-Area/新闻/{国内,国际,AI,linuxdo}/YYYY-MM-DD-*.md
