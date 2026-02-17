@@ -16,4 +16,18 @@
 
 # 保留配置文件
 .openclaw/
-*.json
+# 但忽略生成的输出文件
+*.xlsx
+*.xls
+*.docx
+output/
+samples/*.pdf
+templates/*.docx
+templates/*.json
+venv/
+
+# News files
+!gtd/011-Area/新闻/国内/
+!gtd/011-Area/新闻/国际/
+!gtd/011-Area/新闻/AI/
+!gtd/011-Area/新闻/linuxdo/
