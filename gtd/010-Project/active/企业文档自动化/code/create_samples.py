@@ -59,7 +59,7 @@ def create_invoice_sample(filename="sample_invoice.pdf"):
         ["技术咨询费", "5", "800.00", "4,000.00"],
     ]
     
-    t = Table(data, colwidths=[3*inch, 1*inch, 1.5*inch, 1.5*inch])
+    t = Table(data, colWidths=[3*inch, 1*inch, 1.5*inch, 1.5*inch])
     t.setStyle(TableStyle([
         ('BACKGROUND', (0, 0), (-1, 0), colors.grey),
         ('TEXTCOLOR', (0, 0), (-1, 0), colors.whitesmoke),
@@ -136,7 +136,7 @@ def create_contract_sample(filename="sample_contract.pdf"):
         ["技术支持", "6个月技术支持", "6个月", "20,000元"],
     ]
     
-    t = Table(data, colwidths=[2*inch, 2.5*inch, 1*inch, 1*inch])
+    t = Table(data, colWidths=[2*inch, 2.5*inch, 1*inch, 1*inch])
     t.setStyle(TableStyle([
         ('BACKGROUND', (0, 0), (-1, 0), colors.grey),
         ('TEXTCOLOR', (0, 0), (-1, 0), colors.whitesmoke),
@@ -187,7 +187,7 @@ def create_report_sample(filename="sample_report.pdf"):
         ["合计", "", "", "", "151,000"],
     ]
     
-    t = Table(data, colwidths=[1.5*inch, 2*inch, 1*inch, 1*inch, 1*inch])
+    t = Table(data, colWidths=[1.5*inch, 2*inch, 1*inch, 1*inch, 1*inch])
     t.setStyle(TableStyle([
         ('BACKGROUND', (0, 0), (-1, 0), colors.grey),
         ('TEXTCOLOR', (0, 0), (-1, 0), colors.whitesmoke),
