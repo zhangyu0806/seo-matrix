@@ -1,0 +1,20 @@
+{
+  "generated_at": "2026-02-18",
+  "subjects": {
+    "考研政治": {
+      "chapters": 3,
+      "key_points": 6,
+      "cards": 6
+    },
+    "CPA会计": {
+      "chapters": 3,
+      "key_points": 6,
+      "cards": 6
+    },
+    "英语四级": {
+      "chapters": 3,
+      "key_points": 6,
+      "cards": 4
+    }
+  }
+}
