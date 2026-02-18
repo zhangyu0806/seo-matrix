@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "gtd/011-Area/新闻/AI/2026-02-16-AI新闻.md",
+                "file": "gtd/010-Project/active/企业文档自动化/docs/2026-02-17-日报.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "2026-02-16-AI新闻"
+              "title": "2026-02-17-日报"
             }
           }
         ]
@@ -94,7 +94,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "gtd/011-Area/新闻/AI/2026-02-16-AI新闻.md",
+                "file": "gtd/010-Project/active/企业文档自动化/docs/2026-02-17-日报.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -104,7 +104,7 @@
                 "unlinkedCollapsed": true
               },
               "icon": "links-coming-in",
-              "title": "2026-02-16-AI新闻 的反向链接列表"
+              "title": "2026-02-17-日报 的反向链接列表"
             }
           },
           {
@@ -185,6 +185,21 @@
   },
   "active": "a30829e319d0b554",
   "lastOpenFiles": [
+    "gtd/011-Area/新闻/国内/2026-02-17-国内新闻.md",
+    "gtd/011-Area/新闻/国际/2026-02-17-国际新闻.md",
+    "gtd/011-Area/新闻/linuxdo/2026-02-17-linuxdo.md",
+    "gtd/011-Area/新闻/AI/2026-02-16-AI新闻.md",
+    "news/2026-02-18-world.md",
+    "news/2026-02-18-china.md",
+    "news/2026-02-18-linuxdo.md",
+    "news/2026-02-18-ai.md",
+    "news",
+    "memory/daily-report-2026-02-17.md",
+    "gtd/010-Project/active/企业文档自动化/docs/报价单模板.md",
+    "gtd/010-Project/active/企业文档自动化/docs/推广文案-财务群.md",
+    "gtd/010-Project/active/企业文档自动化/docs/我是如何用Python自动化处理1000页PDF的.md",
+    "gtd/010-Project/active/企业文档自动化/docs/2026-02-17-日报.md",
+    "gtd/010-Project/active/企业文档自动化/docs",
     "venv/lib/python3.12/site-packages/pycparser/__pycache__/__init__.cpython-312.pyc",
     "venv/lib/python3.12/site-packages/pycparser/__pycache__/_ast_gen.cpython-312.pyc",
     "venv/lib/python3.12/site-packages/pycparser/__pycache__/c_lexer.cpython-312.pyc",
@@ -193,9 +208,6 @@
     "venv/lib/python3.12/site-packages/pycparser/__pycache__/c_ast.cpython-312.pyc",
     "venv/lib/python3.12/site-packages/pycparser/__pycache__/ast_transforms.cpython-312.pyc",
     "venv/lib/python3.12/site-packages/pycparser/__pycache__",
-    "venv/lib/python3.12/site-packages/pycparser/__init__.py",
-    "venv/lib/python3.12/site-packages/pycparser/_c_ast.cfg",
-    "venv/lib/python3.12/site-packages/pycparser/_ast_gen.py",
     "venv/lib/python3.12/site-packages/pip/_vendor/idna/LICENSE.md",
     "venv/lib/python3.12/site-packages/pip-26.0.1.dist-info/licenses/src/pip/_vendor/idna/LICENSE.md",
     "venv/lib/python3.12/site-packages/numpy/random/LICENSE.md",
@@ -209,18 +221,6 @@
     "venv/lib/python3.12/site-packages/numpy-2.4.2.dist-info/licenses/numpy/fft/pocketfft/LICENSE.md",
     "venv/lib/python3.12/site-packages/numpy-2.4.2.dist-info/licenses/numpy/random/LICENSE.md",
     "venv/lib/python3.12/site-packages/docx/templates/default-docx-template/docProps/thumbnail.jpeg",
-    "gtd/010-Project/active/企业文档自动化/README.md",
-    "gtd/000-Tasks/2026-02-17.md",
-    "gtd/011-Area/新闻/AI/2026-02-17-AI新闻.md",
-    "gtd/011-Area/新闻/linuxdo/2026-02-17-linuxdo.md",
-    "memory/2026-02-16-system.md",
-    "memory/2026-02-12.md",
-    "gtd/README.md",
-    "gtd/050-Weekly-Review.md",
-    "gtd/040-Vision.md",
-    "gtd/030-Goal.md",
-    "gtd/020-OKR/2026-02.md",
-    "gtd/011-Area/新闻/RSS源调研-2026-02-17.md",
-    "gtd/011-Area/新闻/问题诊断-2026-02-17.md"
+    "gtd/010-Project/active/企业文档自动化/README.md"
   ]
 }
