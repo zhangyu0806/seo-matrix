@@ -6,7 +6,13 @@ SEO内容矩阵演示站
 
 import streamlit as st
 import pandas as pd
+import json
 from pathlib import Path
+import sys
+
+# 导入content_splitter模块
+sys.path.insert(0, str(Path(__file__).parent))
+from content_splitter import generate_content_matrix, save_matrix
 
 # 页面配置
 st.set_page_config(
@@ -70,31 +76,57 @@ with col2:
             st.error("❌ 请输入核心关键词")
         else:
             with st.spinner("正在生成内容矩阵..."):
-                # 模拟生成过程
-                st.success(f"✅ 成功生成10条{platform}内容！")
+                # 调用真实的生成函数
+                keywords_list = [k.strip() for k in keywords.split(',') if k.strip()]
 
-                # 显示生成的示例
-                st.markdown("### 生成内容示例：")
+                try:
+                    matrix = generate_content_matrix(long_form_content, keywords_list)
 
-                platforms_list = ["小红书", "抖音", "B站"]
-                for i, plat in enumerate(platforms_list, 1):
-                    with st.expander(f"{i}. {plat} - {content_type}"):
-                        st.markdown(f"""
-**标题**：{keyword_count}个技巧让你快速掌握{keywords.split(',')[0]}！
+                    st.success(f"✅ 成功生成{matrix['key_points_count']}个关键观点，{sum(len(v) for v in matrix['platforms'].values())}条内容！")
 
-**正文**：
-🔥 {keywords.split(',')[0]}真的太强了！
+                    # 显示生成的内容
+                    st.markdown("### 生成内容预览：")
 
-今天给大家分享{keyword_count}个超实用的技巧：
+                    # 根据选择的平台显示
+                    if platform == "全部生成":
+                        platforms_list = ["小红书", "抖音", "B站"]
+                    else:
+                        platforms_list = [platform]
 
-1️⃣ 技巧一：...
-2️⃣ 技巧二：...
-3️⃣ 技巧三：...
+                    for plat in platforms_list:
+                        if plat in matrix['platforms']:
+                            st.markdown(f"#### 📱 {plat}")
 
-💡 小贴士：...
+                            contents = matrix['platforms'][plat]
+                            for i, content in enumerate(contents[:3], 1):  # 只显示前3条
+                                with st.expander(f"{i}. {content['title'][:50]}..."):
+                                    st.markdown(f"**类型**：{content.get('type', 'N/A')}")
+                                    if 'duration' in content:
+                                        st.markdown(f"**时长**：{content['duration']}")
+                                    st.markdown(f"**标签**：{', '.join(content.get('tags', []))}")
+                                    st.markdown(f"**内容**：\n{content['content']}")
 
-#SEO #内容营销 #{"#" + keywords.split(',')[0] if keywords else ""}
-                        """)
+                    # 提供下载
+                    st.markdown("---")
+
+                    col_a, col_b = st.columns(2)
+                    with col_a:
+                        if st.button("💾 保存为JSON"):
+                            output_path = Path("output/content_matrix.json")
+                            save_matrix(matrix, str(output_path))
+                            st.success(f"✅ 已保存到 {output_path}")
+
+                    with col_b:
+                        st.download_button(
+                            label="📥 下载JSON文件",
+                            data=json.dumps(matrix, ensure_ascii=False, indent=2),
+                            file_name="content_matrix.json",
+                            mime="application/json"
+                        )
+
+                except Exception as e:
+                    st.error(f"❌ 生成失败：{str(e)}")
+                    st.info("💡 请检查输入格式或联系技术支持")
 
 st.markdown("---")
 
