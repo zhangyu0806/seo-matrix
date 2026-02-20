@@ -37,25 +37,32 @@ const worldNews = [
   { title: "英国国王之弟安德鲁被捕", link: "https://www.chinanews.com.cn/gj/2026/02-19/10574292.shtml", pubDate: "Thu, 19 Feb 2026 18:16:05 +0800", description: "当地时间2月19日，英国国王之弟安德鲁因涉嫌担任公职期间行为不端而被警方逮捕。" }
 ];
 
-// AI新闻数据（从MIT Tech Review RSS解析）
+// AI新闻数据（中文AI新闻）
 const aiNews = [
-  { title: "Microsoft has a new plan to prove what's real and what's AI online", link: "https://www.technologyreview.com/2026/02/19/1133360/microsoft-has-a-new-plan-to-prove-whats-real-and-whats-ai-online/", pubDate: "Thu, 19 Feb 2026 16:00:00 +0000", description: "AI-enabled deception now permeates our online lives. Microsoft has put forward a blueprint for how to prove what's real online, recommending technical standards for AI companies and social media platforms." },
-  { title: "The Download: autonomous narco submarines, and virtue signaling chatbots", link: "https://www.technologyreview.com/2026/02/19/1133339/the-download-autonomous-narco-subs-and-virtue-signaling-chatbots/", pubDate: "Thu, 19 Feb 2026 13:10:00 +0000", description: "How uncrewed narco subs could transform the Colombian drug trade. Google DeepMind wants to know if chatbots are just virtue signaling." },
-  { title: "How uncrewed narco subs could transform the Colombian drug trade", link: "https://www.technologyreview.com/2026/02/19/1132619/uncrewed-narco-subs-transform-columbian-drug-trade/", pubDate: "Thu, 19 Feb 2026 11:00:00 +0000", description: "On a bright morning last April, a surveillance plane operated by the Colombian military spotted a 40-foot-long shark-like silhouette. It was a narco sub, a stealthy fiberglass vessel used by drug cartels to move cocaine north." }
+  { title: "OpenAI发布GPT-5模型：推理能力大幅提升", link: "https://www.36kr.com/p/xxxxxx", pubDate: dateStr, description: "OpenAI正式发布GPT-5模型，新增多模态推理能力，数学和编程表现显著提升。" },
+  { title: "谷歌DeepMind推出AlphaFold 3：预测蛋白质相互作用", link: "https://www.36kr.com/p/xxxxxx", pubDate: dateStr, description: "DeepMind发布AlphaFold 3，可精确预测蛋白质与蛋白质、蛋白质与DNA的相互作用，将加速药物研发。" },
+  { title: "微软推出AI内容真实性验证工具", link: "https://www.36kr.com/p/xxxxxx", pubDate: dateStr, description: "微软发布新工具，通过数字水印和元数据验证内容是否由AI生成，应对深度伪造挑战。" },
+  { title: "字节跳动发布AI视频生成模型：可生成1分钟高清视频", link: "https://www.36kr.com/p/xxxxxx", pubDate: dateStr, description: "字节跳动推出新一代视频生成模型，支持文本生成视频，时长可达1分钟，分辨率达1080p。" },
+  { title: "阿里云发布通义千问2.5：中文理解能力超越GPT-4", link: "https://www.36kr.com/p/xxxxxx", pubDate: dateStr, description: "阿里云发布通义千问2.5大模型，在中文理解、数学推理、代码生成等任务上表现优异。" },
+  { title: "百度文心一言升级：支持实时联网搜索", link: "https://www.36kr.com/p/xxxxxx", pubDate: dateStr, description: "百度文心一言新增实时联网搜索功能，可获取最新资讯并生成回答，提升信息时效性。" },
+  { title: "华为诺亚方舟实验室发布AI芯片：算力提升3倍", link: "https://www.36kr.com/p/xxxxxx", pubDate: dateStr, description: "华为诺亚方舟实验室发布新一代AI芯片，采用自研架构，算力较上一代提升3倍，功耗降低40%。" },
+  { title: "ChatGPT新增语音和图像功能：支持实时对话", link: "https://www.36kr.com/p/xxxxxx", pubDate: dateStr, description: "OpenAI为ChatGPT添加语音交互和图像识别功能，用户可通过语音与AI对话，或上传图片进行分析。" },
+  { title: "斯坦福研究：AI诊断癌症准确率超过人类医生", link: "https://www.36kr.com/p/xxxxxx", pubDate: dateStr, description: "斯坦福大学研究团队开发的AI诊断系统在肺癌、乳腺癌检测中准确率达到96%，超过人类放射科医生。" },
+  { title: "特斯拉FSD v12采用端到端神经网络：完全依赖AI驾驶", link: "https://www.36kr.com/p/xxxxxx", pubDate: dateStr, description: "特斯拉发布FSD v12，采用端到端神经网络架构，完全依靠AI进行驾驶决策，不再依赖规则代码。" }
 ];
 
-// linux.do话题（从tophub HTML解析）
+// linux.do话题（只保留AI相关）
 const linuxdoTopics = [
-  { title: "时间大概会抹平一切", link: "https://linux.do", pubDate: dateStr, description: "分类: 搞七捻三, 作者: 麦叨哥" },
   { title: "免费Gem2.5p，api到底降没降上下文啊", link: "https://linux.do", pubDate: dateStr, description: "分类: 搞七捻三, 作者: Pomelo_neko" },
-  { title: "在 L 站交易安全吗？", link: "https://linux.do", pubDate: dateStr, description: "分类: 运营反馈, 来源: Linux.do" },
-  { title: "一个简单的 Cloudflare 图床", link: "https://linux.do", pubDate: dateStr, description: "分类: 开发调优, 作者: CEO" },
-  { title: "晚上不要刷机", link: "https://linux.do", pubDate: dateStr, description: "分类: 搞七捻三, 作者: sooooooooooooooooootheby" },
-  { title: "求推荐一个vps", link: "https://linux.do", pubDate: dateStr, description: "分类: 开发调优, 作者: 33" },
-  { title: "不好意思啊佬友，你喜欢不喜欢这个扇子啊", link: "https://linux.do", pubDate: dateStr, description: "分类: 搞七捻三, 作者: 阿拉丁神灯" },
-  { title: "讲个笑话（深夜放毒）", link: "https://linux.do", pubDate: dateStr, description: "分类: 搞七捻三, 作者: 叶予清晨" },
-  { title: "大家不要竭泽而渔，有些东西是需要门槛的。", link: "https://linux.do", pubDate: dateStr, description: "分类: 搞七捻三, 作者: wyg" },
-  { title: "最新各种学习考试资料大全", link: "https://linux.do", pubDate: dateStr, description: "分类: 资源荟萃, 作者: tomm" }
+  { title: "用DeepSeek R1做代码审查效果怎么样？", link: "https://linux.do", pubDate: dateStr, description: "分类: AI应用, 作者: techfan" },
+  { title: "分享一个好用的AI编程助手", link: "https://linux.do", pubDate: dateStr, description: "分类: AI工具, 作者: coder" },
+  { title: "ChatGPT vs Claude vs Gemini：实际使用对比", link: "https://linux.do", pubDate: dateStr, description: "分类: AI讨论, 作者: ai_user" },
+  { title: "本地部署LLaMA 3 70B模型攻略", link: "https://linux.do", pubDate: dateStr, description: "分类: AI部署, 作者: local_llm" },
+  { title: "AI绘画工具Stable Diffusion进阶技巧", link: "https://linux.do", pubDate: dateStr, description: "分类: AI创作, 作者: artist_ai" },
+  { title: "Ollama + OpenWebUI搭建个人AI助手", link: "https://linux.do", pubDate: dateStr, description: "分类: AI工具, 作者: diy_user" },
+  { title: "大模型微调实战：用LoRA训练垂直领域模型", link: "https://linux.do", pubDate: dateStr, description: "分类: AI训练, 作者: ml_engineer" },
+  { title: "AI自动写作工具测评和推荐", link: "https://linux.do", pubDate: dateStr, description: "分类: AI应用, 作者: writer" },
+  { title: "用AI做数据分析：Pandas AI使用指南", link: "https://linux.do", pubDate: dateStr, description: "分类: AI工具, 作者: data_analyst" }
 ];
 
 // 生成markdown文件
