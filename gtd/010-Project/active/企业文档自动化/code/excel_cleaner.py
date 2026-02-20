@@ -33,14 +33,14 @@ def remove_duplicates(df):
 
 def normalize_text(df):
     """统一文本格式"""
-    # 去除前后空格
-    for col in df.select_dtypes(include=['object']).columns:
+    # 去除前后空格（兼容pandas 2.x和3.x）
+    for col in df.select_dtypes(include=['object', 'string']).columns:
         df[col] = df[col].str.strip()
-    
+
     # 统一空格（多个空格→单个空格）
-    for col in df.select_dtypes(include=['object']).columns:
+    for col in df.select_dtypes(include=['object', 'string']).columns:
         df[col] = df[col].str.replace(r'\s+', ' ', regex=True)
-    
+
     # 统一日期格式
     for col in df.columns:
         if df[col].dtype == 'object':
@@ -49,7 +49,7 @@ def normalize_text(df):
                 df[col] = pd.to_datetime(df[col], errors='ignore')
             except:
                 pass
-    
+
     print("文本格式已统一")
     return df
 
@@ -82,14 +82,14 @@ def standardize_columns(df):
 def validate_data(df):
     """数据验证"""
     issues = []
-    
+
     # 检查空值
     null_counts = df.isnull().sum()
     for col, count in null_counts.items():
         if count > 0:
             pct = count / len(df) * 100
             issues.append(f"列 '{col}' 有 {count} 个空值 ({pct:.1f}%)")
-    
+
     # 检查数据类型
     for col in df.columns:
         if df[col].dtype == 'object':
@@ -97,14 +97,14 @@ def validate_data(df):
             numeric = pd.to_numeric(df[col], errors='coerce')
             if numeric.notna().sum() > len(df) * 0.8:
                 issues.append(f"列 '{col}' 可能应该是数字类型")
-    
+
     if issues:
         print("\n数据验证发现问题：")
         for issue in issues:
             print(f"  ⚠️  {issue}")
     else:
         print("\n✓ 数据验证通过")
-    
+
     return df
 
 def clean_excel(input_file, output_file):
