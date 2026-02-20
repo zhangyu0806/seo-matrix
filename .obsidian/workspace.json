@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "gtd/020-OKR/2026-02.md",
+                "file": "gtd/011-Area/新闻/国际/2026-02-18-国际新闻.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "2026-02"
+              "title": "2026-02-18-国际新闻"
             }
           }
         ]
@@ -94,7 +94,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "gtd/020-OKR/2026-02.md",
+                "file": "gtd/011-Area/新闻/国际/2026-02-18-国际新闻.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -104,7 +104,7 @@
                 "unlinkedCollapsed": true
               },
               "icon": "links-coming-in",
-              "title": "2026-02 的反向链接列表"
+              "title": "2026-02-18-国际新闻 的反向链接列表"
             }
           },
           {
@@ -185,11 +185,14 @@
   },
   "active": "a30829e319d0b554",
   "lastOpenFiles": [
-    "gtd/030-Goal.md",
+    "gtd/011-Area/新闻/国际/2026-02-16-国际新闻.md",
+    "gtd/011-Area/新闻/国际/2026-02-17-国际新闻.md",
+    "gtd/011-Area/新闻/国际/2026-02-18-国际新闻.md",
     "gtd/011-Area/新闻/linuxdo/2026-02-18-linuxdo.md",
+    "gtd/020-OKR/2026-02.md",
+    "gtd/030-Goal.md",
     "gtd/011-Area/新闻/AI/2026-02-18-AI新闻.md",
     "gtd/011-Area/新闻/国内/2026-02-18-国内新闻.md",
-    "gtd/011-Area/新闻/国际/2026-02-18-国际新闻.md",
     "gtd/000-Tasks/2026-02-19.md",
     "memory/daily-report-2026-02-17.md",
     "memory/2026-02-18-企业文档自动化.md",
@@ -215,12 +218,9 @@
     "gtd/010-Project/active/SEO内容矩阵/content_splitter.py",
     "gtd/010-Project/active/SEO内容矩阵",
     "gtd/010-Project/active/Anki学习卡片/promotion-copy.md",
-    "gtd/010-Project/active/Anki学习卡片/product-intro.md",
     "gtd/010-Project/active/Anki学习卡片/demo/英语四级_cards.txt",
     "gtd/010-Project/active/Anki学习卡片/demo/考研政治_cards.txt",
     "gtd/010-Project/active/Anki学习卡片/demo/landing-page.html",
-    "gtd/010-Project/active/Anki学习卡片/demo/demo_report.md",
-    "gtd/000-Tasks/2026-02-18.md",
     "venv/lib/python3.12/site-packages/docx/templates/default-docx-template/docProps/thumbnail.jpeg"
   ]
 }
