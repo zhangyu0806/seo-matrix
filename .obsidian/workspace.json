@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "gtd/011-Area/新闻/国际/2026-02-18-国际新闻.md",
+                "file": "2026-02-20.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "2026-02-18-国际新闻"
+              "title": "2026-02-20"
             }
           }
         ]
@@ -94,7 +94,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "gtd/011-Area/新闻/国际/2026-02-18-国际新闻.md",
+                "file": "2026-02-20.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -104,7 +104,7 @@
                 "unlinkedCollapsed": true
               },
               "icon": "links-coming-in",
-              "title": "2026-02-18-国际新闻 的反向链接列表"
+              "title": "2026-02-20 的反向链接列表"
             }
           },
           {
@@ -164,8 +164,19 @@
               "icon": "lucide-list",
               "title": "未命名 的大纲"
             }
+          },
+          {
+            "id": "4bb4353ad0a6aa3c",
+            "type": "leaf",
+            "state": {
+              "type": "git-view",
+              "state": {},
+              "icon": "git-pull-request",
+              "title": "Source Control"
+            }
           }
-        ]
+        ],
+        "currentTab": 5
       }
     ],
     "direction": "horizontal",
@@ -185,42 +196,42 @@
   },
   "active": "a30829e319d0b554",
   "lastOpenFiles": [
+    "gtd/000-Tasks/2026-02-19-晚间日报.md",
+    "2026-02-20.md",
+    "gtd/011-Area/新闻/linuxdo/2026-02-20-linuxdo.md",
+    "gtd/011-Area/新闻/linuxdo/2026-02-19-linuxdo.md",
+    "gtd/011-Area/新闻/AI/2026-02-20-AI新闻.md",
+    "gtd/011-Area/新闻/AI/2026-02-19-AI新闻.md",
+    "gtd/011-Area/新闻/国内/2026-02-20-国内新闻.md",
+    "gtd/011-Area/新闻/国内/2026-02-19-国内新闻.md",
+    "gtd/011-Area/新闻/国际/2026-02-20-国际新闻.md",
+    "gtd/011-Area/新闻/国际/2026-02-19-国际新闻.md",
+    "gtd/011-Area/新闻/国际/2026-02-18-国际新闻.md",
+    "news_fetcher.js",
+    "memory/2026-02-19.md",
+    "gtd/010-Project/active/企业文档自动化/技术文章-PDF自动化实战.md",
+    "gtd/010-Project/active/企业文档自动化/docs/演示案例执行手册.md",
+    "gtd/010-Project/active/企业文档自动化/docs/演示样本说明.md",
+    "gtd/010-Project/active/企业文档自动化/docs/发布执行清单.md",
+    "gtd/010-Project/active/企业文档自动化/docs/2026-02-19-日报.md",
+    "gtd/010-Project/active/企业文档自动化/client_list.md",
+    "gtd/010-Project/active/SEO内容矩阵/技术文章-如何用AI1周生成100条内容.md",
+    "gtd/010-Project/active/SEO内容矩阵/技术文章-内容矩阵自动化实现.md",
+    "gtd/010-Project/active/SEO内容矩阵/generate_cases.py",
+    "gtd/010-Project/active/SEO内容矩阵/client_plan.md",
+    "gtd/010-Project/active/SEO内容矩阵/__pycache__/content_splitter.cpython-312.pyc",
+    "gtd/010-Project/active/SEO内容矩阵/__pycache__",
+    "gtd/010-Project/active/Anki学习卡片/技术文章-AI生成Anki卡片.md",
+    "gtd/010-Project/active/Anki学习卡片/user_acquisition_plan.md",
+    "fetch_news.js",
     "gtd/011-Area/新闻/国际/2026-02-16-国际新闻.md",
     "gtd/011-Area/新闻/国际/2026-02-17-国际新闻.md",
-    "gtd/011-Area/新闻/国际/2026-02-18-国际新闻.md",
     "gtd/011-Area/新闻/linuxdo/2026-02-18-linuxdo.md",
-    "gtd/020-OKR/2026-02.md",
-    "gtd/030-Goal.md",
-    "gtd/011-Area/新闻/AI/2026-02-18-AI新闻.md",
-    "gtd/011-Area/新闻/国内/2026-02-18-国内新闻.md",
-    "gtd/000-Tasks/2026-02-19.md",
-    "memory/daily-report-2026-02-17.md",
-    "memory/2026-02-18-企业文档自动化.md",
-    "gtd/010-Project/active/企业文档自动化/docs/目标企业列表.md",
-    "gtd/010-Project/active/企业文档自动化/docs/推广数据追踪表.md",
-    "gtd/010-Project/active/企业文档自动化/docs/推广执行清单.md",
-    "gtd/010-Project/active/企业文档自动化/docs/推广执行手册.md",
-    "gtd/010-Project/active/企业文档自动化/docs/快速推广文案包.md",
-    "gtd/010-Project/active/企业文档自动化/docs/企业联系追踪表.md",
-    "gtd/010-Project/active/企业文档自动化/docs/2026-02-18-日报.md",
-    "gtd/000-Tasks/2026-02-18-晚间日报.md",
-    "memory/2026-02-18.md",
-    "gtd/011-Area/新闻/linuxdo/2026-02-17-linuxdo.md",
-    "gtd/010-Project/active/企业文档自动化/docs/2026-02-17-日报.md",
-    "gtd/010-Project/active/企业文档自动化/portfolio.md",
     "gtd/010-Project/active/企业文档自动化/code/samples/law_contract_sample.pdf",
     "gtd/010-Project/active/企业文档自动化/code/samples/financial_report_sample.pdf",
     "gtd/010-Project/active/企业文档自动化/code/create_real_samples_v2.py",
     "gtd/010-Project/active/企业文档自动化/code/create_real_samples.py",
-    "gtd/010-Project/active/企业文档自动化/article-掘金-PDF自动化实战.md",
-    "gtd/010-Project/active/pricing-strategy.md",
     "gtd/010-Project/active/SEO内容矩阵/demo_app.py",
-    "gtd/010-Project/active/SEO内容矩阵/content_splitter.py",
-    "gtd/010-Project/active/SEO内容矩阵",
-    "gtd/010-Project/active/Anki学习卡片/promotion-copy.md",
-    "gtd/010-Project/active/Anki学习卡片/demo/英语四级_cards.txt",
-    "gtd/010-Project/active/Anki学习卡片/demo/考研政治_cards.txt",
-    "gtd/010-Project/active/Anki学习卡片/demo/landing-page.html",
     "venv/lib/python3.12/site-packages/docx/templates/default-docx-template/docProps/thumbnail.jpeg"
   ]
 }
