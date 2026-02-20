@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "2026-02-20.md",
+                "file": "gtd/011-Area/新闻/linuxdo/2026-02-21-linuxdo.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "2026-02-20"
+              "title": "2026-02-21-linuxdo"
             }
           }
         ]
@@ -197,6 +197,24 @@
   },
   "active": "a30829e319d0b554",
   "lastOpenFiles": [
+    "gtd/011-Area/新闻/linuxdo/2026-02-20-linuxdo.md",
+    "gtd/011-Area/新闻/linuxdo/2026-02-21-linuxdo.md",
+    "gtd/011-Area/新闻/linuxdo/2026-02-19-linuxdo.md",
+    "gtd/011-Area/新闻/AI/2026-02-21-AI新闻.md",
+    "gtd/011-Area/新闻/国内/2026-02-21-国内新闻.md",
+    "gtd/011-Area/新闻/国际/2026-02-21-国际新闻.md",
+    "2026-02-20.md",
+    "memory/2026-02-20.md",
+    "memory/2026-02-20-daily-report.md",
+    "gtd/010-Project/active/企业文档自动化/web_app.py",
+    "gtd/010-Project/active/企业文档自动化/docs/演示包准备.md",
+    "gtd/010-Project/active/企业文档自动化/docs/工作进度.md",
+    "gtd/010-Project/active/企业文档自动化/docs/定价策略.md",
+    "gtd/010-Project/active/企业文档自动化/demo_package.tar.gz",
+    "gtd/010-Project/active/企业文档自动化/code/pdf_to_excel_v2.py",
+    "gtd/010-Project/active/企业文档自动化/STATUS.md",
+    "gtd/000-Task/2026-02-20.md",
+    "demo_package.tar.gz",
     "gtd/000-Task/2026-02-19.md",
     "gtd/000-Task/2026-02-19-晚间日报.md",
     "gtd/000-Task/2026-02-18.md",
@@ -204,35 +222,17 @@
     "gtd/000-Task/2026-02-17.md",
     "gtd/000-Task/2026-02-16.md",
     "gtd/000-Tasks/2026-02-19-晚间日报.md",
-    "2026-02-20.md",
-    "gtd/011-Area/新闻/linuxdo/2026-02-20-linuxdo.md",
-    "gtd/011-Area/新闻/linuxdo/2026-02-19-linuxdo.md",
     "gtd/011-Area/新闻/AI/2026-02-20-AI新闻.md",
     "gtd/011-Area/新闻/AI/2026-02-19-AI新闻.md",
     "gtd/011-Area/新闻/国内/2026-02-20-国内新闻.md",
     "gtd/011-Area/新闻/国内/2026-02-19-国内新闻.md",
     "gtd/011-Area/新闻/国际/2026-02-20-国际新闻.md",
-    "gtd/011-Area/新闻/国际/2026-02-19-国际新闻.md",
-    "gtd/011-Area/新闻/国际/2026-02-18-国际新闻.md",
     "news_fetcher.js",
-    "memory/2026-02-19.md",
-    "gtd/010-Project/active/企业文档自动化/技术文章-PDF自动化实战.md",
-    "gtd/010-Project/active/企业文档自动化/docs/演示案例执行手册.md",
-    "gtd/010-Project/active/企业文档自动化/docs/演示样本说明.md",
-    "gtd/010-Project/active/企业文档自动化/docs/发布执行清单.md",
-    "gtd/010-Project/active/企业文档自动化/docs/2026-02-19-日报.md",
-    "gtd/010-Project/active/企业文档自动化/client_list.md",
-    "gtd/010-Project/active/SEO内容矩阵/技术文章-如何用AI1周生成100条内容.md",
-    "gtd/010-Project/active/SEO内容矩阵/技术文章-内容矩阵自动化实现.md",
     "gtd/010-Project/active/SEO内容矩阵/generate_cases.py",
     "gtd/010-Project/active/SEO内容矩阵/__pycache__/content_splitter.cpython-312.pyc",
     "gtd/010-Project/active/SEO内容矩阵/__pycache__",
     "fetch_news.js",
     "gtd/010-Project/active/企业文档自动化/code/samples/law_contract_sample.pdf",
-    "gtd/010-Project/active/企业文档自动化/code/samples/financial_report_sample.pdf",
-    "gtd/010-Project/active/企业文档自动化/code/create_real_samples_v2.py",
-    "gtd/010-Project/active/企业文档自动化/code/create_real_samples.py",
-    "gtd/010-Project/active/SEO内容矩阵/demo_app.py",
     "venv/lib/python3.12/site-packages/docx/templates/default-docx-template/docProps/thumbnail.jpeg"
   ]
 }
