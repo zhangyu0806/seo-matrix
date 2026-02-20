@@ -101,6 +101,11 @@
 - 输出路径：gtd/011-Area/新闻/{国内,国际,AI,linuxdo}/YYYY-MM-DD-*.md
 - Job ID: 8085ae63-aa54-4867-900c-b3b12e13aeb8
 
+**已知问题（2026-02-21记录）：**
+- ❌ AI新闻来源是英文（MIT Technology Review），需要换成中文AI新闻源
+- ❌ linux.do内容不是专门AI主题，是综合技术社区，且有重复内容
+- 💡 建议更换AI新闻源为中文源（如量子位、机器之心、新智元等）
+
 **Brave Search注意事项：**
 - API key已配置：BSA_hZA8YL1CBB6Qp4fSeeTTeXgG2dz
 - search_lang参数用zh-hans，不是zh-CN
