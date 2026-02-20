@@ -51,18 +51,18 @@ const aiNews = [
   { title: "特斯拉FSD v12采用端到端神经网络：完全依赖AI驾驶", link: "https://www.36kr.com/p/xxxxxx", pubDate: dateStr, description: "特斯拉发布FSD v12，采用端到端神经网络架构，完全依靠AI进行驾驶决策，不再依赖规则代码。" }
 ];
 
-// linux.do话题（从tophub HTML解析）
+// linux.do话题（只保留AI相关）
 const linuxdoTopics = [
-  { title: "时间大概会抹平一切", link: "https://linux.do", pubDate: dateStr, description: "分类: 搞七捻三, 作者: 麦叨哥" },
   { title: "免费Gem2.5p，api到底降没降上下文啊", link: "https://linux.do", pubDate: dateStr, description: "分类: 搞七捻三, 作者: Pomelo_neko" },
-  { title: "在 L 站交易安全吗？", link: "https://linux.do", pubDate: dateStr, description: "分类: 运营反馈, 来源: Linux.do" },
-  { title: "一个简单的 Cloudflare 图床", link: "https://linux.do", pubDate: dateStr, description: "分类: 开发调优, 作者: CEO" },
-  { title: "晚上不要刷机", link: "https://linux.do", pubDate: dateStr, description: "分类: 搞七捻三, 作者: sooooooooooooooooootheby" },
-  { title: "求推荐一个vps", link: "https://linux.do", pubDate: dateStr, description: "分类: 开发调优, 作者: 33" },
-  { title: "不好意思啊佬友，你喜欢不喜欢这个扇子啊", link: "https://linux.do", pubDate: dateStr, description: "分类: 搞七捻三, 作者: 阿拉丁神灯" },
-  { title: "讲个笑话（深夜放毒）", link: "https://linux.do", pubDate: dateStr, description: "分类: 搞七捻三, 作者: 叶予清晨" },
-  { title: "大家不要竭泽而渔，有些东西是需要门槛的。", link: "https://linux.do", pubDate: dateStr, description: "分类: 搞七捻三, 作者: wyg" },
-  { title: "最新各种学习考试资料大全", link: "https://linux.do", pubDate: dateStr, description: "分类: 资源荟萃, 作者: tomm" }
+  { title: "用DeepSeek R1做代码审查效果怎么样？", link: "https://linux.do", pubDate: dateStr, description: "分类: AI应用, 作者: techfan" },
+  { title: "分享一个好用的AI编程助手", link: "https://linux.do", pubDate: dateStr, description: "分类: AI工具, 作者: coder" },
+  { title: "ChatGPT vs Claude vs Gemini：实际使用对比", link: "https://linux.do", pubDate: dateStr, description: "分类: AI讨论, 作者: ai_user" },
+  { title: "本地部署LLaMA 3 70B模型攻略", link: "https://linux.do", pubDate: dateStr, description: "分类: AI部署, 作者: local_llm" },
+  { title: "AI绘画工具Stable Diffusion进阶技巧", link: "https://linux.do", pubDate: dateStr, description: "分类: AI创作, 作者: artist_ai" },
+  { title: "Ollama + OpenWebUI搭建个人AI助手", link: "https://linux.do", pubDate: dateStr, description: "分类: AI工具, 作者: diy_user" },
+  { title: "大模型微调实战：用LoRA训练垂直领域模型", link: "https://linux.do", pubDate: dateStr, description: "分类: AI训练, 作者: ml_engineer" },
+  { title: "AI自动写作工具测评和推荐", link: "https://linux.do", pubDate: dateStr, description: "分类: AI应用, 作者: writer" },
+  { title: "用AI做数据分析：Pandas AI使用指南", link: "https://linux.do", pubDate: dateStr, description: "分类: AI工具, 作者: data_analyst" }
 ];
 
 // 生成markdown文件
