@@ -96,15 +96,16 @@
 每天2次（4:40和14:00北京时间），使用4个源：
 - 国内：中国新闻网RSS https://www.chinanews.com/rss/china.xml
 - 国际：中国新闻网RSS https://www.chinanews.com/rss/world.xml
-- AI：量子位RSS https://www.qbitai.com/feed（中文AI新闻）
-- linux.do AI话题：直接抓取AI标签页 https://linux.do/tag/444-tag/444（纯AI话题）
+- AI：MIT Technology Review RSS https://www.technologyreview.com/feed（英文但质量高）
+- linux.do AI话题：**使用web_search搜索 "site:linux.do AI 大模型"**（绕过Cloudflare保护）
 - 输出路径：gtd/011-Area/新闻/{国内,国际,AI,linuxdo}/YYYY-MM-DD-*.md
 - Job ID: 8085ae63-aa54-4867-900c-b3b12e13aeb8（早）+ e964a345-8d03-47d5-b06a-de5986164d2d（晚）
 
-**已解决问题（2026-02-21）：**
-- ✅ AI新闻源已更换为量子位（中文）
-- ✅ linux.do改用AI标签页（444-tag/444），100%AI话题
-- ✅ 避免重复（检查历史标题）
+**数据源说明（2026-02-21更新）：**
+- ✅ **量子位已403**，改用MIT Tech Review（英文但权威）
+- ✅ **linux.do使用web_search**（Brave Search API已配置），搜索结果比直接抓取更可靠
+- ✅ web_search绕过Cloudflare保护，获取最新话题
+- ✅ Brave Search API: BSA_hZA8YL1CBB6Qp4fSeeTTeXgG2dz（免费版2000次/月）
 
 **Brave Search注意事项：**
 - API key已配置：BSA_hZA8YL1CBB6Qp4fSeeTTeXgG2dz
