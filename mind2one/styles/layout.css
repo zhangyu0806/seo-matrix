@@ -1,0 +1,480 @@
+/**
+ * Notion/Craft 风格布局样式
+ */
+
+/* ========== Header ========== */
+.header {
+  background: var(--bg);
+  padding: var(--space-md) var(--space-lg);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.header-left {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.logo-area {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  justify-content: center;
+}
+
+.logo-icon {
+  width: 28px;
+  height: 28px;
+}
+
+.app-name {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+  letter-spacing: -0.02em;
+}
+
+.platform-btn {
+  width: 32px;
+  height: 32px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition);
+  padding: 0;
+  border-radius: var(--radius);
+}
+
+.platform-btn:hover {
+  background: var(--bg-hover);
+}
+
+.platform-icon {
+  font-size: 16px;
+}
+
+.platform-logo {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  border-radius: var(--radius);
+}
+
+.settings-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius);
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 16px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition);
+}
+
+.settings-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+/* ========== Main View ========== */
+.main-view {
+  flex: 1;
+  padding: var(--space-xl);
+  overflow-y: auto;
+}
+
+.intro-section {
+  padding: 0;
+  overflow: hidden;
+  border: none;
+  background: var(--card-bg);
+  border-radius: var(--radius-lg);
+}
+
+.intro-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  cursor: pointer;
+  user-select: none;
+  transition: background var(--transition);
+  background: var(--card-bg);
+}
+
+.intro-header:hover {
+  background: var(--card-bg-hover);
+}
+
+.intro-arrow {
+  font-size: 10px;
+  color: var(--text-muted);
+  transition: transform var(--transition);
+  flex-shrink: 0;
+}
+
+.intro-section:not(.collapsed) .intro-arrow {
+  transform: rotate(90deg);
+}
+
+.intro-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+}
+
+.intro-content {
+  padding: 0 16px 16px;
+  max-height: 500px;
+  overflow: hidden;
+  transition: max-height var(--transition-slow), padding var(--transition-slow);
+  background: var(--card-bg);
+}
+
+.intro-section.collapsed .intro-content {
+  max-height: 0;
+  padding: 0 16px;
+}
+
+.douban-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-lg);
+}
+
+.quick-actions {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 12px;
+}
+
+.action-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: var(--space-lg);
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition);
+  color: var(--text);
+  font-weight: 500;
+}
+
+.action-btn:hover {
+  background: var(--bg-hover);
+  border-color: var(--border-hover);
+}
+
+.action-icon {
+  font-size: 28px;
+}
+
+.action-text {
+  font-size: 13px;
+}
+
+.footer-status {
+  padding: var(--space-lg) var(--space-xl);
+  border-top: 1px solid var(--border-light);
+  background: var(--bg);
+}
+
+.status-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--error);
+}
+
+.status-dot.connected {
+  background: var(--success);
+}
+
+/* ========== Settings View ========== */
+.settings-view {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.settings-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-lg);
+  padding: var(--space-lg) var(--space-xl);
+  background: var(--bg);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.back-btn {
+  background: none;
+  border: none;
+  font-size: 14px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  padding: 8px 12px;
+  border-radius: var(--radius);
+  transition: all var(--transition);
+}
+
+.back-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text);
+}
+
+.settings-header h2 {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* Settings Tabs - Notion 下划线风格 */
+.settings-tabs {
+  display: flex;
+  gap: 0;
+  padding: 0 var(--space-xl);
+  background: var(--bg);
+  border-bottom: 1px solid var(--border-light);
+  overflow-x: auto;
+}
+
+.settings-tab {
+  padding: 12px 16px;
+  border: none;
+  background: transparent;
+  border-radius: 0;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all var(--transition);
+  white-space: nowrap;
+  position: relative;
+}
+
+.settings-tab::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: transparent;
+  transition: background var(--transition);
+}
+
+.settings-tab:hover {
+  color: var(--text-secondary);
+}
+
+.settings-tab.active {
+  color: var(--text);
+}
+
+.settings-tab.active::after {
+  background: var(--text);
+}
+
+.settings-content {
+  display: none;
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-xl);
+}
+
+.settings-content.active {
+  display: block;
+}
+
+/* Field Type Tabs - 同样下划线风格 */
+.field-type-tabs {
+  display: flex;
+  gap: 0;
+  padding: var(--space-lg) var(--space-xl) 0 var(--space-xl);
+  background: var(--bg);
+  border-bottom: 1px solid var(--border-light);
+  overflow-x: auto;
+}
+
+.field-type-tab {
+  padding: 10px 14px;
+  border: none;
+  background: transparent;
+  border-radius: 0;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all var(--transition);
+  white-space: nowrap;
+  position: relative;
+}
+
+.field-type-tab::after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: transparent;
+  transition: background var(--transition);
+}
+
+.field-type-tab:hover {
+  color: var(--text-secondary);
+}
+
+.field-type-tab.active {
+  color: var(--text);
+}
+
+.field-type-tab.active::after {
+  background: var(--text);
+}
+
+.field-type-content {
+  display: none;
+}
+
+.field-type-content.active {
+  display: block;
+}
+
+.subsection {
+  margin-top: var(--space-2xl);
+}
+
+.subsection:first-child {
+  margin-top: 0;
+}
+
+.subsection-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: var(--space-md);
+  padding-bottom: var(--space-sm);
+  border-bottom: 1px solid var(--border-light);
+}
+
+.subsection-header span {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.subsection-header small {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.db-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+  margin: var(--space-lg) 0;
+}
+
+.db-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  background: var(--white);
+  border-radius: var(--radius-md);
+  border: none;
+  transition: all var(--transition);
+}
+
+.db-item:hover {
+  background: var(--bg-hover);
+}
+
+.db-icon {
+  font-size: 24px;
+  flex-shrink: 0;
+  width: 36px;
+  text-align: center;
+}
+
+.db-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.db-info label {
+  margin-bottom: var(--space-sm);
+}
+
+.db-info input {
+  width: 100%;
+}
+
+/* ========== Responsive ========== */
+@media (max-width: 350px) {
+  .header {
+    padding: 12px;
+  }
+
+  .app-name {
+    display: none;
+  }
+
+  .main-view {
+    padding: var(--space-lg);
+  }
+
+  .quick-actions {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 350px) {
+  .quick-actions {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 450px) {
+  .db-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-md);
+  }
+
+  .quick-actions {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .content-card {
+    align-items: center;
+  }
+}

@@ -1,0 +1,43 @@
+<svg width="128" height="128" viewBox="0 0 128 128" xmlns="http://www.w3.org/2000/svg">
+  <!-- 背景圆角矩形 -->
+  <rect width="128" height="128" rx="24" fill="#4299e1"/>
+
+  <!-- 书籍图标 (左侧) -->
+  <g transform="translate(20, 40)">
+    <rect x="0" y="0" width="20" height="28" rx="2" fill="white" opacity="0.9"/>
+    <rect x="4" y="4" width="12" height="2" fill="#4299e1"/>
+    <rect x="4" y="9" width="12" height="2" fill="#4299e1"/>
+    <rect x="4" y="14" width="8" height="2" fill="#4299e1"/>
+  </g>
+
+  <!-- 电影胶片图标 (中间) -->
+  <g transform="translate(54, 35)">
+    <rect x="0" y="0" width="20" height="30" rx="2" fill="white" opacity="0.9"/>
+    <!-- 胶片孔 -->
+    <rect x="2" y="2" width="3" height="3" fill="#4299e1"/>
+    <rect x="15" y="2" width="3" height="3" fill="#4299e1"/>
+    <rect x="2" y="12" width="3" height="3" fill="#4299e1"/>
+    <rect x="15" y="12" width="3" height="3" fill="#4299e1"/>
+    <rect x="2" y="25" width="3" height="3" fill="#4299e1"/>
+    <rect x="15" y="25" width="3" height="3" fill="#4299e1"/>
+    <!-- 播放三角形 -->
+    <path d="M 8 10 L 8 20 L 16 15 Z" fill="#4299e1"/>
+  </g>
+
+  <!-- 耳机/音频图标 (右侧) -->
+  <g transform="translate(88, 40)">
+    <!-- 耳机头带 -->
+    <path d="M 10 0 Q 10 -5, 15 0" stroke="white" stroke-width="2.5" fill="none" opacity="0.9"/>
+    <path d="M 10 0 Q 10 -5, 5 0" stroke="white" stroke-width="2.5" fill="none" opacity="0.9"/>
+    <!-- 左耳 -->
+    <rect x="3" y="0" width="4" height="10" rx="2" fill="white" opacity="0.9"/>
+    <!-- 右耳 -->
+    <rect x="13" y="0" width="4" height="10" rx="2" fill="white" opacity="0.9"/>
+    <!-- 音符装饰 -->
+    <circle cx="10" cy="18" r="3" fill="white" opacity="0.9"/>
+    <rect x="12.5" y="10" width="1.5" height="9" fill="white" opacity="0.9"/>
+  </g>
+
+  <!-- 底部文字 "聚念" -->
+  <text x="64" y="100" font-family="Arial, sans-serif" font-size="20" font-weight="bold" fill="white" text-anchor="middle">聚念</text>
+</svg>

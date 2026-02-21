@@ -1,0 +1,30 @@
+{
+  "name": "mindtonotion",
+  "version": "2.0.2",
+  "description": "一键将书籍、影视、音频内容同步到Notion数据库（支持豆瓣/微信读书/小宇宙），支持AI智能标签生成",
+  "type": "module",
+  "scripts": {
+    "lint": "eslint . --ext .js",
+    "lint:fix": "eslint . --ext .js --fix",
+    "format": "prettier --write \"**/*.{js,ts,json,css,html,md}\"",
+    "format:check": "prettier --check \"**/*.{js,ts,json,css,html,md}\"",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "typecheck:types": "tsc --noEmit -p tsconfig.types.json",
+    "check": "npm run lint && npm run typecheck && npm run test"
+  },
+  "devDependencies": {
+    "@anthropic-ai/claude-code": "^2.1.19",
+    "@types/chrome": "^0.1.36",
+    "eslint": "^8.57.0",
+    "jsdom": "^27.4.0",
+    "prettier": "^3.2.5",
+    "typescript": "^5.4.5",
+    "vitest": "^1.6.0"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "private": true
+}

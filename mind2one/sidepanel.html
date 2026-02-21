@@ -1,0 +1,1536 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>聚念：Notion 书影音同步助手</title>
+  <link rel="stylesheet" href="sidepanel.css">
+  <link rel="stylesheet" href="sidepanel/auth-ui.css">
+</head>
+<body>
+  <div class="container">
+    <!-- 顶部紧凑区域 -->
+    <div class="header">
+      <!-- 左侧：微信读书和豆瓣 -->
+      <div class="header-left">
+        <div class="weread-login-area">
+          <button id="weread-login-btn" class="weread-login-btn" title="微信读书登录">
+            <span class="weread-icon">📱</span>
+          </button>
+          <div id="weread-avatar-area" class="weread-avatar-area hidden">
+            <img id="weread-avatar" class="weread-avatar" src="" alt="微信读书">
+          </div>
+        </div>
+        <button id="douban-btn" class="platform-btn" title="豆瓣读书">
+          <img src="icons/douban.png" alt="豆瓣" class="platform-logo">
+        </button>
+      </div>
+
+      <!-- 中间：Logo -->
+      <div class="logo-area">
+        <img src="icons/icon128.png" width="32" height="32" class="logo-icon" alt="聚念">
+        <span class="app-name">聚念</span>
+      </div>
+
+      <!-- 右侧：设置按钮 -->
+      <button id="settings-btn" class="settings-btn" title="设置">⚙️</button>
+    </div>
+
+    <!-- 主视图 -->
+    <div id="main-view" class="main-view">
+      <!-- 聚念账号 -->
+      <div class="section auth-section collapsed">
+        <div class="auth-header" id="auth-toggle">
+          <span class="auth-arrow">▶</span>
+          <span class="auth-title">🔐 聚念账号</span>
+          <span id="auth-status-badge" class="status-badge">未登录</span>
+        </div>
+        <div class="auth-content" id="auth-content">
+          <div id="auth-container"></div>
+        </div>
+      </div>
+
+      <!-- 豆瓣同步区域 -->
+      <div class="section">
+        <div class="section-header">
+          <h2>🎬📚 豆瓣同步</h2>
+          <span id="douban-status" class="status-badge">检测中...</span>
+        </div>
+
+        <!-- 自动检测的内容 -->
+        <div id="douban-info" class="douban-info hidden">
+          <div class="content-card">
+            <img id="douban-cover" class="content-cover" src="" alt="">
+            <div class="content-info">
+              <div id="douban-title" class="content-title">-</div>
+              <div id="douban-meta" class="content-meta">-</div>
+            </div>
+          </div>
+          <button id="sync-to-notion" class="btn primary btn-block">📤 同步到 Notion</button>
+        </div>
+
+        <!-- 批量同步区域 -->
+        <div class="batch-sync-area" style="margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border);">
+          <div class="batch-sync-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+            <span style="font-weight: 500;">📦 批量同步</span>
+            <span id="batch-sync-status" class="status-badge" style="background: #888888;">未配置</span>
+          </div>
+          
+          <div id="batch-sync-not-configured" class="hint-box">
+            <p>批量同步可一次性导入所有豆瓣标记。</p>
+            <p>请在 <b>设置 → 数据库 → 豆瓣批量同步</b> 中配置 AUTH_TOKEN。</p>
+          </div>
+
+          <div id="batch-sync-controls" class="hidden">
+            <div class="form-group compact" style="margin-bottom: 12px;">
+              <label>同步类型</label>
+              <div style="display: flex; gap: 12px;">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="batch-sync-movie" checked>
+                  <span>🎬 电影</span>
+                </label>
+                <label class="checkbox-label">
+                  <input type="checkbox" id="batch-sync-book" checked>
+                  <span>📚 图书</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group compact" style="margin-bottom: 12px;">
+              <label class="checkbox-label">
+                <input type="checkbox" id="batch-sync-fix-icon" checked>
+                <span>🖼 补全标题图标（缺失才补）</span>
+              </label>
+            </div>
+
+            <div class="form-group compact" style="margin-bottom: 12px;">
+              <label class="checkbox-label">
+                <input type="checkbox" id="batch-sync-fast-mode" checked>
+                <span>⚡ 快速模式（跳过 AI 和微信读书搜索）</span>
+              </label>
+              <small style="margin-left: 24px; color: var(--text-muted);">先快速同步基础字段，之后可单独补全 AI</small>
+            </div>
+
+            <div class="form-group compact" style="margin-bottom: 12px;">
+              <label class="checkbox-label">
+                <input type="checkbox" id="batch-sync-skip-existing" checked>
+                <span>🔄 跳过已存在（只同步新增）</span>
+              </label>
+            </div>
+
+            <div id="batch-sync-progress" class="sync-status hidden">
+              <div class="sync-progress">
+                <span id="batch-sync-text">准备中...</span>
+                <span id="batch-sync-count"></span>
+              </div>
+              <div class="progress-bar">
+                <div id="batch-sync-bar" class="progress-fill"></div>
+              </div>
+            </div>
+
+            <div class="btn-group" style="margin-top: 12px;">
+              <button id="batch-sync-start" class="btn primary">🚀 开始批量同步</button>
+              <button id="batch-ai-fill" class="btn secondary">🤖 补全 AI 字段</button>
+              <button id="batch-sync-stop" class="btn secondary hidden">⏹ 停止</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- AI 补全进度 -->
+      <div id="ai-fill-modal" class="modal hidden">
+        <div class="modal-content">
+          <h3>🤖 AI 字段补全</h3>
+          <p class="hint">扫描 Notion 数据库，为缺少 AI 字段的条目补全分析</p>
+          <div class="form-group compact">
+            <label>补全类型</label>
+            <select id="ai-fill-type">
+              <option value="book">📚 图书</option>
+              <option value="movie">🎬 电影</option>
+            </select>
+          </div>
+          <div class="form-group compact">
+            <label>检测字段（留空则检测所有 AI 字段）</label>
+            <input type="text" id="ai-fill-check-field" placeholder="如：AI标签">
+            <small>只补全该字段为空的条目</small>
+          </div>
+          <div id="ai-fill-progress" class="sync-status hidden">
+            <div class="sync-progress">
+              <span id="ai-fill-text">准备中...</span>
+              <span id="ai-fill-count"></span>
+            </div>
+            <div class="progress-bar">
+              <div id="ai-fill-bar" class="progress-fill"></div>
+            </div>
+          </div>
+          <div class="btn-group" style="margin-top: 12px;">
+            <button id="ai-fill-start" class="btn primary">开始补全</button>
+            <button id="ai-fill-stop" class="btn secondary hidden">⏹ 停止</button>
+            <button id="ai-fill-close" class="btn secondary">关闭</button>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- 微信读书笔记同步 -->
+      <div class="section">
+        <h3>📝 微信读书笔记</h3>
+        <button id="weread-load-shelf" class="btn secondary btn-block">加载有笔记的书籍</button>
+
+        <!-- 加载进度 -->
+        <div id="weread-load-progress" class="sync-status hidden">
+          <div class="sync-progress">
+            <span id="weread-load-text">扫描书架中...</span>
+            <span id="weread-load-count"></span>
+          </div>
+          <div class="progress-bar">
+            <div id="weread-load-bar" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <div id="weread-shelf" class="weread-shelf hidden">
+          <div id="weread-shelf-list" class="weread-shelf-list"></div>
+        </div>
+
+        <div id="weread-sync-status" class="sync-status hidden">
+          <div class="sync-progress">
+            <span id="weread-sync-text">准备同步...</span>
+            <span id="weread-sync-count"></span>
+          </div>
+          <div class="progress-bar">
+            <div id="weread-sync-bar" class="progress-fill"></div>
+          </div>
+        </div>
+
+        <!-- AI 智能推荐 -->
+        <div id="weread-ai-recommendation" class="weread-ai-recommendation hidden">
+          <div class="divider"></div>
+          <div class="card-header">
+            <h2>✨ AI 智能推荐</h2>
+          </div>
+          <p id="weread-ai-recommend-text" class="hint"></p>
+          <div id="weread-ai-options" class="weread-ai-options"></div>
+        </div>
+      </div>
+
+      <!-- 小宇宙播客 -->
+      <div class="section">
+        <h3>🎙️ 小宇宙播客</h3>
+        <div class="form-group compact">
+          <input type="text" id="xyz-search-input" placeholder="粘贴小宇宙链接（单集或播客）">
+          <button id="xyz-search-btn" class="btn primary btn-block">解析链接</button>
+        </div>
+        <div id="xyz-search-result" class="xyz-search-result hidden"></div>
+
+        <div id="xyz-player" class="xyz-player hidden">
+          <div class="xyz-player-info">
+            <img id="xyz-player-cover" class="xyz-player-cover" src="" alt="">
+            <div class="xyz-player-text">
+              <div id="xyz-player-title" class="xyz-player-title">未播放</div>
+              <div id="xyz-player-podcast" class="xyz-player-podcast"></div>
+            </div>
+          </div>
+          <div class="xyz-player-progress">
+            <span id="xyz-player-current">00:00</span>
+            <input type="range" id="xyz-player-seek" class="xyz-player-seek" min="0" max="100" value="0">
+            <span id="xyz-player-duration">00:00</span>
+          </div>
+          <div class="xyz-player-controls">
+            <button id="xyz-player-backward" class="xyz-player-btn" title="后退15秒">⏪</button>
+            <button id="xyz-player-play" class="xyz-player-btn xyz-player-btn-main" title="播放/暂停">▶️</button>
+            <button id="xyz-player-forward" class="xyz-player-btn" title="快进15秒">⏩</button>
+            <select id="xyz-player-speed" class="xyz-player-speed">
+              <option value="0.5">0.5x</option>
+              <option value="0.75">0.75x</option>
+              <option value="1" selected>1x</option>
+              <option value="1.25">1.25x</option>
+              <option value="1.5">1.5x</option>
+              <option value="2">2x</option>
+            </select>
+          </div>
+          <button id="xyz-sync-notion" class="btn primary btn-block">📤 同步到 Notion</button>
+        </div>
+        <div id="xyz-player-empty" class="xyz-player-empty">
+          <p>搜索播客或粘贴链接开始收听</p>
+        </div>
+
+        <div class="batch-sync-area" style="margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border);">
+          <div class="batch-sync-header" style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+            <span style="font-weight: 500;">📦 批量同步</span>
+            <span id="xyz-batch-sync-status" class="status-badge" style="background: #888888;">未配置</span>
+          </div>
+          
+          <div id="xyz-batch-sync-not-configured" class="hint-box">
+            <p>批量同步可一次性导入所有小宇宙数据。</p>
+            <p>请在 <b>设置 → 数据库 → 小宇宙批量同步</b> 中配置 Token。</p>
+          </div>
+
+          <div id="xyz-batch-sync-controls" class="hidden">
+            <div class="form-group compact" style="margin-bottom: 12px;">
+              <label>同步类型</label>
+              <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                <label class="checkbox-label">
+                  <input type="checkbox" id="xyz-batch-sync-subscription" checked>
+                  <span>📻 订阅</span>
+                </label>
+                <label class="checkbox-label">
+                  <input type="checkbox" id="xyz-batch-sync-history">
+                  <span>🎧 收听历史</span>
+                </label>
+                <label class="checkbox-label">
+                  <input type="checkbox" id="xyz-batch-sync-favorite">
+                  <span>❤️ 收藏 (STT+AI)</span>
+                </label>
+              </div>
+              <div class="hint-box" style="margin-top: 8px; padding: 8px; background: #f0f9ff; border-radius: 6px; font-size: 12px;">
+                <p style="margin: 0 0 4px 0;"><b>💡 同步说明：</b></p>
+                <p style="margin: 0 0 4px 0;">• 订阅/历史：快速同步基础信息</p>
+                <p style="margin: 0 0 4px 0;">• <b>收藏</b>：自动语音转文字 + AI 分析（需配置百炼 STT）</p>
+                <p style="margin: 0; color: #666;">• 特别重要的播客可手动用<a href="https://tingwu.aliyun.com" target="_blank" style="color: #3b82f6;">通义听悟</a>转录（有免费额度）</p>
+              </div>
+            </div>
+
+
+            <div id="xyz-batch-sync-progress" class="sync-status hidden">
+              <div class="sync-progress">
+                <span id="xyz-batch-sync-text">准备中...</span>
+                <span id="xyz-batch-sync-count"></span>
+              </div>
+              <div class="progress-bar">
+                <div id="xyz-batch-sync-bar" class="progress-fill"></div>
+              </div>
+            </div>
+
+            <div class="btn-group" style="margin-top: 12px;">
+              <button id="xyz-batch-sync-start" class="btn primary">🚀 开始批量同步</button>
+              <button id="xyz-batch-sync-stop" class="btn secondary hidden">⏹ 停止</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 每日新闻 -->
+      <div class="section">
+        <h3>📰 每日新闻</h3>
+        <p class="hint">使用 Tavily AI 搜索获取今日 AI 新闻和国内国际新闻</p>
+        <button id="fetch-news-btn" class="btn primary btn-block">📰 获取今日新闻</button>
+
+        <div id="news-preview" class="news-preview hidden">
+          <div id="news-list" class="news-list"></div>
+          <button id="sync-news-btn" class="btn primary btn-block hidden">📤 同步到 Notion</button>
+        </div>
+      </div>
+
+      <!-- 连接状态 -->
+      <div class="footer-status">
+        <div id="notion-status" class="status-item">
+          <span class="status-dot disconnected"></span>
+          <span class="status-text">未配置 Notion</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 设置视图 -->
+    <div id="settings-view" class="settings-view hidden">
+      <div class="settings-header">
+        <button id="back-btn" class="back-btn">← 返回</button>
+        <h2>设置</h2>
+      </div>
+
+      <!-- 设置标签页 -->
+      <div class="settings-tabs">
+        <button class="settings-tab active" data-tab="database">数据库</button>
+        <button class="settings-tab" data-tab="ai">AI增强</button>
+        <button class="settings-tab" data-tab="fields">字段映射</button>
+        <button class="settings-tab" data-tab="preference">偏好</button>
+        <button class="settings-tab" data-tab="guide">📖 使用说明</button>
+      </div>
+
+      <!-- 数据库配置 -->
+      <div id="settings-database" class="settings-content active">
+        <div class="section compact">
+          <div class="tip-card">
+            <div class="tip-icon">💡</div>
+            <div class="tip-content">
+              <strong>使用说明</strong>
+              <p>1. 创建 Notion 集成（Integration）获取 Token</p>
+              <p>2. 在数据库页面点击 <b>···</b> → <b>连接</b> → 添加你的集成</p>
+              <p>3. <b class="warning">复制数据库链接，不是页面链接！</b>在数据库标题右侧点击 <b>···</b> → <b>复制链接</b></p>
+            </div>
+          </div>
+
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+            <h3 style="margin: 0;">Notion 连接</h3>
+            <span id="connection-status" class="status-badge" style="background: #ef4444;">未配置</span>
+          </div>
+
+          <div class="form-group compact">
+            <label for="notion-token">🔑 Notion Token
+              <a href="https://www.notion.so/my-integrations" target="_blank" class="help-link">获取</a>
+            </label>
+            <div class="input-with-action">
+              <input type="password" id="notion-token" placeholder="secret_xxx...">
+              <button class="btn-icon" id="toggle-notion-token">👁</button>
+            </div>
+          </div>
+
+          <div class="db-list">
+            <div class="db-item">
+              <div class="db-icon">🎬</div>
+              <div class="db-info">
+                <label for="movie-database">电影 / 剧集</label>
+                <input type="text" id="movie-database" placeholder="数据库ID或URL">
+              </div>
+            </div>
+
+            <div class="db-item">
+              <div class="db-icon">📚</div>
+              <div class="db-info">
+                <label for="book-database">图书 / 阅读</label>
+                <input type="text" id="book-database" placeholder="数据库ID或URL">
+              </div>
+            </div>
+
+            <div class="db-item">
+              <div class="db-icon">🎙️</div>
+              <div class="db-info">
+                <label for="podcast-database">播客 / 音频</label>
+                <input type="text" id="podcast-database" placeholder="数据库ID或URL">
+              </div>
+            </div>
+
+            <div class="db-item">
+              <div class="db-icon">🎵</div>
+              <div class="db-info">
+                <label for="music-database">音乐 / 专辑</label>
+                <input type="text" id="music-database" placeholder="数据库ID或URL（可选）">
+              </div>
+            </div>
+
+            <div class="db-item">
+              <div class="db-icon">📰</div>
+              <div class="db-info">
+                <label for="news-database">每日新闻</label>
+                <input type="text" id="news-database" placeholder="数据库ID或URL（可选）">
+              </div>
+            </div>
+          </div>
+
+          <div class="btn-group">
+            <button id="save-config" class="btn primary">💾 保存配置</button>
+            <button id="test-connection" class="btn secondary">🔗 测试连接</button>
+          </div>
+        </div>
+
+        <!-- 微信读书配置（简化） -->
+        <div class="section compact">
+          <h3>📱 微信读书笔记</h3>
+          <p class="hint">配置笔记同步的目标数据库。登录管理请点击左上角微信图标。</p>
+
+          <!-- 笔记数据库配置 -->
+          <div class="form-group compact">
+            <label for="weread-notes-database">📝 笔记数据库</label>
+            <input type="text" id="weread-notes-database" placeholder="Notion 书籍数据库 ID 或 URL（与豆瓣图书同步的同一个数据库）">
+            <small>微信读书笔记将同步到已存在的书籍页面中</small>
+          </div>
+          <button id="save-weread-notes-config" class="btn btn-small">保存配置</button>
+        </div>
+
+        <!-- 每日新闻配置 -->
+        <div class="section compact">
+          <h3>📰 每日新闻</h3>
+          <p class="hint">配置 Tavily API 获取每日 AI 新闻和国内国际新闻</p>
+
+          <div class="tip-card">
+            <div class="tip-icon">💡</div>
+            <div class="tip-content">
+              <strong>Tavily API</strong>
+              <p>专为 AI Agent 设计的搜索 API，每月 1000 次免费额度</p>
+              <p><a href="https://tavily.com" target="_blank">点击获取 API Key</a></p>
+            </div>
+          </div>
+
+          <div class="form-group compact">
+            <label for="tavily-api-key">🔑 Tavily API Key</label>
+            <div class="input-with-action">
+              <input type="password" id="tavily-api-key" placeholder="tvly-xxx...">
+              <button class="btn-icon" id="toggle-tavily-key">👁</button>
+            </div>
+          </div>
+
+          <div class="form-group compact">
+            <label for="news-language">🌐 搜索语言</label>
+            <select id="news-language">
+              <option value="zh">中文</option>
+              <option value="en">英文</option>
+            </select>
+          </div>
+
+          <div class="subsection" style="margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border);">
+            <div class="subsection-header">
+              <span>⏰ 自动同步</span>
+            </div>
+
+            <div class="form-group compact">
+              <label class="checkbox-label">
+                <input type="checkbox" id="news-auto-sync">
+                <span>启用每日自动同步</span>
+              </label>
+              <small>开启后，每天会在指定时间自动获取新闻并同步到 Notion</small>
+            </div>
+
+            <div id="news-auto-sync-config" class="hidden">
+              <div class="form-group compact">
+                <label for="news-sync-time">同步时间</label>
+                <input type="time" id="news-sync-time" value="08:00">
+                <small>每天在此时间自动同步（需要浏览器保持运行）</small>
+              </div>
+
+              <div id="news-sync-status" class="hint-box" style="margin-top: 12px;">
+                <span id="news-last-sync">上次同步: 未同步</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="btn-group">
+            <button id="save-news-config" class="btn primary">💾 保存</button>
+            <button id="test-tavily" class="btn secondary">🧪 测试</button>
+          </div>
+        </div>
+
+        <!-- 豆瓣自动同步 -->
+        <div class="section compact">
+          <h3>⚡ 豆瓣自动同步</h3>
+          <p class="hint">在豆瓣标记「想看/在看/看过」或评分后，自动同步到 Notion</p>
+
+          <div class="form-group compact">
+            <label class="checkbox-label">
+              <input type="checkbox" id="auto-sync-enabled" checked>
+              <span>启用自动同步</span>
+            </label>
+            <small>开启后，当你在豆瓣页面标记状态、评分或写短评时，会自动同步到 Notion</small>
+          </div>
+
+          <button id="save-auto-sync" class="btn primary" style="margin-top: 12px;">💾 保存</button>
+        </div>
+
+        <!-- 豆瓣批量同步 -->
+        <div class="section compact">
+          <h3>📦 豆瓣批量同步</h3>
+          <p class="hint">一次性同步所有豆瓣标记（想看/在看/看过）到 Notion，类似原 GitHub Actions 功能</p>
+
+          <div class="collapsible-section" id="token-tutorial-section">
+            <div class="collapsible-header" id="token-tutorial-toggle">
+              <span class="collapsible-arrow">▶</span>
+              <span class="collapsible-title">📖 如何获取 AUTH_TOKEN（点击展开详细教程）</span>
+            </div>
+            <div class="collapsible-content" id="token-tutorial-content">
+              <div class="tutorial-steps">
+                <div class="tutorial-note" style="margin-bottom: 16px; background: #f5f5f5; border-color: #eaeaea;">
+                  <div class="note-icon">💡</div>
+                  <div class="note-content">
+                    <b>推荐方案：使用雷电模拟器</b>
+                    <p style="margin: 4px 0; color: #666666;">由于豆瓣 App 有证书校验（SSL Pinning），真机抓包较困难。使用安卓模拟器 + Root 权限是最简单可靠的方式。</p>
+                  </div>
+                </div>
+
+                <div class="tutorial-step">
+                  <div class="step-number">1</div>
+                  <div class="step-content">
+                    <h4>安装雷电模拟器</h4>
+                    <p>下载并安装 <a href="https://www.ldmnq.com/" target="_blank">雷电模拟器</a>（Windows/Mac）</p>
+                    <p><b>⚠️ 重要设置（安装后必做）：</b></p>
+                    <ul>
+                      <li>打开模拟器 <b>设置</b>（右上角齿轮图标）</li>
+                      <li>进入 <b>其他设置</b></li>
+                      <li>开启 <b>Root 权限</b></li>
+                      <li>开启 <b>System.vmdk 可写入</b>（或「磁盘共享」）</li>
+                      <li>保存设置并 <b>重启模拟器</b></li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="tutorial-step">
+                  <div class="step-number">2</div>
+                  <div class="step-content">
+                    <h4>安装必要的 App</h4>
+                    <p>在模拟器中安装以下应用（下载后拖拽 APK 到模拟器窗口即可安装）：</p>
+                    <ul>
+                      <li><b>豆瓣 App</b>：<a href="https://www.douban.com/doubanapp/" target="_blank">豆瓣官网下载</a></li>
+                      <li><b>Root Explorer</b> 和 <b>Reqable</b>：<a href="https://pan.quark.cn/s/0dd006407650?pwd=sRsy" target="_blank">网盘下载</a></li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="tutorial-step">
+                  <div class="step-number">3</div>
+                  <div class="step-content">
+                    <h4>安装抓包证书到系统目录</h4>
+                    <p>打开模拟器中的 <b>Reqable</b>：</p>
+                    <ul>
+                      <li>点击左上角 <b>菜单</b> → <b>安装证书</b></li>
+                      <li>切换到 <b>「Root设备」</b> 标签</li>
+                      <li>在「手动复制文件」部分，点击证书链接（如 <code>587da234.0</code>）下载证书</li>
+                      <li>记住保存位置（一般在 <code>/sdcard/Download</code>）</li>
+                    </ul>
+                    <p style="margin-top: 8px;"><b>用 Root Explorer 复制证书：</b></p>
+                    <ul>
+                      <li>打开 <b>Root Explorer</b>，首次打开时 <b>授予 Root 权限</b></li>
+                      <li>找到下载的证书文件，长按 → <b>复制</b></li>
+                      <li>导航到 <code>/system/etc/security/cacerts/</code></li>
+                      <li>点击 <b>粘贴</b>，弹出权限提示时选择 <b>允许</b></li>
+                    </ul>
+                    <p class="hint-text">复制完成后重启模拟器使证书生效</p>
+                  </div>
+                </div>
+
+                <div class="tutorial-step">
+                  <div class="step-number">4</div>
+                  <div class="step-content">
+                    <h4>抓包获取 Token</h4>
+                    <ul>
+                      <li>打开模拟器中的 <b>Reqable</b>，点击右下角按钮 <b>开始抓包</b>（按钮变绿）</li>
+                      <li>打开 <b>豆瓣 App</b>，登录你的账号，随便浏览一下</li>
+                      <li>回到 Reqable，在搜索框输入 <code>frodo.douban.com</code> 筛选请求</li>
+                      <li>点击任意一条请求，查看 <b>Headers（请求头）</b></li>
+                      <li>找到 <code>Authorization: Bearer xxxxxx</code></li>
+                      <li>复制 <b>Bearer 后面的部分</b>（不含 "Bearer " 前缀）</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="tutorial-step">
+                  <div class="step-number">5</div>
+                  <div class="step-content">
+                    <h4>获取豆瓣用户名</h4>
+                    <p>打开豆瓣网页版个人主页，URL 格式为：</p>
+                    <div class="code-block">
+                      <code>https://www.douban.com/people/<b>你的用户名</b>/</code>
+                    </div>
+                    <p>复制 <code>/people/</code> 和 <code>/</code> 之间的部分</p>
+                  </div>
+                </div>
+
+                <div class="tutorial-note">
+                  <div class="note-icon">⚠️</div>
+                  <div class="note-content">
+                    <b>注意事项</b>
+                    <ul>
+                      <li>Token 有效期约 30 天，过期需重新获取</li>
+                      <li>Token 是敏感信息，请勿分享给他人</li>
+                      <li>批量同步会调用豆瓣 API，请勿频繁操作</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="collapsible-section" id="alt-tutorial-section" style="margin-top: 16px;">
+                  <div class="collapsible-header" id="alt-tutorial-toggle">
+                    <span class="collapsible-arrow">▶</span>
+                    <span class="collapsible-title">📱 其他抓包方式（真机/iOS）</span>
+                  </div>
+                  <div class="collapsible-content" id="alt-tutorial-content">
+                    <div style="padding: 12px;">
+                      <p><b>iOS 用户：</b></p>
+                      <ul>
+                        <li>使用 <b>Stream</b> 或 <b>Thor</b>（App Store 下载）</li>
+                        <li>按 App 内提示安装并信任证书</li>
+                        <li>抓取豆瓣 App 或微信小程序的请求</li>
+                      </ul>
+                      <p style="margin-top: 12px;"><b>Android 真机（需 Root）：</b></p>
+                      <ul>
+                        <li>使用 <b>Reqable</b> 并将证书安装到系统目录</li>
+                        <li>非 Root 设备可能无法抓取豆瓣（有 SSL Pinning）</li>
+                      </ul>
+                      <p style="margin-top: 12px;"><b>电脑端抓包工具：</b></p>
+                      <ul>
+                        <li><a href="https://www.charlesproxy.com/" target="_blank">Charles</a>（macOS/Windows，付费）</li>
+                        <li><a href="https://www.telerik.com/fiddler" target="_blank">Fiddler</a>（Windows 免费）</li>
+                        <li><a href="https://reqable.com/" target="_blank">Reqable</a>（跨平台，免费）</li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group compact" style="margin-top: 16px;">
+            <label for="douban-auth-token">🔑 豆瓣 AUTH_TOKEN</label>
+            <div class="input-with-action">
+              <input type="password" id="douban-auth-token" placeholder="粘贴 Bearer 后面的 token 值">
+              <button class="btn-icon" id="toggle-douban-token">👁</button>
+            </div>
+          </div>
+
+          <div class="form-group compact">
+            <label for="douban-batch-username">👤 豆瓣用户名</label>
+            <input type="text" id="douban-batch-username" placeholder="你的豆瓣 ID">
+            <small>如 douban.com/people/<b>xxx</b>/ 中的 xxx</small>
+          </div>
+
+          <div class="form-group compact">
+            <label for="worker-url">🌐 Worker URL（可选）</label>
+            <input type="text" id="worker-url" placeholder="https://xxx.workers.dev">
+            <small>用于豆瓣批量同步（绕过浏览器限制）。留空使用默认公共 Worker；建议填写你自己的。</small>
+          </div>
+
+          <button id="save-batch-config" class="btn primary" style="margin-top: 12px;">💾 保存批量同步配置</button>
+        </div>
+
+        <!-- 小宇宙批量同步 -->
+        <div class="section compact">
+          <h3>🎙️ 小宇宙批量同步</h3>
+          <p class="hint">一次性同步所有小宇宙订阅、收听历史、收藏到 Notion</p>
+
+          <div class="collapsible-section" id="xyz-token-tutorial-section">
+            <div class="collapsible-header" id="xyz-token-tutorial-toggle">
+              <span class="collapsible-arrow">▶</span>
+              <span class="collapsible-title">📖 如何获取小宇宙 Token（点击展开）</span>
+            </div>
+            <div class="collapsible-content" id="xyz-token-tutorial-content">
+              <div class="tutorial-steps">
+                <div class="tutorial-note" style="margin-bottom: 16px;">
+                  <div class="note-icon">💡</div>
+                  <div class="note-content">
+                    <b>获取方式：抓包小宇宙 App</b>
+                    <p>使用 Charles/Fiddler/Reqable 抓包，获取请求头中的 Token</p>
+                  </div>
+                </div>
+
+                <div class="tutorial-step">
+                  <div class="step-number">1</div>
+                  <div class="step-content">
+                    <h4>配置抓包工具</h4>
+                    <p>参考上方豆瓣批量同步的抓包教程配置证书和代理</p>
+                  </div>
+                </div>
+
+                <div class="tutorial-step">
+                  <div class="step-number">2</div>
+                  <div class="step-content">
+                    <h4>抓取小宇宙请求</h4>
+                    <ul>
+                      <li>打开小宇宙 App，随便浏览一下</li>
+                      <li>在抓包工具中筛选 <code>api.xiaoyuzhoufm.com</code></li>
+                      <li>点击任意请求，查看 <b>Headers（请求头）</b></li>
+                      <li>找到 <code>x-jike-refresh-token</code> 并复制</li>
+                    </ul>
+                  </div>
+                </div>
+
+                <div class="tutorial-note">
+                  <div class="note-icon">⚠️</div>
+                  <div class="note-content">
+                    <b>注意事项</b>
+                    <ul>
+                      <li>只需要 <b>Refresh Token</b>，Access Token 会自动获取</li>
+                      <li>Refresh Token 有效期较长（几周到几个月）</li>
+                      <li>Token 是敏感信息，请勿分享给他人</li>
+                    </ul>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group compact" style="margin-top: 16px;">
+            <label for="xyz-refresh-token">🔑 Refresh Token</label>
+            <div class="input-with-action">
+              <input type="password" id="xyz-refresh-token" placeholder="x-jike-refresh-token 值">
+              <button class="btn-icon" id="toggle-xyz-refresh-token">👁</button>
+            </div>
+            <small>有效期较长（几周到几个月），Access Token 会自动获取</small>
+          </div>
+
+          <div class="form-group compact">
+            <label for="xyz-device-id">📱 Device ID</label>
+            <div class="input-with-action">
+              <input type="text" id="xyz-device-id" placeholder="x-jike-device-id 值（UUID 格式）">
+              <button class="btn-icon" id="generate-xyz-device-id" title="生成随机 UUID">🎲</button>
+            </div>
+            <small>抓包获取，或点击 🎲 生成随机 UUID（首次使用建议生成新的）</small>
+          </div>
+
+          <button id="save-xyz-batch-config" class="btn primary" style="margin-top: 12px;">💾 保存小宇宙配置</button>
+        </div>
+      </div>
+
+      <!-- AI 增强配置 -->
+      <div id="settings-ai" class="settings-content">
+        <div class="section compact">
+          <div class="tip-card">
+            <div class="tip-icon">🤖</div>
+            <div class="tip-content">
+              <strong>AI 智能分析</strong>
+              <p>配置 AI 服务后，同步内容时会自动分析并填充AI字段</p>
+              <p>AI字段配置请前往"字段映射"标签页的各个子标签中设置</p>
+              <p><b>智谱 GLM 两种模式：</b></p>
+              <ul style="margin: 4px 0; padding-left: 20px; font-size: 12px;">
+                <li><b>按量付费</b>：在 open.bigmodel.cn 充值，按调用量计费</li>
+                <li><b>Coding资源包</b>：在 z.ai 订阅月费套餐，获取专用 API Key</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>🤖 AI 服务商</label>
+            <select id="ai-provider">
+              <option value="">不使用 AI</option>
+              <optgroup label="国际服务">
+                <option value="openai">OpenAI (ChatGPT)</option>
+                <option value="claude">Claude (Anthropic)</option>
+                <option value="gemini">Gemini (Google)</option>
+              </optgroup>
+              <optgroup label="国内服务">
+                <option value="qwen">通义千问 (阿里)</option>
+                <option value="glm">GLM (智谱) - 按量付费</option>
+                <option value="glm-coding">GLM (智谱) - Coding资源包</option>
+                <option value="deepseek">DeepSeek</option>
+                <option value="moonshot">Moonshot (月之暗面)</option>
+                <option value="doubao">豆包 (字节)</option>
+                <option value="baichuan">百川</option>
+                <option value="minimax">MiniMax</option>
+                <option value="yi">零一万物 (Yi)</option>
+              </optgroup>
+              <optgroup label="其他">
+                <option value="custom">自定义 API</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <div id="ai-config-fields" class="hidden">
+            <div class="form-group compact">
+              <label for="ai-api-key">🔑 API Key
+                <a id="ai-help-link" href="#" target="_blank" class="help-link">获取</a>
+              </label>
+              <div class="input-with-action">
+                <input type="password" id="ai-api-key" placeholder="输入 API Key">
+                <button class="btn-icon" id="toggle-ai-api-key">👁</button>
+              </div>
+            </div>
+
+            <div class="form-group compact">
+              <label for="ai-model">🎯 模型名称
+                <a id="ai-models-link" href="#" target="_blank" class="help-link">查看可用模型</a>
+              </label>
+              <input type="text" id="ai-model" placeholder="输入模型名称">
+              <small id="ai-model-hint" class="hint-text"></small>
+            </div>
+
+            <div id="custom-endpoint-group" class="form-group compact hidden">
+              <label for="ai-endpoint">🌐 API地址</label>
+              <input type="text" id="ai-endpoint" placeholder="https://api.example.com/v1/chat/completions">
+              <small>OpenAI 兼容格式</small>
+            </div>
+
+            <div id="ai-note" class="hint-box hidden"></div>
+
+            <div class="btn-group">
+              <button id="save-ai" class="btn primary">💾 保存</button>
+              <button id="test-ai" class="btn secondary">🧪 测试</button>
+            </div>
+          </div>
+
+          <!-- 语音转文字配置 -->
+          <div class="subsection" style="margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border);">
+            <div class="subsection-header">
+              <span>🎙️ 语音转文字 (小宇宙播客)</span>
+              <small>将播客音频转为文字，支持多种服务商</small>
+            </div>
+
+            <div class="form-group compact">
+              <label class="checkbox-label">
+                <input type="checkbox" id="stt-enabled">
+                <span>启用播客语音转文字功能</span>
+              </label>
+              <small>开启后，同步小宇宙播客时会自动进行语音转录</small>
+            </div>
+
+            <div id="stt-config-fields" class="hidden">
+              <div class="form-group compact">
+                <label for="stt-provider">🏢 服务商</label>
+                <select id="stt-provider">
+                  <option value="dashscope">阿里云百炼（国内推荐）</option>
+                  <option value="tingwu">通义听悟（3个月免费）</option>
+                  <option value="deepgram">Deepgram（$200免费额度）</option>
+                  <option value="groq">Groq Whisper（完全免费）</option>
+                </select>
+              </div>
+
+              <!-- 阿里云百炼配置 -->
+              <div id="stt-dashscope-config" class="stt-provider-config">
+                <div class="tip-card" style="margin-bottom: 12px;">
+                  <div class="tip-icon">💡</div>
+                  <div class="tip-content">
+                    <p style="margin: 0 0 4px 0; font-size: 12px;"><b>阿里云百炼</b> - 国内访问稳定，支持URL直传</p>
+                    <p style="margin: 0; font-size: 12px;">
+                      <a href="https://bailian.console.aliyun.com/?apiKey=1#/api-key" target="_blank">👉 获取 API Key</a>
+                      （新用户有10小时免费额度，约 ¥2.88/小时）
+                    </p>
+                  </div>
+                </div>
+                <div class="tip-card warning" style="margin-bottom: 12px;">
+                  <div class="tip-icon">⚠️</div>
+                  <div class="tip-content">
+                    <p style="margin: 0; font-size: 12px;">如遇"网络请求失败"，请：1) 关闭代理/VPN 2) 确保能访问 dashscope.aliyuncs.com</p>
+                  </div>
+                </div>
+                <div class="form-group compact">
+                  <label for="stt-dashscope-key">🔑 百炼 API Key</label>
+                  <div class="input-with-action">
+                    <input type="password" id="stt-dashscope-key" placeholder="sk-xxx...">
+                    <button class="btn-icon" id="toggle-stt-dashscope-key">👁</button>
+                  </div>
+                </div>
+                <div class="form-group compact">
+                  <label for="stt-dashscope-model">🎯 识别模型</label>
+                  <select id="stt-dashscope-model">
+                    <option value="paraformer-v2">Paraformer-v2（推荐，¥0.00008/秒）</option>
+                    <option value="paraformer-mtl-v1">Paraformer-mtl（多语言，¥0.0003/秒）</option>
+                    <option value="sensevoice-v1">SenseVoice（情感识别，¥0.0007/秒）</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- 通义听悟配置 -->
+              <div id="stt-tingwu-config" class="stt-provider-config hidden">
+                <div class="tip-card" style="margin-bottom: 12px;">
+                  <div class="tip-icon">🎁</div>
+                  <div class="tip-content">
+                    <p style="margin: 0 0 4px 0; font-size: 12px;"><b>通义听悟</b> - 新用户 3 个月免费试用！支持 URL 直传，最长6小时音频</p>
+                    <p style="margin: 0 0 4px 0; font-size: 12px;"><b>开通步骤：</b></p>
+                    <p style="margin: 0 0 4px 0; font-size: 12px;">
+                      1. <a href="https://nls-portal.console.aliyun.com/tingwu/overview" target="_blank">👉 打开听悟控制台</a> 开通服务<br>
+                      2. <a href="https://ram.console.aliyun.com/manage/ak" target="_blank">👉 获取 AccessKey</a>（建议创建子账号 Key）
+                    </p>
+                    <p style="margin: 0; font-size: 11px; color: #666;">试用期后约 ¥0.6/小时，含语音识别+AI摘要等功能</p>
+                  </div>
+                </div>
+                <div class="tip-card warning" style="margin-bottom: 12px;">
+                  <div class="tip-icon">⚠️</div>
+                  <div class="tip-content">
+                    <p style="margin: 0 0 4px 0; font-size: 12px;"><b>安全提示：</b>建议使用 RAM 子账号的 AccessKey</p>
+                    <p style="margin: 0; font-size: 11px; color: #666;">
+                      <a href="https://ram.console.aliyun.com/users" target="_blank">创建子账号</a> → 
+                      授予 <code>AliyunTingwuFullAccess</code> 权限 → 
+                      为子账号创建 AccessKey
+                    </p>
+                  </div>
+                </div>
+                <div class="form-group compact">
+                  <label for="stt-tingwu-access-key-id">🔑 AccessKey ID</label>
+                  <div class="input-with-action">
+                    <input type="password" id="stt-tingwu-access-key-id" placeholder="LTAI5t...">
+                    <button class="btn-icon" id="toggle-stt-tingwu-access-key-id">👁</button>
+                  </div>
+                </div>
+                <div class="form-group compact">
+                  <label for="stt-tingwu-access-key-secret">🔐 AccessKey Secret</label>
+                  <div class="input-with-action">
+                    <input type="password" id="stt-tingwu-access-key-secret" placeholder="AccessKey Secret">
+                    <button class="btn-icon" id="toggle-stt-tingwu-access-key-secret">👁</button>
+                  </div>
+                </div>
+                <div class="form-group compact">
+                  <label for="stt-tingwu-app-key">📱 AppKey（可选）</label>
+                  <input type="text" id="stt-tingwu-app-key" placeholder="在听悟控制台创建项目获取">
+                  <small>不填则使用默认项目</small>
+                </div>
+              </div>
+
+              <!-- Deepgram 配置 -->
+              <div id="stt-deepgram-config" class="stt-provider-config hidden">
+                <div class="tip-card" style="margin-bottom: 12px;">
+                  <div class="tip-icon">💰</div>
+                  <div class="tip-content">
+                    <p style="margin: 0 0 4px 0; font-size: 12px;"><b>Deepgram</b> - 新用户 $200 免费额度！</p>
+                    <p style="margin: 0 0 4px 0; font-size: 12px;">
+                      <a href="https://console.deepgram.com/signup" target="_blank">👉 注册账号</a> →
+                      <a href="https://console.deepgram.com/project/api-keys" target="_blank">创建 API Key</a>
+                    </p>
+                    <p style="margin: 0; font-size: 11px; color: #666;">支持URL直传，$0.0043/分钟（约 $0.26/小时），中文识别效果好</p>
+                  </div>
+                </div>
+                <div class="form-group compact">
+                  <label for="stt-deepgram-key">🔑 API Key</label>
+                  <div class="input-with-action">
+                    <input type="password" id="stt-deepgram-key" placeholder="Deepgram API Key">
+                    <button class="btn-icon" id="toggle-stt-deepgram-key">👁</button>
+                  </div>
+                </div>
+                <div class="form-group compact">
+                  <label for="stt-deepgram-model">🎯 识别模型</label>
+                  <select id="stt-deepgram-model">
+                    <option value="nova-2">Nova-2（推荐，最准确）</option>
+                    <option value="nova">Nova（快速）</option>
+                    <option value="whisper-large">Whisper Large（多语言）</option>
+                  </select>
+                </div>
+              </div>
+
+              <!-- Groq Whisper 配置 -->
+              <div id="stt-groq-config" class="stt-provider-config hidden">
+                <div class="tip-card" style="margin-bottom: 12px;">
+                  <div class="tip-icon">🆓</div>
+                  <div class="tip-content">
+                    <p style="margin: 0 0 4px 0; font-size: 12px;"><b>Groq Whisper</b> - 完全免费！</p>
+                    <p style="margin: 0 0 4px 0; font-size: 12px;">
+                      <a href="https://console.groq.com/keys" target="_blank">👉 获取免费 API Key</a>
+                    </p>
+                    <p style="margin: 0; font-size: 11px; color: #666;">基于 OpenAI Whisper，速度极快，但有限制：</p>
+                  </div>
+                </div>
+                <div class="tip-card warning" style="margin-bottom: 12px;">
+                  <div class="tip-icon">⚠️</div>
+                  <div class="tip-content">
+                    <p style="margin: 0; font-size: 12px;"><b>限制：</b>单文件最大 25MB，需要下载音频后上传，长播客可能超限</p>
+                    <p style="margin: 0; font-size: 12px;">适合：短播客（&lt;30分钟）或网络条件好的情况</p>
+                  </div>
+                </div>
+                <div class="form-group compact">
+                  <label for="stt-groq-key">🔑 API Key</label>
+                  <div class="input-with-action">
+                    <input type="password" id="stt-groq-key" placeholder="gsk_xxx...">
+                    <button class="btn-icon" id="toggle-stt-groq-key">👁</button>
+                  </div>
+                </div>
+                <div class="form-group compact">
+                  <label for="stt-groq-model">🎯 识别模型</label>
+                  <select id="stt-groq-model">
+                    <option value="whisper-large-v3">Whisper Large V3（推荐）</option>
+                    <option value="whisper-large-v3-turbo">Whisper Large V3 Turbo（更快）</option>
+                    <option value="distil-whisper-large-v3-en">Distil Whisper（仅英文，最快）</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="hint-box" style="margin: 12px 0;">
+                📄 转录文本将直接添加到播客条目的页面内容中
+              </div>
+
+              <div class="btn-group">
+                <button id="save-stt" class="btn primary">💾 保存</button>
+                <button id="test-stt" class="btn secondary">🧪 测试</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="hint-box" style="margin-top: 20px;">
+            💡 <b>提示</b>：AI 字段配置（如标签、分类、推荐理由等）请前往 <b>字段映射</b> 标签页中配置，每个内容类型都有独立的AI字段设置。
+          </div>
+        </div>
+      </div>
+
+      <!-- 字段映射配置 -->
+      <div id="settings-fields" class="settings-content">
+        <!-- 字段类型子标签 -->
+        <div class="field-type-tabs">
+          <button class="field-type-tab active" data-field-type="book">📚 图书</button>
+          <button class="field-type-tab" data-field-type="movie">🎬 电影</button>
+          <button class="field-type-tab" data-field-type="podcast">🎙️ 播客</button>
+          <button class="field-type-tab" data-field-type="music">🎵 音乐</button>
+        </div>
+
+        <!-- 图书字段 -->
+        <div id="field-type-book" class="field-type-content active">
+          <div class="section compact">
+            <div class="tip-card">
+              <div class="tip-icon">📚</div>
+              <div class="tip-content">
+                <strong>图书字段映射</strong>
+                <p>配置豆瓣图书字段和AI生成字段的Notion列名</p>
+                <p><b class="warning">⚠️ Notion 列名必须完全一致，包括大小写和空格！</b></p>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header">
+                <span>豆瓣图书字段</span>
+                <small>从豆瓣页面提取的字段，不可新增</small>
+              </div>
+              <div class="field-list" id="book-mapping"></div>
+              <button id="save-book-mapping" class="btn primary" style="margin-top:12px">💾 保存豆瓣字段</button>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header">
+                <span>🤖 AI 生成字段</span>
+                <small>AI 根据书籍信息自动生成的字段</small>
+              </div>
+              <div class="ai-field-list" id="ai-mapping"></div>
+              <div class="add-ai-field-row">
+                <input type="text" id="new-ai-field-key" placeholder="字段名（如：推荐指数）">
+                <input type="text" id="new-ai-field-value" placeholder="Notion列名">
+                <select id="new-ai-field-type">
+                  <option value="text">text</option>
+                  <option value="select">select</option>
+                  <option value="multi_select">multi_select</option>
+                  <option value="number">number</option>
+                </select>
+              </div>
+              <div class="form-group" style="margin-top: 8px;">
+                <input type="text" id="new-ai-field-prompt" placeholder="提示词（如：请给出1-10的推荐指数）">
+                <button class="btn btn-small" id="add-ai-field" style="margin-top: 8px;">+ 添加字段</button>
+              </div>
+              <button id="save-ai-mapping" class="btn primary" style="margin-top:10px">💾 保存AI字段</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 电影字段 -->
+        <div id="field-type-movie" class="field-type-content">
+          <div class="section compact">
+            <div class="tip-card">
+              <div class="tip-icon">🎬</div>
+              <div class="tip-content">
+                <strong>电影字段映射</strong>
+                <p>配置豆瓣电影字段和AI生成字段的Notion列名</p>
+                <p><b class="warning">⚠️ Notion 列名必须完全一致，包括大小写和空格！</b></p>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header">
+                <span>豆瓣电影字段</span>
+                <small>从豆瓣页面提取的字段，不可新增</small>
+              </div>
+              <div class="field-list" id="movie-mapping"></div>
+              <button id="save-movie-mapping" class="btn primary" style="margin-top:12px">💾 保存豆瓣字段</button>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header">
+                <span>🤖 AI 生成字段（电影）</span>
+                <small>AI 根据电影信息自动生成的字段</small>
+              </div>
+              <div class="ai-field-list" id="movie-ai-mapping"></div>
+              <div class="add-ai-field-row">
+                <input type="text" id="new-movie-ai-field-key" placeholder="字段名（如：推荐理由）">
+                <input type="text" id="new-movie-ai-field-value" placeholder="Notion列名">
+                <select id="new-movie-ai-field-type">
+                  <option value="text">text</option>
+                  <option value="select">select</option>
+                  <option value="multi_select">multi_select</option>
+                  <option value="number">number</option>
+                </select>
+              </div>
+              <div class="form-group" style="margin-top: 8px;">
+                <input type="text" id="new-movie-ai-field-prompt" placeholder="提示词">
+                <button class="btn btn-small" id="add-movie-ai-field" style="margin-top: 8px;">+ 添加字段</button>
+              </div>
+              <button id="save-movie-ai-mapping" class="btn primary" style="margin-top:10px">💾 保存AI字段</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 播客字段 -->
+        <div id="field-type-podcast" class="field-type-content">
+          <div class="section compact">
+            <div class="tip-card">
+              <div class="tip-icon">🎙️</div>
+              <div class="tip-content">
+                <strong>播客字段映射</strong>
+                <p>配置小宇宙播客字段和AI生成字段的Notion列名</p>
+                <p><b class="warning">⚠️ Notion 列名必须完全一致，包括大小写和空格！</b></p>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header">
+                <span>小宇宙播客字段</span>
+                <small>从小宇宙页面提取的字段，不可新增</small>
+              </div>
+              <div class="field-list" id="podcast-mapping"></div>
+              <button id="save-podcast-mapping" class="btn primary" style="margin-top:12px">💾 保存播客字段</button>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header">
+                <span>🤖 AI 生成字段（播客）</span>
+                <small>AI 根据播客简介自动生成的字段</small>
+              </div>
+              <div class="ai-field-list" id="podcast-ai-mapping"></div>
+              <div class="add-ai-field-row">
+                <input type="text" id="new-podcast-ai-field-key" placeholder="字段名（如：听后感）">
+                <input type="text" id="new-podcast-ai-field-value" placeholder="Notion列名">
+                <select id="new-podcast-ai-field-type">
+                  <option value="text">text</option>
+                  <option value="select">select</option>
+                  <option value="multi_select">multi_select</option>
+                  <option value="number">number</option>
+                </select>
+              </div>
+              <div class="form-group" style="margin-top: 8px;">
+                <input type="text" id="new-podcast-ai-field-prompt" placeholder="提示词">
+                <button class="btn btn-small" id="add-podcast-ai-field" style="margin-top: 8px;">+ 添加字段</button>
+              </div>
+              <button id="save-podcast-ai-mapping" class="btn primary" style="margin-top:10px">💾 保存AI字段</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 音乐字段 -->
+        <div id="field-type-music" class="field-type-content">
+          <div class="section compact">
+            <div class="tip-card">
+              <div class="tip-icon">🎵</div>
+              <div class="tip-content">
+                <strong>音乐字段映射</strong>
+                <p>配置音乐/专辑字段和AI生成字段的Notion列名</p>
+                <p><b class="warning">⚠️ Notion 列名必须完全一致，包括大小写和空格！</b></p>
+              </div>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header">
+                <span>音乐/专辑字段</span>
+                <small>音乐平台提取的字段</small>
+              </div>
+              <div class="field-list" id="music-mapping"></div>
+              <button id="save-music-mapping" class="btn primary" style="margin-top:12px">💾 保存音乐字段</button>
+            </div>
+
+            <div class="subsection">
+              <div class="subsection-header">
+                <span>🤖 AI 生成字段（音乐）</span>
+                <small>AI 根据音乐信息自动生成的字段</small>
+              </div>
+              <div class="ai-field-list" id="music-ai-mapping"></div>
+              <div class="add-ai-field-row">
+                <input type="text" id="new-music-ai-field-key" placeholder="字段名（如：音乐风格）">
+                <input type="text" id="new-music-ai-field-value" placeholder="Notion列名">
+                <select id="new-music-ai-field-type">
+                  <option value="text">text</option>
+                  <option value="select">select</option>
+                  <option value="multi_select">multi_select</option>
+                  <option value="number">number</option>
+                </select>
+              </div>
+              <div class="form-group" style="margin-top: 8px;">
+                <input type="text" id="new-music-ai-field-prompt" placeholder="提示词">
+                <button class="btn btn-small" id="add-music-ai-field" style="margin-top: 8px;">+ 添加字段</button>
+              </div>
+              <button id="save-music-ai-mapping" class="btn primary" style="margin-top:10px">💾 保存AI字段</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 偏好配置 -->
+      <div id="settings-preference" class="settings-content">
+        <div class="section compact">
+          <div class="tip-card">
+            <div class="tip-icon">❤️</div>
+            <div class="tip-content">
+              <strong>个性化推荐</strong>
+              <p>1. 输入你的豆瓣用户名（在个人主页 URL 中查看）</p>
+              <p>2. 点击分析按钮，AI 会分析你的阅读/观影历史</p>
+              <p>3. 保存偏好后，同步新书时 AI 会给出匹配度评分和个性化推荐</p>
+            </div>
+          </div>
+
+          <div class="subsection">
+            <div class="subsection-header">
+              <span>📚 阅读偏好</span>
+            </div>
+            <div class="form-group">
+              <label>豆瓣用户名</label>
+              <input type="text" id="douban-username" placeholder="你的豆瓣 ID">
+              <small>在豆瓣个人主页 URL 中查看，如 douban.com/people/<b>xxx</b>/</small>
+            </div>
+            <div class="btn-row">
+              <button id="analyze-book-pref" class="btn primary">分析阅读偏好</button>
+            </div>
+            <div id="book-pref-result" class="pref-result hidden">
+              <label>阅读偏好摘要</label>
+              <textarea id="book-preference" rows="4" placeholder="AI 分析后会显示在这里..."></textarea>
+              <button id="save-book-pref" class="btn btn-small">保存</button>
+            </div>
+          </div>
+
+          <div class="subsection">
+            <div class="subsection-header">
+              <span>🎬 观影偏好</span>
+            </div>
+            <div class="btn-row">
+              <button id="analyze-movie-pref" class="btn primary">分析观影偏好</button>
+            </div>
+            <div id="movie-pref-result" class="pref-result hidden">
+              <label>观影偏好摘要</label>
+              <textarea id="movie-preference" rows="4" placeholder="AI 分析后会显示在这里..."></textarea>
+              <button id="save-movie-pref" class="btn btn-small">保存</button>
+            </div>
+          </div>
+
+          <div class="subsection">
+            <div class="subsection-header">
+              <span>💾 已保存的偏好</span>
+            </div>
+            <div class="form-group">
+              <label>阅读偏好</label>
+              <div id="saved-book-pref" class="saved-pref">未设置</div>
+            </div>
+            <div class="form-group">
+              <label>观影偏好</label>
+              <div id="saved-movie-pref" class="saved-pref">未设置</div>
+            </div>
+            <button id="clear-prefs" class="btn btn-small">清除偏好</button>
+          </div>
+
+          <div class="subsection" style="margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--border);">
+            <div class="subsection-header">
+              <span>📊 热力图</span>
+              <small>在 Notion 中嵌入阅读/观影热力图</small>
+            </div>
+
+            <div class="form-group compact">
+              <label for="heatmap-type">类型</label>
+              <select id="heatmap-type">
+                <option value="book">📚 图书</option>
+                <option value="movie">🎬 电影</option>
+                <option value="podcast">🎙️ 播客</option>
+              </select>
+            </div>
+
+            <div class="form-group compact">
+              <label for="heatmap-year">年份</label>
+              <input type="number" id="heatmap-year" value="2026" min="2020" max="2030">
+            </div>
+
+            <div class="form-group compact">
+              <label for="heatmap-title">标题</label>
+              <input type="text" id="heatmap-title" placeholder="我的阅读记录">
+            </div>
+
+            <div class="form-group compact">
+              <label for="heatmap-date-field">日期字段</label>
+              <input type="text" id="heatmap-date-field" value="入库日期" placeholder="Notion 中的日期列名">
+            </div>
+
+            <button id="generate-heatmap-url" class="btn primary" style="margin-top: 12px;">🔗 生成热力图链接</button>
+
+            <div id="heatmap-result" class="hidden" style="margin-top: 12px;">
+              <label>热力图 URL</label>
+              <div class="input-with-action">
+                <input type="text" id="heatmap-url" readonly>
+                <button class="btn-icon" id="copy-heatmap-url">📋</button>
+              </div>
+              <small>在 Notion 中使用 /embed 块嵌入此链接</small>
+              <div style="margin-top: 12px;">
+                <img id="heatmap-preview" src="" alt="热力图预览" style="max-width: 100%; border-radius: 8px; border: 1px solid var(--border);">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 使用说明 -->
+      <div id="settings-guide" class="settings-content">
+        <div class="section compact">
+          <h3>📖 使用说明</h3>
+          <p class="hint">聚念 (MindToNotion) 是一款全能的书影音同步助手。</p>
+
+          <div class="collapsible-section">
+            <div class="collapsible-header">
+              <span class="collapsible-arrow">▼</span>
+              <span class="collapsible-title">🚀 快速开始 (3步配置)</span>
+            </div>
+            <div class="collapsible-content" style="display: block;">
+              <div class="tutorial-steps">
+                <div class="tutorial-step">
+                  <div class="step-number">1</div>
+                  <div class="step-content">
+                    <h4>获取 Notion Token</h4>
+                    <p>访问 <a href="https://www.notion.so/my-integrations" target="_blank">Notion Integrations</a> 创建集成，复制 Internal Integration Token。</p>
+                  </div>
+                </div>
+                <div class="tutorial-step">
+                  <div class="step-number">2</div>
+                  <div class="step-content">
+                    <h4>准备数据库</h4>
+                    <p>在 Notion 中创建数据库（电影/图书/播客），并添加必要的字段（如标题、链接、评分、状态等）。</p>
+                    <p><b>关键一步：</b>在数据库页面点击右上角 <code>...</code> → <code>Connections</code> → 添加刚才创建的集成。</p>
+                  </div>
+                </div>
+                <div class="tutorial-step">
+                  <div class="step-number">3</div>
+                  <div class="step-content">
+                    <h4>填入配置</h4>
+                    <p>在插件设置页面的「数据库」标签中，填入 Token 和各数据库的 ID（或直接粘贴数据库链接）。</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="collapsible-section">
+            <div class="collapsible-header">
+              <span class="collapsible-arrow">▶</span>
+              <span class="collapsible-title">📚 豆瓣同步</span>
+            </div>
+            <div class="collapsible-content">
+              <div class="tutorial-steps">
+                <div class="tutorial-step">
+                  <div class="step-number">1</div>
+                  <div class="step-content">
+                    <h4>单条同步</h4>
+                    <p>打开豆瓣电影或图书详情页，侧边栏会自动检测内容。点击「同步到 Notion」即可。</p>
+                  </div>
+                </div>
+                <div class="tutorial-step">
+                  <div class="step-number">2</div>
+                  <div class="step-content">
+                    <h4>自动同步</h4>
+                    <p>在设置中开启「豆瓣自动同步」后，在豆瓣网页上点击「想看/在看/看过」或评分时，会自动同步。</p>
+                  </div>
+                </div>
+                <div class="tutorial-step">
+                  <div class="step-number">3</div>
+                  <div class="step-content">
+                    <h4>批量同步</h4>
+                    <p>配置 AUTH_TOKEN 后，可一次性导入所有历史记录。详见「数据库」设置页底部的批量同步说明。</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="collapsible-section">
+            <div class="collapsible-header">
+              <span class="collapsible-arrow">▶</span>
+              <span class="collapsible-title">📱 微信读书笔记</span>
+            </div>
+            <div class="collapsible-content">
+              <div class="tutorial-steps">
+                <div class="tutorial-step">
+                  <div class="step-number">1</div>
+                  <div class="step-content">
+                    <h4>登录账号</h4>
+                    <p>点击侧边栏左上角的手机图标 📱，扫码登录微信读书。</p>
+                  </div>
+                </div>
+                <div class="tutorial-step">
+                  <div class="step-number">2</div>
+                  <div class="step-content">
+                    <h4>加载书架</h4>
+                    <p>在主页点击「加载有笔记的书籍」，选择要同步的书籍。</p>
+                  </div>
+                </div>
+                <div class="tutorial-step">
+                  <div class="step-number">3</div>
+                  <div class="step-content">
+                    <h4>同步笔记</h4>
+                    <p>点击同步按钮，笔记将追加到 Notion 对应书籍页面的内容区域（需确保该书已同步到 Notion）。</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="collapsible-section">
+            <div class="collapsible-header">
+              <span class="collapsible-arrow">▶</span>
+              <span class="collapsible-title">🎙️ 小宇宙播客</span>
+            </div>
+            <div class="collapsible-content">
+              <p>支持同步单集信息、收听进度，以及语音转文字。</p>
+              <ul>
+                <li><b>链接解析</b>：粘贴小宇宙单集链接，点击解析。</li>
+                <li><b>语音转文字</b>：在「AI增强」中配置阿里云百炼 API，可将播客音频转为文本保存到 Notion。</li>
+                <li><b>批量同步</b>：配置 Token 后可同步订阅列表和收听历史。</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="collapsible-section">
+            <div class="collapsible-header">
+              <span class="collapsible-arrow">▶</span>
+              <span class="collapsible-title">🤖 AI 增强功能</span>
+            </div>
+            <div class="collapsible-content">
+              <p>配置 AI 模型（如 GPT, Claude, DeepSeek, 智谱 GLM 等）后，可实现：</p>
+              <ul>
+                <li><b>智能标签</b>：自动生成书籍/电影的标签、类型。</li>
+                <li><b>深度分析</b>：生成推荐理由、目标读者分析、核心观点总结。</li>
+                <li><b>自定义字段</b>：在「字段映射」中添加任意 AI 生成字段，并自定义 Prompt。</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="collapsible-section">
+            <div class="collapsible-header">
+              <span class="collapsible-arrow">▶</span>
+              <span class="collapsible-title">❓ 常见问题 (FAQ)</span>
+            </div>
+            <div class="collapsible-content">
+              <div class="faq-item" style="margin-bottom: 12px;">
+                <p><b>Q: 同步失败，提示 404 或权限错误？</b></p>
+                <p>A: 请检查：1. Notion Token 是否正确；2. 数据库 ID 是否正确；3. <b>最重要：</b>是否已在数据库页面 Connections 中添加了该 Integration。</p>
+              </div>
+              <div class="faq-item" style="margin-bottom: 12px;">
+                <p><b>Q: 字段没有同步过去？</b></p>
+                <p>A: 请检查「字段映射」设置。Notion 中的列名必须与映射配置<b>完全一致</b>（区分大小写和空格）。</p>
+              </div>
+              <div class="faq-item">
+                <p><b>Q: 微信读书笔记同步到了哪里？</b></p>
+                <p>A: 笔记会作为 Page Content（页面内容）添加到对应的书籍页面中，不会覆盖原有属性。</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="hint-box" style="margin-top: 20px;">
+             <p>更多帮助请访问项目主页或提交 Issue。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Toast 消息 -->
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <!-- 核心工具模块 -->
+  <script src="shared/message-types.js"></script>
+  <script src="modules/constants.js"></script>
+  <script src="modules/error-handler.js"></script>
+  <script src="modules/ui-helpers.js"></script>
+  <script src="modules/notion-title-match.js"></script>
+  <script src="modules/notion-blocks.js"></script>
+  <script src="modules/notion-api.js"></script>
+  <script src="modules/notion-sync-helpers.js"></script>
+
+  <!-- AI 分析器 -->
+  <script src="modules/ai-response-parser.js"></script>
+  <script src="modules/ai-notion-mapper.js"></script>
+  <script src="ai-analyzer.js"></script>
+
+  <!-- Auth 服务 -->
+  <script src="services/auth-service.js"></script>
+  <script src="services/quota-guard.js"></script>
+  <script src="services/douban-batch-api.js"></script>
+  <script src="services/xyz-batch-api.js"></script>
+  <script src="sidepanel/auth-ui.js"></script>
+
+  <!-- Sidepanel 模块 -->
+  <script src="sidepanel/dom-helpers.js"></script>
+  <script src="sidepanel/field-definitions.js"></script>
+  <script src="sidepanel/config-manager.js"></script>
+  <script src="sidepanel/field-mapping-ui.js"></script>
+  <script src="sidepanel/ai-field-mapping-ui.js"></script>
+  <script src="sidepanel/preference-analyzer.js"></script>
+  <script src="sidepanel/weread-ui.js"></script>
+  <!-- 小宇宙播客模块（拆分后） -->
+  <script src="sidepanel/xyz/player-core.js"></script>
+  <script src="sidepanel/xyz/stt.js"></script>
+  <script src="sidepanel/xyz/ai-analysis.js"></script>
+  <script src="sidepanel/xyz/search.js"></script>
+  <script src="sidepanel/xyz/notion-sync.js"></script>
+  <script src="sidepanel/xyz/index.js"></script>
+  <script src="sidepanel/ai-recommendation.js"></script>
+  <script src="sidepanel/news-sync.js"></script>
+  <script src="sidepanel/batch-sync-ui.js"></script>
+  <script src="sidepanel/xyz-batch-sync-ui.js"></script>
+
+  <!-- 主逻辑 -->
+  <script src="sidepanel.js"></script>
+</body>
+</html>

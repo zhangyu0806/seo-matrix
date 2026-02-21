@@ -1,0 +1,30 @@
+/**
+ * 偏好分析样式 - Notion/Craft 风格
+ */
+
+.pref-result {
+  margin-top: 12px;
+}
+
+.pref-result textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  resize: vertical;
+  margin-bottom: 8px;
+  background: var(--white);
+}
+
+.saved-pref {
+  padding: 14px;
+  background: var(--white);
+  border-radius: var(--radius-md);
+  font-size: 13px;
+  color: var(--text-secondary);
+  white-space: pre-wrap;
+  max-height: 120px;
+  overflow-y: auto;
+  line-height: 1.6;
+}

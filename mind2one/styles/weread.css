@@ -1,0 +1,266 @@
+/**
+ * 微信读书样式 - Notion/Craft 风格
+ */
+
+.weread-login-area {
+  width: 32px;
+  height: 32px;
+  position: relative;
+}
+
+.weread-login-btn,
+.weread-avatar-area {
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius);
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition);
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.weread-login-btn:hover {
+  background: var(--bg-hover);
+}
+
+.weread-icon {
+  font-size: 16px;
+}
+
+.weread-avatar {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius);
+  object-fit: cover;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.weread-avatar:hover {
+  opacity: 0.85;
+}
+
+.weread-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  background: var(--white);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-lg);
+}
+
+.weread-avatar-full {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius);
+  object-fit: cover;
+}
+
+.weread-book-item .weread-avatar {
+  width: 44px;
+  height: 44px;
+}
+
+.weread-user-detail {
+  flex: 1;
+}
+
+.weread-name {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text);
+}
+
+.weread-vid {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.weread-search-result {
+  margin-top: 12px;
+  padding: 14px;
+  background: var(--white);
+  border-radius: var(--radius-md);
+  font-size: 13px;
+}
+
+.weread-search-result a {
+  color: var(--info);
+  text-decoration: none;
+  word-break: break-all;
+}
+
+.weread-search-result a:hover {
+  text-decoration: underline;
+}
+
+.weread-book-item {
+  display: flex;
+  gap: 12px;
+  padding: 12px 0;
+}
+
+.weread-book-item + .weread-book-item {
+  border-top: 1px solid var(--border-light);
+}
+
+.weread-book-cover {
+  width: 48px;
+  height: 68px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+}
+
+.weread-book-info {
+  flex: 1;
+}
+
+.weread-book-title {
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.weread-book-author {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.weread-book-link {
+  margin-top: 6px;
+}
+
+.weread-book-link a {
+  font-size: 12px;
+}
+
+.weread-shelf {
+  margin-top: 12px;
+}
+
+.weread-shelf-list {
+  max-height: 400px;
+  overflow-y: auto;
+  border: none;
+  background: var(--white);
+  border-radius: var(--radius-md);
+}
+
+.weread-shelf-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  cursor: pointer;
+  transition: background var(--transition);
+}
+
+.weread-shelf-item + .weread-shelf-item {
+  border-top: 1px solid var(--border-light);
+}
+
+.weread-shelf-item:hover {
+  background: var(--bg-hover);
+}
+
+.weread-shelf-item.selected {
+  background: var(--card-bg);
+}
+
+.weread-shelf-item input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+  accent-color: var(--primary);
+}
+
+.weread-shelf-cover {
+  width: 36px;
+  height: 50px;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+}
+
+.weread-shelf-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.weread-shelf-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.weread-shelf-meta {
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.weread-shelf-notes {
+  font-size: 11px;
+  color: var(--text);
+  background: var(--card-bg);
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+}
+
+.weread-ai-recommendation {
+  margin-top: var(--space-xl);
+}
+
+.weread-ai-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.weread-ai-option {
+  display: flex;
+  align-items: center;
+  padding: 14px;
+  background: var(--white);
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.weread-ai-option:hover {
+  background: var(--bg-hover);
+}
+
+.weread-ai-option-icon {
+  font-size: 22px;
+  margin-right: 12px;
+}
+
+.weread-ai-option-content {
+  flex: 1;
+}
+
+.weread-ai-option-title {
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.weread-ai-option-desc {
+  font-size: 12px;
+  color: var(--text-secondary);
+}

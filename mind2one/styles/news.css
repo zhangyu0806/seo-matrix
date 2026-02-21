@@ -1,0 +1,104 @@
+/**
+ * 每日新闻样式 - Notion/Craft 风格
+ */
+
+.news-preview {
+  margin-top: var(--space-lg);
+}
+
+.news-list {
+  max-height: 500px;
+  overflow-y: auto;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--white);
+}
+
+.news-list .loading {
+  padding: var(--space-xl);
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.news-list .error {
+  padding: var(--space-lg);
+  color: var(--error);
+  background: var(--error-bg);
+  border-radius: var(--radius-md);
+  margin: var(--space-sm);
+}
+
+.news-category {
+  padding: 14px;
+}
+
+.news-category + .news-category {
+  border-top: 1px solid var(--border-light);
+}
+
+.news-category h4 {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed var(--border-light);
+}
+
+.news-items {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.news-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px;
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  transition: all var(--transition);
+}
+
+.news-item:hover {
+  background: var(--card-bg-hover);
+}
+
+.news-checkbox {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  flex: 1;
+  cursor: pointer;
+  min-width: 0;
+}
+
+.news-checkbox input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  flex-shrink: 0;
+  cursor: pointer;
+  accent-color: var(--primary);
+}
+
+.news-title {
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.5;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.news-source {
+  font-size: 11px;
+  color: var(--text-muted);
+  background: var(--card-bg);
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+  flex-shrink: 0;
+}

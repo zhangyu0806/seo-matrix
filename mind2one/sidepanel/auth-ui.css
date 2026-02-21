@@ -1,0 +1,243 @@
+/**
+ * 聚念认证 UI 样式 - Notion/Craft 风格
+ */
+
+.auth-container {
+  padding: 14px;
+  background: var(--white);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-lg);
+}
+
+.auth-view.hidden {
+  display: none;
+}
+
+.auth-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.auth-icon {
+  font-size: 18px;
+}
+
+.auth-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.auth-instructions {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-bottom: 12px;
+  line-height: 1.6;
+}
+
+.auth-instructions p {
+  margin: 4px 0;
+}
+
+.auth-instructions strong {
+  color: var(--text);
+}
+
+.auth-input-group {
+  display: flex;
+  gap: 8px;
+}
+
+.auth-input {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  font-size: 16px;
+  letter-spacing: 4px;
+  text-align: center;
+  background: var(--white);
+}
+
+.auth-input:focus {
+  outline: none;
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px rgba(55, 53, 47, 0.08);
+}
+
+@media (prefers-color-scheme: dark) {
+  .auth-input:focus {
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.12);
+  }
+}
+
+.auth-error {
+  margin-top: 8px;
+  padding: 10px 12px;
+  background: var(--error-bg);
+  color: var(--error);
+  border-radius: var(--radius);
+  font-size: 13px;
+}
+
+.auth-error.hidden {
+  display: none;
+}
+
+.auth-user-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.auth-user-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.auth-user-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text-inverse);
+  background: var(--primary);
+}
+
+.auth-user-avatar.pro {
+  background: var(--primary);
+}
+
+.auth-plan-badge {
+  padding: 3px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.auth-plan-badge.free {
+  background: var(--card-bg);
+  color: var(--text);
+}
+
+.auth-plan-badge.pro {
+  background: var(--primary);
+  color: var(--text-inverse);
+}
+
+.btn-link {
+  background: none;
+  border: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 13px;
+  padding: 4px 8px;
+  transition: color var(--transition);
+}
+
+.btn-link:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+.auth-quota {
+  background: var(--card-bg);
+  border-radius: var(--radius-md);
+  padding: 14px;
+}
+
+.quota-title {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-bottom: 10px;
+}
+
+.quota-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.quota-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  background: var(--white);
+  border-radius: var(--radius);
+  font-size: 12px;
+}
+
+.quota-item.disabled {
+  opacity: 0.5;
+}
+
+.quota-icon {
+  font-size: 14px;
+}
+
+.quota-name {
+  flex: 1;
+  color: var(--text);
+}
+
+.quota-count {
+  font-weight: 600;
+  color: var(--text);
+}
+
+.quota-item.disabled .quota-count {
+  color: var(--text-muted);
+  font-size: 10px;
+}
+
+.auth-upgrade {
+  margin-top: 12px;
+  padding: 14px;
+  background: var(--card-bg);
+  border: none;
+  border-radius: var(--radius-md);
+  text-align: center;
+}
+
+.auth-upgrade.hidden {
+  display: none;
+}
+
+.auth-upgrade p {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin: 0 0 8px 0;
+}
+
+.auth-section.collapsed .auth-content {
+  display: none;
+}
+
+#auth-toggle {
+  cursor: pointer;
+  padding: 10px 0;
+}
+
+.auth-arrow {
+  font-size: 10px;
+  transition: transform var(--transition);
+  margin-right: 4px;
+  color: var(--text-muted);
+}
+
+.auth-section.collapsed .auth-arrow {
+  transform: rotate(0deg);
+}
+
+.auth-section:not(.collapsed) .auth-arrow {
+  transform: rotate(90deg);
+}
