@@ -93,13 +93,18 @@
 
 ## Cron新闻抓取任务
 
-每天2次（4:40和14:00北京时间），全部使用可靠RSS源：
+每天2次（4:40和14:00北京时间），使用4个源：
 - 国内：中国新闻网RSS https://www.chinanews.com/rss/china.xml
 - 国际：中国新闻网RSS https://www.chinanews.com/rss/world.xml
-- AI：MIT Technology Review、VentureBeat AI RSS
-- linux.do：web_fetch获取 https://tophub.today/n/3moBlqVdN5（LINUX DO最新话题聚合页）
+- AI：量子位RSS https://www.qbitai.com/feed（中文AI新闻）
+- linux.do AI话题：直接抓取AI标签页 https://linux.do/tag/444-tag/444（纯AI话题）
 - 输出路径：gtd/011-Area/新闻/{国内,国际,AI,linuxdo}/YYYY-MM-DD-*.md
-- Job ID: 8085ae63-aa54-4867-900c-b3b12e13aeb8
+- Job ID: 8085ae63-aa54-4867-900c-b3b12e13aeb8（早）+ e964a345-8d03-47d5-b06a-de5986164d2d（晚）
+
+**已解决问题（2026-02-21）：**
+- ✅ AI新闻源已更换为量子位（中文）
+- ✅ linux.do改用AI标签页（444-tag/444），100%AI话题
+- ✅ 避免重复（检查历史标题）
 
 **Brave Search注意事项：**
 - API key已配置：BSA_hZA8YL1CBB6Qp4fSeeTTeXgG2dz
