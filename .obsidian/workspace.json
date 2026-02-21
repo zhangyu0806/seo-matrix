@@ -197,6 +197,8 @@
   },
   "active": "a30829e319d0b554",
   "lastOpenFiles": [
+    "memory/2026-02-21-工作日报.md",
+    "gtd/010-Project/active/企业文档自动化/docs/cold_email_templates.md",
     "gtd/010-Project/active/SEO内容矩阵/run_demo.sh",
     "gtd/010-Project/active/SEO内容矩阵/requirements.txt",
     "gtd/010-Project/active/Anki学习卡片/run.sh",
@@ -225,14 +227,12 @@
     "gtd/011-Area/新闻/国内/2026-02-21-国内新闻.md",
     "2026-02-20.md",
     "memory/2026-02-20.md",
-    "memory/2026-02-20-daily-report.md",
     "gtd/010-Project/active/企业文档自动化/web_app.py",
     "gtd/010-Project/active/企业文档自动化/demo_package.tar.gz",
     "gtd/010-Project/active/企业文档自动化/code/pdf_to_excel_v2.py",
     "demo_package.tar.gz",
     "news_fetcher.js",
     "gtd/010-Project/active/SEO内容矩阵/generate_cases.py",
-    "gtd/010-Project/active/SEO内容矩阵/__pycache__/content_splitter.cpython-312.pyc",
     "venv/lib/python3.12/site-packages/docx/templates/default-docx-template/docProps/thumbnail.jpeg"
   ]
 }
