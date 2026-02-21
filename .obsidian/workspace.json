@@ -197,6 +197,11 @@
   },
   "active": "a30829e319d0b554",
   "lastOpenFiles": [
+    "gtd/010-Project/active/SEO内容矩阵/run_demo.sh",
+    "gtd/010-Project/active/SEO内容矩阵/requirements.txt",
+    "gtd/010-Project/active/Anki学习卡片/run.sh",
+    "gtd/010-Project/active/Anki学习卡片/requirements.txt",
+    "gtd/010-Project/active/Anki学习卡片/demo_video_script.md",
     "gtd/011-Area/新闻/AI/2026-02-21-AI新闻.md",
     "gtd/011-Area/新闻/AI/2026-02-13-AI动态.md",
     "gtd/011-Area/新闻/linuxdo/2026-02-21-linuxdo.md",
@@ -222,17 +227,12 @@
     "memory/2026-02-20.md",
     "memory/2026-02-20-daily-report.md",
     "gtd/010-Project/active/企业文档自动化/web_app.py",
-    "gtd/010-Project/active/企业文档自动化/docs/演示包准备.md",
-    "gtd/010-Project/active/企业文档自动化/docs/工作进度.md",
     "gtd/010-Project/active/企业文档自动化/demo_package.tar.gz",
     "gtd/010-Project/active/企业文档自动化/code/pdf_to_excel_v2.py",
     "demo_package.tar.gz",
     "news_fetcher.js",
     "gtd/010-Project/active/SEO内容矩阵/generate_cases.py",
     "gtd/010-Project/active/SEO内容矩阵/__pycache__/content_splitter.cpython-312.pyc",
-    "gtd/010-Project/active/SEO内容矩阵/__pycache__",
-    "fetch_news.js",
-    "gtd/010-Project/active/企业文档自动化/code/samples/law_contract_sample.pdf",
     "venv/lib/python3.12/site-packages/docx/templates/default-docx-template/docProps/thumbnail.jpeg"
   ]
 }
