@@ -1,11 +1,11 @@
 {
-  "lastHeartbeat": 1740216720,
-  "consecutiveEmpty": 2,
+  "lastHeartbeat": 1740218520,
+  "consecutiveEmpty": 0,
   "lastChecks": {
-    "tasks": 1740213120,
+    "tasks": 1740218520,
     "okr": 1740201120,
     "news": 1740211320,
-    "git": 1740216720
+    "git": 1740218520
   },
-  "notes": "周日17:32心跳。基础检查通过，git clean。今天已完成：周复盘+操作清单+LICENSE+推广渠道调研。"
+  "notes": "周日18:02心跳。写推广提交模板，修复README假链接。"
 }

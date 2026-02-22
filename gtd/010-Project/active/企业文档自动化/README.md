@@ -132,17 +132,11 @@ ls -la
 - **现在**：自动化工具，每天10分钟
 - **效率提升**：18倍
 
-## 🔗 相关文章
-
-- [掘金：PDF自动化实战](https://juejin.cn/post/xxx)
-- [知乎：企业文档自动化怎么做](https://zhihu.com/question/xxx)
-
 ## 📄 许可证
 
 MIT License
 
 ---
 
-**作者**：企业文档自动化团队
+**作者**：[zhangyu0806](https://github.com/zhangyu0806)
 **专注**：AI自动化 + B2B服务
-**使命**：帮助中小企业提升效率
