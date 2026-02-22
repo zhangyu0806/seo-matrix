@@ -1,142 +1,139 @@
-# 企业文档自动化工具
+# 企业文档自动化工具 📄
 
 > 批量处理PDF发票/合同，自动提取表格数据到Excel，智能清洗数据，批量生成Word文档。
 
 ## 🎯 核心功能
 
-### 1. PDF → Excel 表格提取
-- 自动识别PDF中的表格结构
-- 支持多页PDF批量处理
-- 保留原始格式，无需手动调整
-
-### 2. Excel数据智能清洗
-- 自动去重、删除空行
-- 统一文本格式（去除空格）
-- 数据验证（提示空值、类型错误）
-- 标准化列名
-
-### 3. Word模板批量生成
-- 支持Jinja2模板语法
-- 批量生成合同、标书等文档
-- 自动填充数据，零出错
+| 功能 | 说明 | 命令 |
+|------|------|------|
+| PDF → Excel | 自动识别PDF表格，批量提取到Excel | `docauto pdf2excel` |
+| Excel清洗 | 去重、格式统一、数据验证 | `docauto clean` |
+| Word生成 | Jinja2模板批量填充 | `docauto wordgen` |
+| Web API | RESTful API，支持文件上传下载 | `docauto serve` |
 
 ## 📦 安装
 
 ```bash
-pip install pdfplumber pandas openpyxl docxtpl
+git clone https://github.com/zhangyu0806/hudi.git
+cd hudi
+pip install -r requirements.txt
 ```
 
 ## 🚀 快速开始
 
-### PDF转Excel
+### 统一CLI工具
+
 ```bash
-python code/pdf_to_excel.py invoice.pdf output.xlsx
+cd code
+
+# PDF转Excel（单个文件）
+python docauto.py pdf2excel invoice.pdf output.xlsx
+
+# PDF转Excel（批量处理整个目录）
+python docauto.py pdf2excel invoices/ output/
+
+# Excel数据清洗
+python docauto.py clean messy_data.xlsx
+
+# Word模板批量生成
+python docauto.py wordgen template.docx data.json output/
+
+# 启动Web API服务
+python docauto.py serve --port 8080
+
+# 查看依赖状态
+python docauto.py info
 ```
 
-### Excel数据清洗
+### Web API
+
+启动后访问 `http://localhost:8080/docs` 查看完整API文档。
+
 ```bash
-python code/excel_cleaner.py output.xlsx cleaned.xlsx
+# 启动API服务
+cd code && python docauto.py serve
+
+# PDF转Excel
+curl -X POST http://localhost:8080/api/pdf2excel \
+  -F "file=@invoice.pdf" -o result.xlsx
+
+# PDF信息预览（不下载）
+curl -X POST http://localhost:8080/api/pdf-info \
+  -F "file=@invoice.pdf"
+
+# Excel清洗
+curl -X POST http://localhost:8080/api/clean \
+  -F "file=@data.xlsx" -o cleaned.xlsx
 ```
 
-### Word模板生成
+### 单独使用各模块
+
 ```bash
-python code/word_generator.py template.docx data.json output/
+cd code
+
+# PDF处理
+python pdf_to_excel_v2.py invoice.pdf output.xlsx
+
+# Excel清洗
+python excel_cleaner.py data.xlsx cleaned.xlsx
+
+# Word生成
+python word_generator.py template.docx data.json output/
 ```
 
-## 💼 商业价值
+## 💼 适用场景
 
-**适用场景：**
-- **律所**：合同条款提取、案件文档整理
-- **财务公司**：发票批量处理、报表自动化
-- **招投标**：标书文档生成、格式统一
-- **制造业**：订单处理、合同生成
+- **律所** — 合同条款提取、案件文档整理
+- **财务公司** — 发票批量处理、报表自动化
+- **招投标** — 标书文档生成、格式统一
+- **制造业** — 订单处理、合同生成
 
-**效果对比：**
-- 手动处理100份PDF发票：约8小时
-- 自动化处理：约5分钟
-- 效率提升：**100倍**
+## 📊 效果对比
 
-## 📊 演示样本
+| 场景 | 手动处理 | 自动化 | 提升 |
+|------|---------|--------|------|
+| 100份PDF发票 | ~8小时 | ~5分钟 | 100x |
+| 1000行Excel清洗 | ~2小时 | ~10秒 | 720x |
+| 50份合同生成 | ~4小时 | ~1分钟 | 240x |
 
-项目包含真实演示样本：
-- 发票PDF样本（4个）
-- 提取结果Excel
-- 清洗后数据对比
+## 💰 服务定价
 
-查看演示：
-```bash
-cd code/samples
-ls -la
-```
+| 类型 | 价格 | 说明 |
+|------|------|------|
+| PDF处理 | 0.2-0.5元/页 | 根据复杂度 |
+| Excel清洗 | 0.1-0.3元/行 | 根据数据量 |
+| Word生成 | 1-5元/份 | 根据模板复杂度 |
+| 基础包月 | 1000元/月 | 月处理1000页 |
+| 专业包月 | 3000元/月 | 月处理5000页 |
 
-## 💰 服务说明
-
-**定价：**
-- 按页收费：0.2-0.5元/页
-- 最低消费：100元起
-- 月包：1000-5000元/月
-
-**服务范围：**
-- PDF批量处理
-- Excel数据清洗
-- Word模板批量生成
-- 定制化开发
-
-**联系方式：**
-- 评论留言
-- 私信咨询
-- 免费测试5页
+🎁 **新客户免费测试5页**
 
 ## 🛠️ 技术栈
 
-- **PDF处理**：pdfplumber
-- **数据清洗**：pandas + openpyxl
-- **Word生成**：docxtpl
-- **模板引擎**：Jinja2
+- **PDF处理**: pdfplumber
+- **数据处理**: pandas + openpyxl
+- **Word生成**: docxtpl + Jinja2
+- **Web API**: FastAPI + Uvicorn
 
-## 📝 项目结构
+## 📁 项目结构
 
 ```
-企业文档自动化/
-├── code/              # 核心代码
-│   ├── pdf_to_excel.py
-│   ├── excel_cleaner.py
-│   ├── word_generator.py
-│   ├── samples/       # 演示样本
-│   └── demo_output/   # 提取结果
-├── docs/              # 文档
-│   ├── 推广执行清单.md
-│   ├── 推广文案-财务群.md
-│   └── 演示案例执行手册.md
-├── article-掘金-PDF自动化实战.md
+├── code/
+│   ├── docauto.py          # 统一CLI入口
+│   ├── api_server.py       # FastAPI Web API
+│   ├── pdf_to_excel_v2.py  # PDF处理核心
+│   ├── excel_cleaner.py    # Excel清洗核心
+│   ├── word_generator.py   # Word生成核心
+│   └── samples/            # 演示样本
+├── docs/                   # 文档
+├── requirements.txt
 └── README.md
 ```
 
-## 🎯 免费试用
+## 📄 License
 
-先免费测试5页，满意再谈合作。
-
-发送您的PDF样本，我们将返回处理结果供您评估。
-
-## 📈 使用案例
-
-### 案例1：财务公司发票处理
-- **需求**：每月1000份发票录入Excel
-- **之前**：2个财务人员，每月耗时80小时
-- **现在**：自动化处理，耗时30分钟
-- **节省成本**：约10000元/月
-
-### 案例2：律所合同提取
-- **需求**：合同条款批量提取到Excel
-- **之前**：手动复制粘贴，每天3小时
-- **现在**：自动化工具，每天10分钟
-- **效率提升**：18倍
-
-## 📄 许可证
-
-MIT License
+MIT
 
 ---
 
-**作者**：[zhangyu0806](https://github.com/zhangyu0806)
-**专注**：AI自动化 + B2B服务
+**作者**: [zhangyu0806](https://github.com/zhangyu0806) | 专注AI自动化 + B2B服务
