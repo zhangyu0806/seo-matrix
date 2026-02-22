@@ -1,11 +1,11 @@
 {
-  "lastHeartbeat": 1740201120,
+  "lastHeartbeat": 1740207720,
   "consecutiveEmpty": 0,
   "lastChecks": {
     "tasks": 1740201120,
     "okr": 1740201120,
-    "news": 1740197520,
-    "git": 1740201120
+    "news": 1740207720,
+    "git": 1740207720
   },
-  "notes": "周日13:12心跳。添加LICENSE，写子宇操作清单，清理阻塞项。"
+  "notes": "周日15:02心跳。扫描AI新闻，发现GLM-5免费API和Qwen3.5。"
 }
