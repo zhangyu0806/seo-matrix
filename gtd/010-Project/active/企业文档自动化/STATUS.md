@@ -1,6 +1,6 @@
 # 项目状态速览
 
-> 更新时间：2026年2月20日 18:30（UTC）
+> 更新时间：2026年2月22日 18:18（北京时间）
 
 ---
 
@@ -8,127 +8,70 @@
 
 | 类别 | 进度 | 说明 |
 |------|------|------|
-| **开发** | 95% | 核心功能完成，优化中 |
-| **测试** | 70% | 主要功能已验证 |
-| **文档** | 100% | 所有文档齐全 |
-| **推广素材** | 100% | 文章、文案、演示包就绪 |
-| **推广执行** | 0% | 等待账号注册 |
+| **开发** | 100% | 核心功能+CLI+API全部完成 |
+| **测试** | 80% | 主要功能已验证 |
+| **文档** | 100% | README/文章/文案齐全 |
+| **推广素材** | 100% | 2篇文章、20+文案、演示包 |
+| **客户线索** | 100% | 23+条新线索（含电话/邮箱） |
+| **推广执行** | 0% | 等待：仓库Public + SMTP |
 | **商务跟进** | 0% | 无咨询（未推广） |
 
 ---
 
-## ✅ 今日成果
+## ✅ 今日成果（2月22日）
 
-### 代码优化
-- ✅ 验证PDF→Excel功能正常
-- ✅ 验证Excel清洗功能正常
-- ✅ 修复pandas兼容性问题
-- ✅ 创建增强版PDF处理（进度条支持）
+### 代码
+- ✅ 统一CLI工具 `docauto.py`（5个子命令）
+- ✅ FastAPI REST API `api_server.py`（3个端点）
+- ✅ requirements.txt + .gitignore
+- ✅ README.md 重写
 
-### Web界面
-- ✅ 创建Streamlit Web应用（9727行）
-- ✅ 支持PDF上传和Excel下载
-- ✅ 支持数据清洗预览
-- ✅ 包含定价说明页面
+### 客户线索
+- ✅ 15家深圳会计师事务所（含电话）
+- ✅ 4家代理记账公司（含邮箱/电话）
+- ✅ 2家律所 + 2家招标代理
 
-### 商业文档
-- ✅ 定价策略文档（按页/包月/定制）
-- ✅ 工作进度跟踪文档
-- ✅ 报价话术模板
-
-### Git提交
-- ✅ Commit 3c456e3：4个文件变更，680行新增
+### 技术文章
+- ✅ 第二篇：《财务人必看：Python自动清洗Excel数据》
 
 ---
 
-## 🎯 项目目标
+## ⏳ 阻塞项（需要子宇）
 
-**本周内找到第1个付费客户**
+1. **GitHub仓库设为Public** → 开源推广的前提
+2. **SMTP授权码** → 发冷邮件的前提
+3. **社交媒体账号** → 发技术文章的前提
 
----
-
-## ⏳ 当前瓶颈
-
-**账号注册（手机验证）**
-- 影响：无法发布技术文章到掘金/知乎/V2EX
-- 状态：等待用户解决
-- 替代方案：GitHub开源 + 直接联系企业
+详见：gtd/010-Project/active/子宇操作清单.md
 
 ---
 
-## 📅 明日计划（P0优先级）
+## 💰 收入
 
-1. **GitHub开源**
-   - 创建仓库
-   - 上传代码
-   - 推送远程
-
-2. **直接联系企业**
-   - 准备邮件模板
-   - 联系5家企业
-   - 跟进反馈
-
-3. **Web应用测试**
-   - 测试Streamlit应用
-   - 修复bug
-
----
-
-## 💰 定价策略
-
-- **按页收费**：0.2-0.5元/页
-- **包月服务**：1000-5000元/月
-- **免费试用**：5页
-- **利润率**：50-80%
+- 累计：¥0
+- 客户：0
 
 ---
 
 ## 📁 关键文件
 
 ### 代码
-- `code/pdf_to_excel.py` - PDF处理核心
+- `code/docauto.py` - 统一CLI入口 ⭐
+- `code/api_server.py` - FastAPI Web API ⭐
+- `code/pdf_to_excel_v2.py` - PDF处理核心
 - `code/excel_cleaner.py` - Excel清洗核心
 - `code/word_generator.py` - Word生成核心
-- `code/web_app.py` - Streamlit Web界面
-- `code/pdf_to_excel_v2.py` - 增强版PDF处理
 
-### 文档
-- `README.md` - 项目介绍
-- `docs/定价策略.md` - 定价策略
-- `docs/工作进度.md` - 进度跟踪
-- `docs/演示包准备.md` - 演示包说明
-- `docs/发布执行清单.md` - 发布步骤
+### 文章
+- `article-掘金-PDF自动化实战.md` - 第一篇（4500字）
+- `article-Excel数据清洗实战.md` - 第二篇（2200字）
 
-### 推广
-- `article-掘金-PDF自动化实战.md` - 技术文章（4500字）
-- `docs/推广文案-财务群.md` - 推广话术
-- `client_list.md` - 客户清单（50家）
-- `demo_package.tar.gz` - 演示包（9.7KB）
+### 客户
+- `docs/新增客户线索-20260222.md` - 23条线索
+- `docs/cold_email_templates.md` - 邮件模板
+- `docs/快速推广文案包.md` - 推广文案
 
 ---
 
-## 🔗 快速命令
-
-### 测试PDF处理
-```bash
-cd /root/.openclaw/workspace/gtd/010-Project/active/企业文档自动化
-python3 code/pdf_to_excel_v2.py code/samples/sample_invoice.pdf /tmp/test.xlsx
-```
-
-### 运行Web应用
-```bash
-cd /root/.openclaw/workspace/gtd/010-Project/active/企业文档自动化
-streamlit run web_app.py
-```
-
-### 查看进度
-```bash
-cd /root/.openclaw/workspace/gtd/010-Project/active/企业文档自动化
-cat docs/工作进度.md
-```
-
----
-
-**下一步：** GitHub开源 + 直接联系企业
-**预计完成：** 2月21日
-**累计工作：** 16小时（5天）
+**下一步：** 等子宇解除阻塞 → 全速推广
+**累计工作：** ~28小时（8天）
