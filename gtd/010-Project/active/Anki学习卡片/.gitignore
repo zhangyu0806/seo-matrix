@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+*.apkg
+test_textbook.pdf
+/tmp/

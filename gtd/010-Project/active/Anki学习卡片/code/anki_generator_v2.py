@@ -89,11 +89,11 @@ class PDFParser:
                     all_sections = self.chapters + self.sections
                     for section in all_sections:
                         if section['page'] == i and section['title'] in text:
-                            current_section = section
-                            # 保存前一节的内容
-                            if page_buffer:
+                            # 保存前一节的内容（用旧的section标签）
+                            if page_buffer and current_section:
                                 self._process_page_buffer(page_buffer, current_section)
                                 page_buffer = []
+                            current_section = section
 
                     page_buffer.append(text)
 

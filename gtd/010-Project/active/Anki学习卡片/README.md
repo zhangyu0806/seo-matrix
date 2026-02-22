@@ -1,112 +1,62 @@
-# AI-powered Anki Card Generator
+# 📚 PDF → Anki 卡片生成器
 
-> 智能PDF转Anki卡片生成工具 - 把500页教材变成记忆卡片，只需1小时
+把PDF教材一键转成Anki学习卡片（.apkg），支持问答卡、填空卡、概念卡。
 
-## ✨ 核心功能
+## 功能
 
-- 📄 **智能PDF解析**：自动识别章节、重点、概念
-- 🎯 **多格式卡片**：问答卡、填空卡、概念卡
-- 🚀 **批量生成**：500页PDF → 1000+卡片，1小时搞定
-- 🎨 **Anki原生格式**：直接导入，支持图片/代码/公式
+- 自动识别章节结构（第X章、X.X节等格式）
+- 智能提取定义、枚举、重点知识
+- 生成3种卡片类型：问答卡、填空卡、概念卡
+- 输出标准 `.apkg` 文件，直接导入Anki
+- 提供Web界面和命令行两种使用方式
 
-## 🎯 适用场景
+## 快速开始
 
-- 📚 考研复习（政治、英语、专业课）
-- 💼 考证备考（CPA、法考、一级建造师）
-- 🌍 留学考试（TOEFL、IELTS、GRE）
-- 💻 技术学习（编程、数学、专业课）
-
-## 📦 安装
+### 安装
 
 ```bash
-# 克隆仓库
-git clone https://github.com/zhangyu0806/anki-card-generator.git
-cd anki-card-generator
-
-# 安装依赖
 pip install -r requirements.txt
 ```
 
-## 🚀 快速开始
-
-### 1. 基础用法
+### 命令行使用
 
 ```bash
-# 生成Anki卡片
-python code/anki_generator_v2.py input.pdf output.apkg
+# 基本用法
+python app.py 教材.pdf
+
+# 指定输出文件
+python app.py 教材.pdf 我的卡片.apkg
 ```
 
-### 2. 自定义选项
+### Web界面
 
 ```bash
-# 指定卡片类型
-python code/anki_generator_v2.py input.pdf output.apkg --type qa
-
-# 调整卡片密度（每页生成卡片数）
-python code/anki_generator_v2.py input.pdf output.apkg --density 5
+python app.py serve
+# 打开 http://localhost:5000
 ```
 
-### 3. 批量处理
+上传PDF → 选择卡片类型 → 下载.apkg → 导入Anki
 
-```bash
-# 处理整个文件夹
-python code/batch_process.py /path/to/pdfs/ /path/to/output/
-```
+## 支持的PDF格式
 
-## 📊 功能对比
+- 文字版PDF（非扫描版）
+- 包含章节结构（第X章、X.X节）
+- 中文教材优化
 
-| 功能 | 免费版 | Pro版（¥19.9/月） |
-|------|--------|------------------|
-| 单次生成 | ✅ 5页 | ✅ 无限制 |
-| 卡片类型 | 问答卡 | 问答+填空+概念 |
-| 批量处理 | ❌ | ✅ |
-| AI智能提取 | 基础 | 高级 |
-| 技术支持 | 社区 | 优先 |
+## 卡片类型
 
-## 🎓 演示案例
+| 类型 | 说明 | 示例 |
+|------|------|------|
+| 问答卡 | 定义和枚举类知识 | Q: 什么是GDP？ A: GDP是指... |
+| 填空卡 | 关键词填空 | GDP是指一个国家在一定时期内生产的所有{{c1::最终产品}}... |
+| 概念卡 | 重要概念解释 | 解释以下概念：边际效用递减规律... |
 
-### 考研政治
-- 输入：500页考研政治教材PDF
-- 输出：1200+张Anki卡片
-- 用时：45分钟
+## 技术栈
 
-### CPA会计
-- 输入：800页CPA会计教材
-- 输出：2000+张卡片
-- 用时：1.5小时
+- pdfplumber - PDF文本提取
+- genanki - Anki .apkg文件生成
+- Flask - Web界面
 
-### 英语四级
-- 输入：300页词汇书+真题
-- 输出：800+张卡片
-- 用时：30分钟
+## License
 
-## 🛠️ 技术栈
-
-- **PDF解析**: pdfplumber
-- **卡片生成**: genanki
-- **AI提取**: OpenAI API（可选）
-- **Web界面**: Streamlit（开发中）
-
-## 📈 定价
-
-- **按课付费**: ¥19.9 - ¥49.9/课
-- **订阅制**: ¥19.9/月（无限生成）
-- **免费试用**: 5页PDF
-
-## 🤝 贡献
-
-欢迎贡献代码、报告Bug或提出新功能建议！
-
-## 📄 License
-
-MIT License - 详见 [LICENSE](LICENSE) 文件
-
-## 📞 联系方式
-
-- 项目主页: https://github.com/zhangyu0806/anki-card-generator
-- 演示视频: （即将发布）
-- 技术交流: 欢迎提Issue
-
----
-
-**⭐ 如果这个项目对你有帮助，请给个Star！**
+MIT
