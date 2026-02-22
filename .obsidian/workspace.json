@@ -11,14 +11,10 @@
             "id": "a30829e319d0b554",
             "type": "leaf",
             "state": {
-              "type": "markdown",
-              "state": {
-                "file": "reference/gcp-projects.md",
-                "mode": "source",
-                "source": false
-              },
+              "type": "empty",
+              "state": {},
               "icon": "lucide-file",
-              "title": "gcp-projects"
+              "title": "新标签页"
             }
           }
         ]
@@ -197,6 +193,10 @@
   },
   "active": "a30829e319d0b554",
   "lastOpenFiles": [
+    "reference/gcp-projects.md",
+    "gtd/000-Task/2026-02-22.md",
+    "PROJECTS.md",
+    "GOALS.md",
     "reference/gcp-goals.md",
     "gtd/011-Area/新闻/linuxdo/2026-02-22-linuxdo.md",
     "gtd/011-Area/新闻/AI/2026-02-22-AI新闻.md",
@@ -213,7 +213,6 @@
     "mind2one/sidepanel/xyz-batch-sync-ui.js",
     "mind2one/sidepanel/xyz",
     "mind2one/sidepanel/weread-ui.js",
-    "reference/gcp-projects.md",
     "mind2one/icons/logo.svg",
     "mind2one/icons/icon48.png",
     "mind2one/icons/icon16.png",
@@ -238,8 +237,6 @@
     "gtd/000-Task/2026-02-19-晚间日报.md",
     "gtd/000-Task/2026-02-19.md",
     "gtd/000-Task/2026-02-18-晚间日报.md",
-    "gtd/000-Task/2026-02-18.md",
-    "gtd/000-Task/2026-02-17.md",
     "venv/lib/python3.12/site-packages/docx/templates/default-docx-template/docProps/thumbnail.jpeg"
   ]
 }
