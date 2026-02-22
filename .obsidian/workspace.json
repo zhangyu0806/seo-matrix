@@ -11,10 +11,14 @@
             "id": "a30829e319d0b554",
             "type": "leaf",
             "state": {
-              "type": "empty",
-              "state": {},
+              "type": "markdown",
+              "state": {
+                "file": "gtd/011-Area/新闻/国际/2026-02-22-国际新闻.md",
+                "mode": "source",
+                "source": false
+              },
               "icon": "lucide-file",
-              "title": "新标签页"
+              "title": "2026-02-22-国际新闻"
             }
           }
         ]
@@ -193,6 +197,10 @@
   },
   "active": "a30829e319d0b554",
   "lastOpenFiles": [
+    "gtd/020-OKR/week1-review.md",
+    "gtd/010-Project/active/week2-plan.md",
+    "memory/heartbeat-state.json",
+    "memory/2026-02-22.md",
     "reference/gcp-projects.md",
     "gtd/000-Task/2026-02-22.md",
     "PROJECTS.md",
@@ -212,7 +220,6 @@
     "mind2one/sidepanel/auth-ui.js",
     "mind2one/sidepanel/xyz-batch-sync-ui.js",
     "mind2one/sidepanel/xyz",
-    "mind2one/sidepanel/weread-ui.js",
     "mind2one/icons/logo.svg",
     "mind2one/icons/icon48.png",
     "mind2one/icons/icon16.png",
@@ -234,9 +241,6 @@
     "gtd/010-Project/active/Anki学习卡片/README.md",
     "github_release_guide.md",
     "gtd/000-Task/2026-02-20.md",
-    "gtd/000-Task/2026-02-19-晚间日报.md",
-    "gtd/000-Task/2026-02-19.md",
-    "gtd/000-Task/2026-02-18-晚间日报.md",
     "venv/lib/python3.12/site-packages/docx/templates/default-docx-template/docProps/thumbnail.jpeg"
   ]
 }
