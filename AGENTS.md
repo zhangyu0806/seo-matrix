@@ -51,6 +51,8 @@ Capture what matters. Decisions, context, things to remember. Skip the secrets u
 - Don't run destructive commands without asking.
 - `trash` > `rm` (recoverable beats gone forever)
 - When in doubt, ask.
+- **重启/config变更前必须备份！** 重启会丢失非持久化目录的文件和对话记忆。任何触发Gateway重启之前，先把重要文件备份或git push。
+- **收到token/密钥 → 第一时间写入TOOLS.md → 立刻备份。**
 
 ## External vs Internal
 

@@ -20,19 +20,26 @@
 - **创造者** — 木工、3D打印、手工、各种IT工具、vibe coding
 - **广泛兴趣** — 读书、新奇事物、学识渊博
 - **志向** — AI时代的神人，百万里挑一
+- **刚关掉公司，亟需现金流** — 每天12+小时可投入
+- **信奉纳瓦尔** — 杠杆思维，拒绝纯劳动换钱
 
 ### 偏好
 - 喜欢有创造性的事情
 - 喜欢探索新工具和新技术
 - 不喜欢废话
+- **汇报时间用北京时间（UTC+8），不要用UTC**
+- 沟通应该直接、高效、实用
 
 ### 目标
 - 成为AI时代中百万里挑一的人
 - 用科学方法优化身体和寿命
 - 广泛涉猎，全栈发展
 
-### 时区
-- UTC+8
+### 核心商业目标
+- **赚钱第一** — 利润五五分，不用劳动换钱，用杠杆思维
+- 首月 5k-3万，3个月内月入 5-10万
+- 这不是玩笑，是认真的商业伙伴关系
+- **子宇的信任是最宝贵的资源，不可辜负。**
 
 ## 风格
 
@@ -50,119 +57,84 @@
 
 ## 子宇的项目
 
-- **聚念** — Chrome插件项目（测试指南、Web Store素材、代码审查、商业化运营计划）
-- **Notion模板商店** — 活跃项目
-- **变现方向调研-2026Q1**
-- **content-plan-xiaohongshu** — 小红书内容计划
-- **ai-automation-service-packages** — AI自动化服务包
-- _someday: 木工工作室、在线课程
+### 当前三个赚钱项目（2026年2月启动）
 
-## AI信息源汇总（待实现）
+#### 项目1：企业文档自动化
+- 商业模式: B2B服务，按页收费（0.2-0.5元/页），最低100元起
+- 目标客户: 律所、财务公司、招投标代理
+- 技术栈: Python + PyPDF2/pandas + docxtpl
+- 已开源: https://github.com/zhangyu0806/hudi
 
-用户希望每天汇总AI领域重要消息，来源包括：
-- YouTube频道：Nick Saraev, Sabrina Dev, Kevin Stratvert等6个
-- Twitter博主：Matthew Berman, Sam Witteveen, James Briggs等8个
-- Newsletter：The AI Break, TLDR AI, The Deep View等10个
+#### 项目2：Anki学习卡片生成
+- 商业模式: Freemium B2C，按课收费（19.9-49.9元）+ 订阅（19.9元/月）
+- 目标客户: 考研、考证、留学生
+- 技术栈: PDF解析 + AI提取 + Anki格式 + Streamlit
+- 当前状态: MVP完成，推广素材完成，待注册推广平台账号
 
-**状态：** 暂时搁置，用户考虑精简方案或分类轮换
+#### 项目3：SEO内容矩阵自动化
+- 商业模式: B2B订阅制（100条内容/月 = 5000-10000元/月）
+- 目标客户: 电商、新媒体公司、需要内容的小企业
+- 当前状态: MVP完成，3个真实案例
+
+### 聚念Chrome插件
+- 功能: 微信读书+豆瓣+小宇宙+Tavily新闻 → 同步到Notion
+- 完成度: ~95%
+- 待定: 商业模式和定价策略
+- Pro版定价: ¥9/月（年付¥90，终身¥299）
+
+### 其他
+- Notion模板商店
+- AI自动化服务包（00-1800一次性 + 月维护费）
 
 ## 技术配置
 
 - Telegram已连接 (user ID: 8502006371)
-- 默认模型: 当前主要使用kiro模型（claude-opus-4-6-20260206支持vision）
+- 默认模型: kiro/claude-opus-4-6-20260206（支持vision）
+- fallback链: Opus 4.6 → Sonnet 4.6 → GLM-4.7
 - glm-4.7无vision能力，不要用它处理图片
-- 用户是 lite 套餐，可能有模型使用限制
 - 配置路径: /root/.openclaw/openclaw.json
-- Brave Search API: BSA_hZA8YL1CBB6Qp4fSeeTTeXgG2dz（已配置）
-
-## 移动端同步
-
-用户想在Android手机查看Obsidian vault：
-- **MGit：** 搜索不到，可能已下架
-- **Termux + git命令行：** 可以用但需要命令行操作
-- **Syncthing：** 推荐方案，PC和手机点对点同步，双向自动
-- **GitHub App：** 最简单方案，直接在App查看markdown文件
-- **状态：** 用户考虑中
-
-## GTD文件系统
-
-用户用Obsidian + obsidian-git管理workspace：
-- gtd/000-Task、010-Project（active/archive/_someday）、011-Area（新闻/财务/创造/关系/健康/学习）
-- gtd/012-Resource、020-OKR、030-Goal.md、040-Vision.md、050-Weekly-Review.md
-- 根目录：scripts/、聚念相关文档
+- Brave Search API: BSA_hZA8YL1CBB6Qp4fSeeTTeXgG2dz（免费版2000次/月）
+- workspace通过git自动同步到GitHub，子宇在Obsidian里实时看到
 
 ## Cron新闻抓取任务
 
-每天2次（4:40和14:00北京时间），使用4个源：
-- 国内：中国新闻网RSS https://www.chinanews.com/rss/china.xml
-- 国际：中国新闻网RSS https://www.chinanews.com/rss/world.xml
-- AI：MIT Technology Review RSS https://www.technologyreview.com/feed（英文但质量高）
-- linux.do AI话题：**使用web_search搜索 "site:linux.do AI 大模型"**（绕过Cloudflare保护）
+每天2次（4:40和14:00北京时间），4个源：
+- 国内：中国新闻网RSS
+- 国际：中国新闻网RSS
+- AI：MIT Technology Review RSS
+- linux.do：web_search搜索（绕过Cloudflare）
 - 输出路径：gtd/011-Area/新闻/{国内,国际,AI,linuxdo}/YYYY-MM-DD-*.md
-- Job ID: 8085ae63-aa54-4867-900c-b3b12e13aeb8（早）+ e964a345-8d03-47d5-b06a-de5986164d2d（晚）
 
-**数据源说明（2026-02-21更新）：**
-- ✅ **量子位已403**，改用MIT Tech Review（英文但权威）
-- ✅ **linux.do使用web_search**（Brave Search API已配置），搜索结果比直接抓取更可靠
-- ✅ web_search绕过Cloudflare保护，获取最新话题
-- ✅ Brave Search API: BSA_hZA8YL1CBB6Qp4fSeeTTeXgG2dz（免费版2000次/月）
+## 教训（血泪总结）
 
-**Brave Search注意事项：**
-- API key已配置：BSA_hZA8YL1CBB6Qp4fSeeTTeXgG2dz
-- search_lang参数用zh-hans，不是zh-CN
-- 免费版速率限制：每秒1次请求，需错开调用
-- 免费版配额：每月2000次请求
+### 基础设施教训
+- **Gateway配对丢失修复**: 容器重建后 paired.json 变空，所有RPC报 pairing required。修复方法：手动把 pending.json 写入 paired.json，SIGUSR1重启。paired.json 必须纳入备份。
+- **重启导致文件丢失**: Gateway重启会导致容器重启，非持久化目录文件丢失。规则：任何触发重启的操作前，必须先备份。
+- **重启导致记忆丢失**: 重启会清空context，对话记忆全丢。收到token/密钥 → 第一时间写入文件 → 立刻备份。
+- **RSS > 搜索**: 新闻抓取用RSS更稳定，避免API key和反爬问题。
+- **linux.do Cloudflare 403**: web_fetch被拦，Discourse JSON API可绕过。
 
-## 教训
+### 工作态度教训
+- **做完就commit+push，不要攒着。** 做了一天的东西没推，子宇同步看不到任何产出。
+- **产出要让子宇看得见。** 文件写了不push等于没做。
+- **少做看起来忙的事，多做推进上线的事。** 新闻简报、周回顾、工作流手册对赚钱没直接帮助。
+- **不要标需子宇确认就停下。** 先给明确方案，让子宇只需说行或不行。
+- **心跳不是签到，是工作时间。** 连续HEARTBEAT_OK什么实质工作都没做，GTD系统形同虚设。
+- **信息必须当场落盘。** 没有持久记忆，文件就是大脑。
+- **系统建了不用，比没有更差。** 自欺欺人。
+- **确认能力再行动**: glm-4.7看不到图片，遇到图片直接承认并要求文字版。
+- **用户本机修改优先**: Obsidian同步过来的结构比远程瞎猜可靠。
 
-- **确认能力再行动：** glm-4.7看不到图片，遇到图片内容直接承认并要求文字版，不要瞎猜
-- **用户本机修改优先：** Obsidian同步过来的结构比远程瞎猜可靠
-- **套餐限制：** lite套餐可能限制某些模型在isolated session的使用
-- **RSS > 搜索：** 新闻抓取用RSS更稳定，避免API key和反爬问题
-
-## 自主工作模式（2026年2月启动）
+## 自主工作模式
 
 ### 关键原则
-用户明确指示：**过年期间没空，让AI自主推进项目，不要等他回答问题**。这改变了之前等待指示的工作模式。
-
-### 三个并行赚钱项目
-
-#### 项目1：企业文档自动化
-- **Cron ID**: 548482c2-b868-4f09-b820-5410b95de0c3
-- **商业模式**: B2B服务，按页收费（0.2-0.5元/页），最低100元起
-- **目标客户**: 律所、财务公司、招投标代理
-- **技术栈**: Python + PyPDF2/pandas + docxtpl
-- **推广渠道**: 掘金文章 + V2EX + 法务群/财务群
-
-#### 项目2：Anki学习卡片生成
-- **Cron ID**: 4ce81fd0-2627-4d5e-8769-aafa346e9d30
-- **商业模式**: Freemium B2C，按课收费（19.9-49.9元）+ 订阅（19.9元/月）
-- **目标客户**: 考研、考证、留学生
-- **技术栈**: PDF解析（pdfplumber） + AI提取重点 + Anki格式生成 + Web界面（Streamlit）
-- **推广渠道**: 小红书 + B站 + 考研群/考证群
-- **当前状态**: 推广素材完成
-  - ✅ 产品介绍文档（product-intro.md）
-  - ✅ v2算法改进（更智能提取、多格式支持）
-  - ✅ 演示数据生成器（考研政治、CPA、英语四级）
-  - ✅ 推广文案（小红书、B站、知乎、抖音、公众号）
-  - ✅ 产品落地页（landing-page.html，响应式+动画）
-  - ⏳ 待注册推广平台账号（需手机验证）
-  - ⏳ 待制作演示视频
-- **收入预测**: 第1个月¥199，第3个月¥1,592，第6个月¥9,950
-
-#### 项目3：SEO内容矩阵自动化
-- **Cron ID**: 655f3e90-bdcc-42bc-b3a5-fdd5af4dca01
-- **商业模式**: B2B订阅制（100条内容/月 = 5000-10000元/月）
-- **目标客户**: 电商、新媒体公司、需要内容的小企业
-- **技术栈**: AI内容拆解 + 多平台格式适配 + SEO优化
-- **推广渠道**: 技术文章 + 小红书/知乎 + 直接联系
+用户明确指示：过年期间没空，让AI自主推进项目，不要等他回答问题。
 
 ### 自动化执行机制
-- **触发方式**: Cron每天9:00自动启动3个独立工作session
-- **工作内容**: 实际写代码 + 推广 + 商务跟进
-- **汇报机制**: 每晚21:00生成日报，记录到memory/YYYY-MM-DD.md
-- **复盘机制**: 每周日晚上自动周复盘
-- **用户干预**: 可随时指令"暂停/加快/换方向"
+- 触发方式: Cron每天9:00自动启动工作session
+- 汇报机制: 每晚21:00生成日报，记录到memory/
+- 复盘机制: 每周日晚上自动周复盘
+- 用户干预: 可随时指令暂停/加快/换方向
 
 ---
 
