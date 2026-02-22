@@ -197,6 +197,8 @@
   },
   "active": "a30829e319d0b554",
   "lastOpenFiles": [
+    "gtd/010-Project/active/子宇操作清单.md",
+    "LICENSE",
     "gtd/020-OKR/week1-review.md",
     "gtd/010-Project/active/week2-plan.md",
     "memory/heartbeat-state.json",
@@ -219,7 +221,6 @@
     "mind2one/sidepanel/xyz/index.js",
     "mind2one/sidepanel/auth-ui.js",
     "mind2one/sidepanel/xyz-batch-sync-ui.js",
-    "mind2one/sidepanel/xyz",
     "mind2one/icons/logo.svg",
     "mind2one/icons/icon48.png",
     "mind2one/icons/icon16.png",
@@ -240,7 +241,6 @@
     "gtd/010-Project/active/SEO内容矩阵/README.md",
     "gtd/010-Project/active/Anki学习卡片/README.md",
     "github_release_guide.md",
-    "gtd/000-Task/2026-02-20.md",
     "venv/lib/python3.12/site-packages/docx/templates/default-docx-template/docProps/thumbnail.jpeg"
   ]
 }
