@@ -1,11 +1,11 @@
 {
-  "lastHeartbeat": 1740274380,
-  "consecutiveEmpty": 1,
+  "lastHeartbeat": 1740274500,
+  "consecutiveEmpty": 0,
   "lastChecks": {
-    "tasks": 1740274380,
+    "tasks": 1740274500,
     "okr": 1740225780,
     "news": 1740211320,
-    "git": 1740274380
+    "git": 1740274500
   },
-  "notes": "周一09:13心跳。安装了gh CLI但需要token认证。所有自主可做的事确实已完成，核心阻塞在子宇操作清单。"
+  "notes": "周一09:15心跳。gh auth被SIGTERM打断，需子宇配合完成认证。内核更新待重启。"
 }
