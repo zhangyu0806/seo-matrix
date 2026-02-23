@@ -1,0 +1,38 @@
+[
+  {
+    "agreement_no": "DA-2026-001",
+    "date": "2026-02-23",
+    "company_name": "Shenzhen Accounting Firm",
+    "contact_person": "Zhang Wei",
+    "phone": "[phone_number]",
+    "email": "[email]",
+    "service_type": "Invoice PDF batch processing (PDF to Excel)",
+    "volume": "500",
+    "period": "2026.03 - 2026.08 (6 months)",
+    "price": "2,000"
+  },
+  {
+    "agreement_no": "DA-2026-002",
+    "date": "2026-02-23",
+    "company_name": "Guangzhou Law Office",
+    "contact_person": "Li Ming",
+    "phone": "[phone_number]",
+    "email": "[email]",
+    "service_type": "Contract document batch generation",
+    "volume": "200",
+    "period": "2026.03 - 2026.08 (6 months)",
+    "price": "3,000"
+  },
+  {
+    "agreement_no": "DA-2026-003",
+    "date": "2026-02-23",
+    "company_name": "Beijing Bidding Agency",
+    "contact_person": "Wang Fang",
+    "phone": "[phone_number]",
+    "email": "[email]",
+    "service_type": "Bid document formatting and data cleaning",
+    "volume": "100",
+    "period": "2026.03 - 2026.05 (3 months)",
+    "price": "1,500"
+  }
+]
