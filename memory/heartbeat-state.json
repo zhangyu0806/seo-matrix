@@ -1,11 +1,11 @@
 {
-  "lastHeartbeat": 1740329700,
-  "consecutiveEmpty": 3,
+  "lastHeartbeat": 1740330900,
+  "consecutiveEmpty": 0,
   "lastChecks": {
     "tasks": 1740313500,
     "okr": 1740313500,
-    "news": 1740211320,
-    "git": 1740329700
+    "news": 1740330900,
+    "git": 1740330900
   },
-  "notes": "周二00:55心跳。子宇睡眠时段，安静时段，跳过。"
+  "notes": "周二01:25心跳。新闻简报已完成。"
 }
