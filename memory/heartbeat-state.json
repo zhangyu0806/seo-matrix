@@ -1,11 +1,11 @@
 {
-  "lastHeartbeat": 1740274500,
+  "lastHeartbeat": 1740281400,
   "consecutiveEmpty": 0,
   "lastChecks": {
-    "tasks": 1740274500,
+    "tasks": 1740281400,
     "okr": 1740225780,
     "news": 1740211320,
-    "git": 1740274500
+    "git": 1740281400
   },
-  "notes": "周一09:15心跳。gh auth被SIGTERM打断，需子宇配合完成认证。内核更新待重启。"
+  "notes": "周一11:10心跳。gh auth成功但PAT权限不足。竞品分析：三个赛道竞争都不激烈。"
 }
