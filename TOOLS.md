@@ -19,6 +19,7 @@
 
 - Brave Search: BSA_hZA8YL1CBB6Qp4fSeeTTeXgG2dz（免费版2000次/月，每秒1次，search_lang用zh-hans）
 - Notion: ntn_r45338679561azupiln06Z3gxyPM1GURgOSSUKrHEhCg24
+- GitHub PAT: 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
 
 ## 模型
 
