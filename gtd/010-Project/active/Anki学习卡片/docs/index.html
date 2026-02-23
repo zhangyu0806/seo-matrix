@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PDF to Anki 卡片生成器 - 把教材一键变成Anki学习卡片</title>
+<meta name="description" content="免费开源的PDF转Anki卡片工具，支持8种知识模式+AI增强提取。考研、考证、留学备考神器。">
+<meta name="keywords" content="PDF转Anki,Anki卡片生成,自动制卡,考研Anki,考证刷题,间隔重复,AI学习">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:-apple-system,"Microsoft YaHei","PingFang SC","Helvetica Neue",sans-serif;color:#333;line-height:1.6}
+.hero{background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);color:#fff;padding:80px 20px 60px;text-align:center}
+.hero h1{font-size:clamp(28px,5vw,48px);margin-bottom:12px;text-shadow:0 2px 8px rgba(0,0,0,.15)}
+.hero p{font-size:18px;opacity:.9;max-width:600px;margin:0 auto 24px}
+.hero .badge{display:inline-block;background:rgba(255,255,255,.2);padding:4px 14px;border-radius:16px;font-size:13px;margin-bottom:20px}
+.cta{display:inline-block;background:#fff;color:#667eea;padding:14px 36px;border-radius:10px;font-size:17px;font-weight:700;text-decoration:none;transition:.2s;box-shadow:0 4px 16px rgba(0,0,0,.15)}
+.cta:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(0,0,0,.2)}
+.cta-secondary{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.5);margin-left:12px}
+.cta-secondary:hover{background:rgba(255,255,255,.1)}
+.container{max-width:960px;margin:0 auto;padding:0 20px}
+section{padding:60px 0}
+section h2{font-size:28px;text-align:center;margin-bottom:36px;color:#2c3e50}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px}
+.feature{background:#fff;border-radius:14px;padding:28px;box-shadow:0 2px 12px rgba(0,0,0,.06);text-align:center;transition:.2s}
+.feature:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(0,0,0,.1)}
+.feature-icon{font-size:40px;margin-bottom:12px}
+.feature h3{font-size:18px;margin-bottom:8px;color:#2c3e50}
+.feature p{font-size:14px;color:#666}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
+.mode{display:flex;align-items:center;gap:12px;padding:16px;background:#f8f9fa;border-radius:10px}
+.mode-icon{font-size:28px;flex-shrink:0}
+.mode-text h4{font-size:15px;color:#2c3e50;margin-bottom:2px}
+.mode-text p{font-size:12px;color:#888}
+.demo{background:#f5f7fa}
+.demo-box{background:#fff;border-radius:14px;padding:32px;box-shadow:0 2px 12px rgba(0,0,0,.06);max-width:600px;margin:0 auto}
+.demo-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:20px 0}
+.demo-stat{text-align:center}
+.demo-stat .num{font-size:28px;font-weight:700;color:#667eea}
+.demo-stat .label{font-size:12px;color:#999}
+.pricing{background:#f5f7fa}
+.price-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;max-width:700px;margin:0 auto}
+.price-card{background:#fff;border-radius:14px;padding:32px;text-align:center;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+.price-card.featured{border:2px solid #667eea;position:relative}
+.price-card.featured::before{content:"推荐";position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:#667eea;color:#fff;padding:2px 16px;border-radius:10px;font-size:12px}
+.price{font-size:36px;font-weight:700;color:#2c3e50;margin:12px 0}
+.price span{font-size:14px;color:#999;font-weight:400}
+.price-features{list-style:none;text-align:left;margin:16px 0}
+.price-features li{padding:6px 0;font-size:14px;color:#555}
+.price-features li::before{content:"✓ ";color:#27ae60;font-weight:700}
+.compare{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:10px;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.06)}
+th,td{padding:12px 16px;text-align:center;border-bottom:1px solid #f0f0f0;font-size:14px}
+th{background:#667eea;color:#fff;font-weight:600}
+tr:hover{background:#f8f9fa}
+footer{background:#2c3e50;color:rgba(255,255,255,.7);padding:32px 20px;text-align:center;font-size:13px}
+footer a{color:#667eea;text-decoration:none}
+@media(max-width:600px){.demo-stats{grid-template-columns:repeat(2,1fr)}.cta-secondary{margin-left:0;margin-top:12px;display:block}}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <span class="badge">v2.0 · 开源免费 · AI增强</span>
+  <h1>📚 PDF → Anki 卡片生成器</h1>
+  <p>把500页教材一键变成Anki学习卡片，8种知识模式智能提取，AI深度理解内容</p>
+  <a class="cta" href="https://github.com/zhangyu0806/pdf-to-anki">⭐ GitHub 获取</a>
+  <a class="cta cta-secondary" href="#demo">查看演示</a>
+</div>
+
+<section>
+  <div class="container">
+    <h2>✨ 核心特性</h2>
+    <div class="features">
+      <div class="feature">
+        <div class="feature-icon">🧠</div>
+        <h3>8种知识模式</h3>
+        <p>自动识别定义、枚举、对比、因果、公式、原理等8种知识类型，精准生成对应卡片</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🤖</div>
+        <h3>AI增强提取</h3>
+        <p>接入智谱GLM免费API，深度理解教材语义，生成更高质量的学习卡片</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🔄</div>
+        <h3>双向卡片</h3>
+        <p>自动生成正向+反向卡片，从问题到答案、从答案到问题，双向强化记忆</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">⚡</div>
+        <h3>一键生成</h3>
+        <p>上传PDF即可，无需手动标注。Web界面+命令行双模式，适合各种使用场景</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">📱</div>
+        <h3>标准.apkg</h3>
+        <p>输出标准Anki格式，直接导入桌面版和手机版Anki，支持间隔重复学习</p>
+      </div>
+      <div class="feature">
+        <div class="feature-icon">🆓</div>
+        <h3>开源免费</h3>
+        <p>MIT协议开源，完全免费使用。规则提取零API成本，AI模式使用免费GLM</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section style="background:#f5f7fa">
+  <div class="container">
+    <h2>🎯 8种知识模式</h2>
+    <div class="modes">
+      <div class="mode"><div class="mode-icon">📖</div><div class="mode-text"><h4>定义</h4><p>"X是指..." → Q: 什么是X？</p></div></div>
+      <div class="mode"><div class="mode-icon">📋</div><div class="mode-text"><h4>枚举</h4><p>"X包括..." → Q: X包括哪些？</p></div></div>
+      <div class="mode"><div class="mode-icon">⚖️</div><div class="mode-text"><h4>对比</h4><p>"X与Y的区别..." → Q: 区别是？</p></div></div>
+      <div class="mode"><div class="mode-icon">🔗</div><div class="mode-text"><h4>因果</h4><p>"X的原因是..." → Q: 原因是？</p></div></div>
+      <div class="mode"><div class="mode-icon">💫</div><div class="mode-text"><h4>作用</h4><p>"X的作用是..." → Q: 作用是？</p></div></div>
+      <div class="mode"><div class="mode-icon">📐</div><div class="mode-text"><h4>公式</h4><p>"X = Y + Z" → 填空+问答</p></div></div>
+      <div class="mode"><div class="mode-icon">🔬</div><div class="mode-text"><h4>原理</h4><p>"X原理是..." → 概念+问答</p></div></div>
+      <div class="mode"><div class="mode-icon">⭐</div><div class="mode-text"><h4>重点</h4><p>含"重要/核心" → 概念+填空</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="demo" class="demo">
+  <div class="container">
+    <h2>📊 演示效果</h2>
+    <div class="demo-box">
+      <p style="text-align:center;color:#888;margin-bottom:16px">输入：《经济学原理》测试教材（3页）</p>
+      <div class="demo-stats">
+        <div class="demo-stat"><div class="num">12</div><div class="label">章节识别</div></div>
+        <div class="demo-stat"><div class="num">34</div><div class="label">知识点提取</div></div>
+        <div class="demo-stat"><div class="num">86</div><div class="label">卡片生成</div></div>
+        <div class="demo-stat"><div class="num">76KB</div><div class="label">文件大小</div></div>
+      </div>
+      <p style="text-align:center;font-size:13px;color:#999">3页PDF → 86张高质量学习卡片，覆盖8种知识模式</p>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container compare">
+    <h2>🆚 与同类工具对比</h2>
+    <table>
+      <tr><th>特性</th><th>本工具 v2.0</th><th>PDF Guru Anki</th><th>手动制卡</th></tr>
+      <tr><td>知识模式</td><td>✅ 8种</td><td>2-3种</td><td>手动</td></tr>
+      <tr><td>AI增强</td><td>✅ 免费GLM</td><td>❌</td><td>❌</td></tr>
+      <tr><td>双向卡片</td><td>✅ 自动</td><td>❌</td><td>手动</td></tr>
+      <tr><td>Web界面</td><td>✅</td><td>❌</td><td>❌</td></tr>
+      <tr><td>开源免费</td><td>✅ MIT</td><td>部分免费</td><td>-</td></tr>
+      <tr><td>中文优化</td><td>✅</td><td>✅</td><td>-</td></tr>
+    </table>
+  </div>
+</section>
+
+<section class="pricing">
+  <div class="container">
+    <h2>💰 定价方案</h2>
+    <div class="price-cards">
+      <div class="price-card">
+        <h3>🆓 开源版</h3>
+        <div class="price">免费</div>
+        <ul class="price-features">
+          <li>8种知识模式</li>
+          <li>规则提取（零API成本）</li>
+          <li>Web界面 + 命令行</li>
+          <li>本地部署，数据安全</li>
+          <li>MIT开源协议</li>
+        </ul>
+        <a class="cta" href="https://github.com/zhangyu0806/pdf-to-anki" style="display:block;font-size:14px;padding:10px">GitHub 下载</a>
+      </div>
+      <div class="price-card featured">
+        <h3>🤖 AI增强版</h3>
+        <div class="price">¥19.9<span>/课</span></div>
+        <ul class="price-features">
+          <li>开源版全部功能</li>
+          <li>AI深度提取（GLM-4）</li>
+          <li>卡片质量人工审核</li>
+          <li>支持扫描版PDF（OCR）</li>
+          <li>专属客服支持</li>
+        </ul>
+        <a class="cta" href="#" style="display:block;font-size:14px;padding:10px;background:#667eea;color:#fff">即将上线</a>
+      </div>
+    </div>
+    <p style="text-align:center;color:#999;font-size:13px;margin-top:20px">订阅方案：¥19.9/月 无限使用（即将推出）</p>
+  </div>
+</section>
+
+<section>
+  <div class="container" style="text-align:center">
+    <h2>🚀 立即开始</h2>
+    <p style="color:#666;margin-bottom:24px">3步搞定：安装 → 上传PDF → 导入Anki</p>
+    <pre style="background:#2c3e50;color:#fff;padding:20px;border-radius:10px;text-align:left;display:inline-block;font-size:14px;max-width:100%;overflow-x:auto">
+pip install pdfplumber genanki flask
+python3 app_v2.py serve
+# 打开 http://localhost:5000</pre>
+  </div>
+</section>
+
+<footer>
+  <div class="container">
+    <p>PDF to Anki 卡片生成器 v2.0 · <a href="https://github.com/zhangyu0806/pdf-to-anki">GitHub</a> · MIT License</p>
+    <p style="margin-top:8px">让学习更高效 📚</p>
+  </div>
+</footer>
+
+</body>
+</html>

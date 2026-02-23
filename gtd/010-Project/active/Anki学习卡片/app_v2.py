@@ -92,17 +92,20 @@ class PDFExtractorV2:
     )
     SECTION_RE = re.compile(r'^(\d+[\.\-]\d+[\.\-]?\d*|[一二三四五六七八九十]+[、．.])')
 
-    # 知识模式
-    PATTERNS = {
-        'definition': re.compile(r'(.{4,30}?)(是指?|指的?是|定义为|即|所谓|意味着|称为|又[称叫]|简称)(.{8,})'),
-        'enum': re.compile(r'(.{4,30}?)(包括|包含|分为|可分为|有以下|主要有|由.*组成|由.*构成)[:：]?(.{8,})'),
-        'compare': re.compile(r'(.{4,30}?)(与|和|跟)(.{4,30}?)(的区别|的不同|不同之处|的联系|相比|区别在于)(.{4,})'),
-        'cause': re.compile(r'(.{4,30}?)(的原因|原因是|因为|由于|导致|造成|引起)(.{8,})'),
-        'effect': re.compile(r'(.{4,30}?)(的作用|的影响|的意义|的功能|的目的|的结果)(.{4,})'),
-        'condition': re.compile(r'(.{4,30}?)(的条件|条件是|前提是|要求是|必须满足)(.{4,})'),
-        'formula': re.compile(r'(.{2,20}?)\s*[=＝]\s*(.{4,})'),
-        'principle': re.compile(r'(.{4,30}?)(原则|原理|定律|法则|规律|定理|公理)(.{0,4}?)(是|为|：|:)(.{8,})'),
-    }
+    # 知识模式 — 顺序很重要！具体模式优先于通用模式
+    PATTERNS = [
+        ('compare', re.compile(r'(.{2,30}?)(与|和|跟)(.{2,30}?)(的区别|的不同|不同之处|的联系|相比|区别在于)(.{4,})')),
+        ('compare', re.compile(r'(.{2,30}?)(区别在于|不同之处在于)(.{8,})')),
+        ('cause', re.compile(r'(.{2,30}?)(的原因是|原因在于)(.{8,})')),
+        ('cause', re.compile(r'(由于|因为)(.{4,30}?)(，|,|所以|因此|导致|造成)(.{4,})')),
+        ('effect', re.compile(r'(.{2,30}?)(的作用是|的影响是|的意义是|的功能是|的目的是|的结果是)(.{4,})')),
+        ('condition', re.compile(r'(.{2,30}?)(的条件是|条件是|前提是|要求是|必须满足)(.{4,})')),
+        ('principle', re.compile(r'(.{2,30}?)(原则|原理|定律|法则|规律|定理|公理)(.{0,4}?)(是指?|为|：|:)(.{8,})')),
+        ('formula', re.compile(r'(.{2,20}?)\s*[=＝]\s*(.{4,})')),
+        ('definition', re.compile(r'(.{2,30}?)(是指|指的是|定义为|所谓|意味着|称为|又[称叫]|简称)(.{8,})')),
+        ('enum', re.compile(r'(.{2,30}?)(包括|包含|分为|可分为|有以下|主要有|由.*组成|由.*构成)[:：]?(.{8,})')),
+        ('definition', re.compile(r'(.{4,30}?)(是)(.{15,})')),  # 宽松的"X是Y"模式放最后
+    ]
 
     IMPORTANCE_KW = [
         '重要', '关键', '核心', '注意', '必须', '应当', '原则',
@@ -183,7 +186,7 @@ class PDFExtractorV2:
     def _process_text(self, text, page):
         section = self._current_section(page)
 
-        for kind, pattern in self.PATTERNS.items():
+        for kind, pattern in self.PATTERNS:
             m = pattern.search(text)
             if m:
                 extract = {
