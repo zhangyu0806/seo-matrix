@@ -1,6 +1,8 @@
-# 企业文档自动化工具 📄
+# 企业文档自动化工具 📄 | DocAuto | PDF转Excel | 批量文档处理
 
 > 批量处理PDF发票/合同，自动提取表格数据到Excel，智能清洗数据，批量生成Word文档。
+
+**关键词**: PDF转Excel, PDF表格提取, 发票自动化, 合同处理, 批量文档生成, Python文档自动化, OCR, 企业办公自动化, document automation, pdf to excel python
 
 ## 🎯 核心功能
 

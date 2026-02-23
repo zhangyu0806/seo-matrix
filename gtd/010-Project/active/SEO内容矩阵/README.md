@@ -1,6 +1,8 @@
-# AI内容矩阵生成器
+# AI内容矩阵生成器 | Content Matrix | 一键多平台分发
 
-> 1篇长文 → 10条短内容，自动适配小红书、抖音、B站、公众号
+> 1篇长文 → 10条短内容，自动适配小红书、抖音、B站、公众号。内容营销自动化神器。
+
+**关键词**: AI内容生成, 内容矩阵, 一键分发, 小红书文案, 抖音脚本, 内容营销自动化, content repurposing, AI copywriting, 新媒体运营工具, 批量内容生成
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Python 3.8+](https://img.shields.io/badge/Python-3.8+-green.svg)](https://python.org)
