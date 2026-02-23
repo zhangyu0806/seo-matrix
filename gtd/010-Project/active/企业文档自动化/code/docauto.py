@@ -81,6 +81,27 @@ def cmd_serve(args):
     uvicorn.run(app, host="0.0.0.0", port=port)
 
 
+def cmd_ofd(args):
+    """OFD发票处理"""
+    from ofd_processor import batch_process_ofd, extract_ofd_text, extract_ofd_to_pdf
+
+    input_path = Path(args.input)
+    if not input_path.exists():
+        print(f"❌ 文件/目录不存在: {args.input}")
+        sys.exit(1)
+
+    if input_path.is_dir():
+        output = args.output or "ofd_output.xlsx"
+        batch_process_ofd(str(input_path), output)
+    elif args.topdf:
+        output = args.output or f"{input_path.stem}.pdf"
+        extract_ofd_to_pdf(str(input_path), output)
+    else:
+        text = extract_ofd_text(str(input_path))
+        if text:
+            print(text)
+
+
 def cmd_info(args):
     """显示版本和依赖信息"""
     print(f"docauto v{VERSION} - 企业文档自动化工具")
@@ -91,6 +112,7 @@ def cmd_info(args):
         "pandas": "数据处理",
         "openpyxl": "Excel读写",
         "docxtpl": "Word模板",
+        "easyofd": "OFD格式支持",
         "fastapi": "Web API (可选)",
         "uvicorn": "ASGI服务器 (可选)",
     }
@@ -141,6 +163,12 @@ def main():
     p_serve = subparsers.add_parser("serve", help="启动Web API服务")
     p_serve.add_argument("--port", type=int, default=8080, help="端口号(默认8080)")
 
+    # ofd
+    p_ofd = subparsers.add_parser("ofd", help="OFD发票处理")
+    p_ofd.add_argument("input", help="OFD文件或目录")
+    p_ofd.add_argument("output", nargs="?", help="输出文件")
+    p_ofd.add_argument("--topdf", action="store_true", help="转换为PDF")
+
     # info
     subparsers.add_parser("info", help="显示版本和依赖信息")
 
@@ -155,6 +183,7 @@ def main():
         "clean": cmd_clean,
         "wordgen": cmd_wordgen,
         "serve": cmd_serve,
+        "ofd": cmd_ofd,
         "info": cmd_info,
     }
 
