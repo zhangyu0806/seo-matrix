@@ -468,7 +468,10 @@ def process_pdf_v2(pdf_path, output_path=None, deck_name=None,
                 if ai_cards:
                     builder.build_from_ai(ai_cards)
                     ai_card_count += len(ai_cards)
-                time.sleep(0.5)  # 避免API限流
+                # 动态延迟：chunk索引越大延迟越长（指数退避）
+                import math
+                delay = 0.3 + 0.2 * math.log(1 + i)
+                time.sleep(delay)  # 避免API限流
 
         except Exception as e:
             _cb('ai', 80, f'AI提取部分失败: {e}，使用规则提取结果')
