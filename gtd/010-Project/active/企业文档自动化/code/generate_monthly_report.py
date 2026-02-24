@@ -5,7 +5,7 @@
 """
 
 import pandas as pd
-from docxtpl import DocTemplate
+from docxtpl import DocxTemplate
 from datetime import datetime
 from pathlib import Path
 import json
@@ -80,7 +80,7 @@ def generate_monthly_report(excel_file, template_file, output_dir):
     print("📝 生成Word报告...")
 
     # 加载模板
-    doc = DocTemplate(template_path)
+    doc = DocxTemplate(template_path)
 
     # 渲染报告
     doc.render(report_data)

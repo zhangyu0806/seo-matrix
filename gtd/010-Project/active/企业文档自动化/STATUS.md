@@ -18,7 +18,23 @@
 
 ---
 
-## ✅ 今日成果（2月23日）
+## ✅ 最新成果（2月24日）
+
+### 新增演示案例4：财务月度报表处理流程
+- 端到端完整工作流：PDF提取→Excel合并→数据清洗→生成报告
+- 4个步骤全部验证通过（5个PDF→33行数据→月度Word报告）
+- 新增3个工具脚本：merge_excel.py、generate_monthly_report.py、create_report_template.py
+
+### 新增技术文章第5篇
+- 《实战：我用Python自动化处理财务月度报表，从2小时缩短到2分钟》
+- 展示端到端工作流，适合发布到掘金/知乎/V2EX
+
+### 代码优化
+- 修复 generate_monthly_report.py 中的导入错误（DocTemplate → DocxTemplate）
+
+---
+
+## ✅ 昨日成果（2月23日）
 
 ### 代码
 - ✅ OFD发票处理模块 `ofd_processor.py`（国产格式支持）
