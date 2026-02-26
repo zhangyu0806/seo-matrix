@@ -51,7 +51,7 @@ class QACardGenerator(CardGenerator):
                 ))
         
         # 模式2: "X包括..." → "X包括哪些？"
-        include_match = re.search(r'(.{2,10?})包括(.+)', text)
+        include_match = re.search(r'(.{2,10}?)包括(.+)', text)
         if include_match:
             concept = include_match.group(1)
             cards.append(AnkiCard(
@@ -63,7 +63,7 @@ class QACardGenerator(CardGenerator):
             ))
         
         # 模式3: "X的特点是..." → "X有什么特点？"
-        feature_match = re.search(r'(.{2,10?})的特点?(?:是|为)(.+)', text)
+        feature_match = re.search(r'(.{2,10}?)的特点?(?:是|为)(.+)', text)
         if feature_match:
             concept = feature_match.group(1)
             cards.append(AnkiCard(
@@ -92,12 +92,12 @@ class QACardGenerator(CardGenerator):
     def _extract_concept(self, text: str) -> str:
         """提取概念名称"""
         # "XXX是指..." → XXX
-        match = re.search(r'^(.{2,8?})是指', text)
+        match = re.search(r'^(.{2,8}?)是指', text)
         if match:
             return match.group(1)
         
         # "定义：XXX..." → XXX
-        match = re.search(r'定义：(.{2,8?})', text)
+        match = re.search(r'定义：(.{2,8}?)', text)
         if match:
             return match.group(1)
         
@@ -135,7 +135,7 @@ class ClozeCardGenerator(CardGenerator):
     def _create_cloze(self, text: str) -> str:
         """创建填空题"""
         # 模式1: "XXX是YYY" → "{{c1::XXX}}是YYY"
-        match = re.match(r'^([\u4e00-\u9fa5\w]{2,10?})(是|为|指)(.+)', text)
+        match = re.match(r'^([\u4e00-\u9fa5\w]{2,10}?)(是|为|指)(.+)', text)
         if match:
             term = match.group(1)
             rest = text[len(term):]

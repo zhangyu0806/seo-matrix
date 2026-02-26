@@ -118,13 +118,13 @@ class PDFParser:
         # 关键词模式
         patterns = [
             r'定义：(.+?)(?:\n|$)',
-            r'所谓(.{5,30?})是指',
-            r'(.{5,30?})的特点是',
-            r'(.{5,30?})包括',
+            r'所谓(.{5,30}?)是指',
+            r'(.{5,30}?)的特点是',
+            r'(.{5,30}?)包括',
             r'重要：(.+?)(?:\n|$)',
             r'注意：(.+?)(?:\n|$)',
-            r'(.{5,30?})分为',
-            r'(.{5,30?})是指',
+            r'(.{5,30}?)分为',
+            r'(.{5,30}?)是指',
         ]
         
         combined_pattern = re.compile('|'.join(patterns))
@@ -147,6 +147,10 @@ class PDFParser:
                         section=section_name
                     ))
         
+        # 如果基于规则提取的知识点太少，使用句子级提取作为补充
+        if len(self.key_points) < 5:
+            self._extract_key_sentences(pdf)
+        
         # 去重
         seen = set()
         unique_points = []
@@ -156,6 +160,37 @@ class PDFParser:
                 unique_points.append(point)
         
         self.key_points = unique_points
+    
+    def _extract_key_sentences(self, pdf) -> None:
+        """基于句子的知识点提取（当规则匹配不足时的补充方案）"""
+        for i, page in enumerate(pdf.pages, 1):
+            text = page.extract_text() or ""
+            # 按句号、分号、换行分割
+            sentences = re.split(r'[。；\n]', text)
+            section_name = self._find_section_for_page(i)
+            
+            for sent in sentences:
+                sent = sent.strip()
+                # 过滤太短或太长的句子
+                if len(sent) < 15 or len(sent) > 200:
+                    continue
+                # 过滤纯数字、页码等噪音
+                if re.match(r'^[\d\s\-—]+$', sent):
+                    continue
+                # 保留包含关键信息的句子
+                if any(kw in sent for kw in [
+                    '是', '为', '指', '即', '称为', '叫做',
+                    '包括', '分为', '特点', '原则', '方法',
+                    '步骤', '条件', '因素', '作用', '功能',
+                    '优点', '缺点', '区别', '联系', '意义',
+                    '概念', '定义', '理论', '规律', '公式',
+                ]):
+                    self.key_points.append(KeyPoint(
+                        text=sent,
+                        context=sent,
+                        page=i,
+                        section=section_name
+                    ))
     
     def _find_section_for_page(self, page_num: int) -> str:
         """找到页面对应的章节"""

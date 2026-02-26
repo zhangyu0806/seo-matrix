@@ -13,9 +13,9 @@ from typing import List, Dict
 from .card_generator import AnkiCard
 
 
-# Anki模型ID (随机生成但保持固定)
-MODEL_ID = random.randrange(1 << 30, 1 << 31)
-DECK_ID = random.randrange(1 << 30, 1 << 31)
+# Anki模型ID (固定值，保证每次导入不会创建重复模型)
+MODEL_ID = 1607392319
+DECK_ID = 2059400110
 
 
 class AnkiModel:
