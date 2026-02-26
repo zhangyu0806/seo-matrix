@@ -62,6 +62,18 @@ class QACardGenerator(CardGenerator):
                 source=metadata.get("source", "")
             ))
         
+        # 模式2.5: "X分为..." → "X分为哪些？"
+        divide_match = re.search(r'(.{2,10}?)分为(.+)', text)
+        if divide_match:
+            concept = divide_match.group(1)
+            cards.append(AnkiCard(
+                front=f"{concept}分为哪些？",
+                back=text,
+                card_type="qa",
+                tags=metadata.get("tags", []),
+                source=metadata.get("source", "")
+            ))
+        
         # 模式3: "X的特点是..." → "X有什么特点？"
         feature_match = re.search(r'(.{2,10}?)的特点?(?:是|为)(.+)', text)
         if feature_match:
@@ -91,13 +103,31 @@ class QACardGenerator(CardGenerator):
     
     def _extract_concept(self, text: str) -> str:
         """提取概念名称"""
-        # "XXX是指..." → XXX
-        match = re.search(r'^(.{2,8}?)是指', text)
+        # "XXX是指..." → XXX (只匹配中文字符/字母数字，不包括"是")
+        match = re.search(r'^([\u4e00-\u9fa5\w]{2,10})(是指|是指为)', text)
         if match:
             return match.group(1)
         
+        # "XXX是..." → XXX
+        match = re.search(r'^([\u4e00-\u9fa5\w]{2,10})是([\u4e00-\u9fa5\w]|.{2,})', text)
+        if match:
+            # 确保后面不是"分为"等动词
+            following = match.group(2)
+            if following not in ['分为', '包括', '是指']:
+                return match.group(1)
+        
         # "定义：XXX..." → XXX
-        match = re.search(r'定义：(.{2,8}?)', text)
+        match = re.search(r'定义：([\u4e00-\u9fa5\w]{2,10})', text)
+        if match:
+            return match.group(1)
+        
+        # "XXX分为..." → XXX
+        match = re.search(r'^([\u4e00-\u9fa5\w]{2,10})分为', text)
+        if match:
+            return match.group(1)
+        
+        # "XXX包括..." → XXX
+        match = re.search(r'^([\u4e00-\u9fa5\w]{2,10})包括', text)
         if match:
             return match.group(1)
         
@@ -105,8 +135,20 @@ class QACardGenerator(CardGenerator):
     
     def _extract_key_term(self, text: str) -> str:
         """提取关键术语"""
-        # 取第一个有意义的词组
-        words = re.findall(r'[\u4e00-\u9fa5]{2,6}', text)
+        # 优先提取：主语 + 是
+        match = re.search(r'^([\u4e00-\u9fa5\w]{2,10})是', text)
+        if match:
+            return match.group(1)
+        
+        # 次选：提取中文短语（在常见动词/介词前停止）
+        # 在 是、为、分、包、的、了、于、等 前停止
+        match = re.search(r'^([\u4e00-\u9fa5]{2,8})(?=[是分为包的了于等以及]|[，。；：！？、的是的了]|[a-zA-Z0-9]|$)', text)
+        if match:
+            return match.group(1)
+        
+        # 兜底：提取中文词组（避免跨词）
+        # 使用jieba分词或更简单的方法：在非中文字符前停止
+        words = re.findall(r'[\u4e00-\u9fa5]{2,6}(?![\u4e00-\u9fa5])', text[:30])
         if words:
             return words[0]
         return ""
@@ -135,13 +177,27 @@ class ClozeCardGenerator(CardGenerator):
     def _create_cloze(self, text: str) -> str:
         """创建填空题"""
         # 模式1: "XXX是YYY" → "{{c1::XXX}}是YYY"
-        match = re.match(r'^([\u4e00-\u9fa5\w]{2,10}?)(是|为|指)(.+)', text)
+        match = re.match(r'^([\u4e00-\u9fa5\w]{2,10})(是|为|指)(.+)', text)
         if match:
             term = match.group(1)
             rest = text[len(term):]
             return f"{{{{c1::{term}}}}}{rest}"
         
-        # 模式2: "包括A, B, C" → "包括{{c1::A, B, C}}"
+        # 模式2: "XXX分为YYY" → "{{c1::XXX}}分为YYY"
+        match = re.match(r'^([\u4e00-\u9fa5\w]{2,10})分为(.+)', text)
+        if match:
+            term = match.group(1)
+            rest = text[len(term):]
+            return f"{{{{c1::{term}}}}}{rest}"
+        
+        # 模式3: "XXX包括YYY" → "{{c1::XXX}}包括YYY"
+        match = re.match(r'^([\u4e00-\u9fa5\w]{2,10})包括(.+)', text)
+        if match:
+            term = match.group(1)
+            rest = text[len(term):]
+            return f"{{{{c1::{term}}}}}{rest}"
+        
+        # 模式4: "包括A, B, C" → "包括{{c1::A, B, C}}"
         include_match = re.search(r'包括(.+)', text)
         if include_match:
             items = include_match.group(1)
