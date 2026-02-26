@@ -183,7 +183,7 @@ class ConceptCardGenerator(CardGenerator):
     
     def _extract_concept(self, text: str) -> str:
         """提取概念"""
-        match = re.search(r'^(.{2,10?})(?:是|为|指|：)', text)
+        match = re.search(r'^(.{2,10}?)(?:是|为|指|：)', text)
         if match:
             return match.group(1)
         return ""

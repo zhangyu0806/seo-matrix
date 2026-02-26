@@ -90,10 +90,10 @@ def upload():
         if card_limit and len(cards) > card_limit:
             cards = cards[:card_limit]
         
-        # 导出
+        # 导出（使用file_id防止文件名冲突）
         output_paths = export_cards(
             cards,
-            deck_name=deck_name,
+            deck_name=f"{deck_name}_{file_id}",
             output_format=output_format,
             output_dir=app.config['OUTPUT_FOLDER']
         )
