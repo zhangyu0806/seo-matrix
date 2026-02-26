@@ -7,7 +7,6 @@ PDF发票批量处理脚本
 
 import pdfplumber
 import pandas as pd
-import easyocr
 import os
 from pathlib import Path
 from typing import List, Dict, Any
@@ -26,8 +25,13 @@ class PDFInvoiceProcessor:
         """
         self.use_ocr = use_ocr
         if use_ocr:
-            print("初始化OCR引擎...")
-            self.ocr_reader = easyocr.Reader(['ch_sim', 'en'])
+            try:
+                import easyocr
+                print("初始化OCR引擎...")
+                self.ocr_reader = easyocr.Reader(['ch_sim', 'en'])
+            except ImportError:
+                print("⚠️  easyocr未安装，OCR功能不可用。pip install easyocr")
+                self.use_ocr = False
     
     def extract_tables_from_pdf(self, pdf_path: str) -> List[pd.DataFrame]:
         """

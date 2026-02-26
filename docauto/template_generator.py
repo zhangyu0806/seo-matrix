@@ -53,9 +53,12 @@ class WordTemplateGenerator:
         # 合并数据
         context.update(data)
         
+        # 每次重新加载模板（render后模板状态会改变）
+        tpl = DocxTemplate(str(self.template_path))
+        
         # 渲染模板
         try:
-            self.template.render(context)
+            tpl.render(context)
             
             # 确定输出路径
             if output_path is None:
@@ -66,7 +69,7 @@ class WordTemplateGenerator:
             output_path.parent.mkdir(parents=True, exist_ok=True)
             
             # 保存文档
-            self.template.save(str(output_path))
+            tpl.save(str(output_path))
             print(f"✅ 文档生成成功: {output_path}")
             
             self.generated_files.append(str(output_path))
@@ -171,15 +174,19 @@ class WordTemplateGenerator:
         Returns:
             变量名列表
         """
-        # 读取模板文档内容
-        variables = set()
-        
-        # 简单的变量提取（查找{{variable}}模式）
-        doc_xml = self.template.docx.element.xml
-        matches = re.findall(r'\{\{([^}]+)\}\}', doc_xml)
-        variables.update(matches)
-        
-        return sorted(variables)
+        try:
+            variables = self.template.get_undeclared_template_variables()
+            return sorted(variables)
+        except Exception:
+            # Fallback: parse XML manually
+            variables = set()
+            try:
+                doc_xml = self.template.get_xml()
+                matches = re.findall(r'\{\{([^}]+)\}\}', doc_xml)
+                variables.update(m.strip() for m in matches)
+            except:
+                pass
+            return sorted(variables)
 
 
 def create_sample_template(output_path: str) -> None:

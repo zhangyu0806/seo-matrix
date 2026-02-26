@@ -113,14 +113,24 @@ class ExcelCleaner:
         # 自动检测日期列
         if date_columns is None:
             date_columns = []
+            date_keywords = ['日期', '时间', 'date', 'time', '签订', '创建', '更新']
             for col in df_cleaned.columns:
-                # 尝试转换前100行判断是否为日期
-                sample = df_cleaned[col].dropna().head(100)
-                try:
-                    pd.to_datetime(sample, errors='raise')
-                    date_columns.append(col)
-                except:
-                    pass
+                col_lower = str(col).lower()
+                # 先检查列名是否包含日期关键词
+                if any(kw in col_lower for kw in date_keywords):
+                    sample = df_cleaned[col].dropna().head(100)
+                    if len(sample) > 0:
+                        try:
+                            pd.to_datetime(sample, errors='raise', format='mixed')
+                            date_columns.append(col)
+                        except:
+                            pass
+                elif df_cleaned[col].dtype == 'object':
+                    # 对非数值列，检查是否看起来像日期
+                    sample = df_cleaned[col].dropna().head(20).astype(str)
+                    date_like = sample.str.match(r'^\d{4}[-/\.]\d{1,2}[-/\.]\d{1,2}')
+                    if date_like.sum() > len(sample) * 0.5:
+                        date_columns.append(col)
         
         # 转换日期列
         for col in date_columns:
@@ -207,17 +217,17 @@ class ExcelCleaner:
                 continue
             
             if strategy == 'mean':
-                df_cleaned[col].fillna(df_cleaned[col].mean(), inplace=True)
+                df_cleaned[col] = df_cleaned[col].fillna(df_cleaned[col].mean())
             elif strategy == 'median':
-                df_cleaned[col].fillna(df_cleaned[col].median(), inplace=True)
+                df_cleaned[col] = df_cleaned[col].fillna(df_cleaned[col].median())
             elif strategy == 'mode':
-                df_cleaned[col].fillna(df_cleaned[col].mode()[0], inplace=True)
+                df_cleaned[col] = df_cleaned[col].fillna(df_cleaned[col].mode()[0])
             elif strategy == 'forward_fill':
-                df_cleaned[col].fillna(method='ffill', inplace=True)
+                df_cleaned[col] = df_cleaned[col].ffill()
             elif strategy == 'backward_fill':
-                df_cleaned[col].fillna(method='bfill', inplace=True)
+                df_cleaned[col] = df_cleaned[col].bfill()
             else:
-                df_cleaned[col].fillna(strategy, inplace=True)
+                df_cleaned[col] = df_cleaned[col].fillna(strategy)
             
             print(f"✅ 填充缺失值: {col} → {strategy}")
         
