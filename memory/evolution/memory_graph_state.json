@@ -1,6 +1,6 @@
 {
   "last_action": {
-    "action_id": "act_1772258102856_e13d833a",
+    "action_id": "act_1772258395615_80a00f1b",
     "signal_key": "errsig_norm:2c29bfc8|high_tool_usage:exec|log_error|protocol_drift|repeated_tool_usage:exec|user_feature_request",
     "signals": [
       "log_error",
@@ -10,7 +10,7 @@
       "high_tool_usage:exec",
       "repeated_tool_usage:exec"
     ],
-    "mutation_id": "mut_1772258102855",
+    "mutation_id": "mut_1772258395614",
     "mutation_category": "repair",
     "mutation_risk_level": "low",
     "personality_key": "rigor=0.7|creativity=0.3|verbosity=0.3|risk_tolerance=0.4|obedience=0.9",
@@ -24,12 +24,12 @@
     },
     "gene_id": null,
     "gene_category": null,
-    "hypothesis_id": "hyp_1772258102855_2344a6e5",
+    "hypothesis_id": "hyp_1772258395614_be9c9f1e",
     "capsules_used": [
       "capsule_1770477654236"
     ],
     "had_error": true,
-    "created_at": "2026-02-28T05:55:02.856Z",
+    "created_at": "2026-02-28T05:59:55.615Z",
     "outcome_recorded": false,
     "baseline_observed": {
       "agent": "main",
@@ -37,9 +37,9 @@
       "drift_enabled": false,
       "review_mode": false,
       "dry_run": false,
-      "system_health": "Uptime: 385.6h | Node: v22.22.0 | Agent RSS: 164.8MB | Disk: 26% (35.9G free) | Node Processes: 1 | Integrations: Gemini Key Missing",
+      "system_health": "Uptime: 385.7h | Node: v22.22.0 | Agent RSS: 117.1MB | Disk: 26% (35.9G free) | Node Processes: 1 | Integrations: Gemini Key Missing",
       "mood": "Mood: Unknown",
-      "scan_ms": 68,
+      "scan_ms": 54,
       "memory_size_bytes": 9288,
       "recent_error_count": 2,
       "node": "v22.22.0",
