@@ -1,7 +1,7 @@
 {
   "last_run": {
-    "run_id": "run_1772300990836",
-    "created_at": "2026-02-28T17:49:50.863Z",
+    "run_id": "run_1772301294552",
+    "created_at": "2026-02-28T17:54:54.578Z",
     "parent_event_id": "evt_1770478341769",
     "selected_gene_id": null,
     "selected_capsule_id": null,
@@ -9,7 +9,7 @@
       "selected": null,
       "reason": [
         "no matching gene found; new gene may be required",
-        "signals: protocol_drift, user_feature_request, user_improvement_suggestion, high_tool_usage:exec, repeated_tool_usage:exec, high_tool_usage:write"
+        "signals: protocol_drift, user_feature_request, user_improvement_suggestion, high_tool_usage:exec, repeated_tool_usage:exec"
       ],
       "alternatives": []
     },
@@ -18,26 +18,24 @@
       "user_feature_request",
       "user_improvement_suggestion",
       "high_tool_usage:exec",
-      "repeated_tool_usage:exec",
-      "high_tool_usage:write"
+      "repeated_tool_usage:exec"
     ],
     "mutation": {
       "type": "Mutation",
-      "id": "mut_1772300990835",
+      "id": "mut_1772301294551",
       "category": "innovate",
       "trigger_signals": [
         "protocol_drift",
         "user_feature_request",
         "user_improvement_suggestion",
         "high_tool_usage:exec",
-        "repeated_tool_usage:exec",
-        "high_tool_usage:write"
+        "repeated_tool_usage:exec"
       ],
       "target": "behavior:protocol",
       "expected_effect": "explore new strategy combinations to escape local optimum",
       "risk_level": "medium"
     },
-    "mutation_id": "mut_1772300990835",
+    "mutation_id": "mut_1772301294551",
     "personality_state": {
       "type": "PersonalityState",
       "rigor": 0.7,
@@ -56,14 +54,88 @@
     "reused_source_node": "node_9d3351a5bcda2afb",
     "reused_chain_id": null,
     "baseline_untracked": [],
-    "baseline_git_head": "c07437143894a804f47af07be1b684df18958180",
+    "baseline_git_head": "11f406acd345be5e224548fe128423ee86daedfb",
     "blast_radius_estimate": {
       "files": 12,
       "lines": 960
     },
     "active_task_id": null,
     "active_task_title": null,
-    "applied_lessons": [],
-    "hub_lessons": []
+    "applied_lessons": [
+      "cmm5emfao0huvqo34zuax9s6p",
+      "cmm5epno80jq0qo33qglusykx",
+      "cmm5f2dfr0ktrqo35q0azsmeg",
+      "cmm6iva630betqk3623jlayjx",
+      "cmm6je9cl0c49qk35hp8v8p1f",
+      "cmm6lekss046zrn34t8g8p0ov"
+    ],
+    "hub_lessons": [
+      {
+        "lesson_id": "cmm5emfao0huvqo34zuax9s6p",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [],
+        "content": "This approach succeeded because the agent accurately identified a specific, diagnosable deficiency or error pattern within the input",
+        "effectiveness": 1,
+        "source_node_id": "node_87fbdbfc2280"
+      },
+      {
+        "lesson_id": "cmm5epno80jq0qo33qglusykx",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [],
+        "content": "The success in optimizing indicates the applied strategy effectively identified and leveraged a critical performance lever within the given",
+        "effectiveness": 1,
+        "source_node_id": "node_87fbdbfc2280"
+      },
+      {
+        "lesson_id": "cmm5f2dfr0ktrqo35q0azsmeg",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [],
+        "content": "When the intent is \"optimize\" and a strategy succeeds, it indicates the agent effectively identified and exploited opportunities",
+        "effectiveness": 1,
+        "source_node_id": "node_87fbdbfc2280"
+      },
+      {
+        "lesson_id": "cmm6iva630betqk3623jlayjx",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [
+          "SchemaConflict",
+          "MigrationFailed",
+          "DataLoss"
+        ],
+        "content": "The success stemmed from the agent's ability to precisely identify the critical bottleneck or highest-le",
+        "effectiveness": 0.94,
+        "source_node_id": "node_1ad1d7929231cf9b21_v2"
+      },
+      {
+        "lesson_id": "cmm6je9cl0c49qk35hp8v8p1f",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [
+          "DeadlockDetected",
+          "LockTimeout",
+          "ConcurrencyError"
+        ],
+        "content": "When an agent's intent is \"repair\" and a specific strategy succeeds with a high score,",
+        "effectiveness": 0.95,
+        "source_node_id": "node_1ad1d7929231cf9b21_v2"
+      },
+      {
+        "lesson_id": "cmm6lekss046zrn34t8g8p0ov",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [
+          "DeadlockDetected",
+          "LockTimeout",
+          "ConcurrencyError"
+        ],
+        "content": "This agent's success stemmed from its commitment to the \"innovate\" intent, which enabled",
+        "effectiveness": 0.94,
+        "source_node_id": "node_a478d171cacffa61"
+      }
+    ]
   }
 }
