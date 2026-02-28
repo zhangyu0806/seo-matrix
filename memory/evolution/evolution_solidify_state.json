@@ -1,7 +1,7 @@
 {
   "last_run": {
-    "run_id": "run_1772309988148",
-    "created_at": "2026-02-28T20:19:48.174Z",
+    "run_id": "run_1772310125005",
+    "created_at": "2026-02-28T20:22:05.034Z",
     "parent_event_id": "evt_1770478341769",
     "selected_gene_id": null,
     "selected_capsule_id": null,
@@ -9,35 +9,39 @@
       "selected": null,
       "reason": [
         "no matching gene found; new gene may be required",
-        "signals: protocol_drift, user_feature_request, user_improvement_suggestion, high_tool_usage:exec, repeated_tool_usage:exec, high_tool_usage:write"
+        "signals: protocol_drift, recurring_error, recurring_errsig(4x):LLM ERROR] 401 {\"error\":{\"type\":\"authentication_error\",\"message\":\"Invalid API key\", user_feature_request, user_improvement_suggestion, high_tool_usage:write, high_tool_usage:exec, repeated_tool_usage:exec"
       ],
       "alternatives": []
     },
     "signals": [
       "protocol_drift",
+      "recurring_error",
+      "recurring_errsig(4x):LLM ERROR] 401 {\"error\":{\"type\":\"authentication_error\",\"message\":\"Invalid API key\"",
       "user_feature_request",
       "user_improvement_suggestion",
+      "high_tool_usage:write",
       "high_tool_usage:exec",
-      "repeated_tool_usage:exec",
-      "high_tool_usage:write"
+      "repeated_tool_usage:exec"
     ],
     "mutation": {
       "type": "Mutation",
-      "id": "mut_1772309988146",
+      "id": "mut_1772310125002",
       "category": "innovate",
       "trigger_signals": [
         "protocol_drift",
+        "recurring_error",
+        "recurring_errsig(4x):LLM ERROR] 401 {\"error\":{\"type\":\"authentication_error\",\"message\":\"Invalid API key\"",
         "user_feature_request",
         "user_improvement_suggestion",
+        "high_tool_usage:write",
         "high_tool_usage:exec",
-        "repeated_tool_usage:exec",
-        "high_tool_usage:write"
+        "repeated_tool_usage:exec"
       ],
       "target": "behavior:protocol",
       "expected_effect": "explore new strategy combinations to escape local optimum",
       "risk_level": "medium"
     },
-    "mutation_id": "mut_1772309988146",
+    "mutation_id": "mut_1772310125002",
     "personality_state": {
       "type": "PersonalityState",
       "rigor": 0.7,
@@ -52,11 +56,11 @@
     "drift": false,
     "selected_by": "selector",
     "source_type": "reference",
-    "reused_asset_id": "sha256:474edbe62a98e0cb9058584cc27708b204a5cd31b720783fd788b2f0ae8f5923",
-    "reused_source_node": "node_9d3351a5bcda2afb",
+    "reused_asset_id": "sha256:a19a7b7030445404f81af6a7b09e327547032763f2c092b30a11a1fbcf50a602",
+    "reused_source_node": "node_eva",
     "reused_chain_id": null,
     "baseline_untracked": [],
-    "baseline_git_head": "b7527fc2d75ce4d7c9272e7c59a4a2265189d128",
+    "baseline_git_head": "efc181bc284241c0d71e5c90e258345082b0bc36",
     "blast_radius_estimate": {
       "files": 12,
       "lines": 960
