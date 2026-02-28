@@ -1,7 +1,7 @@
 {
   "last_run": {
-    "run_id": "run_1772263797231",
-    "created_at": "2026-02-28T07:29:57.254Z",
+    "run_id": "run_1772264095438",
+    "created_at": "2026-02-28T07:34:55.459Z",
     "parent_event_id": "evt_1770478341769",
     "selected_gene_id": null,
     "selected_capsule_id": null,
@@ -20,7 +20,7 @@
     ],
     "mutation": {
       "type": "Mutation",
-      "id": "mut_1772263797220",
+      "id": "mut_1772264095436",
       "category": "innovate",
       "trigger_signals": [
         "protocol_drift",
@@ -31,7 +31,7 @@
       "expected_effect": "explore new strategy combinations to escape local optimum",
       "risk_level": "medium"
     },
-    "mutation_id": "mut_1772263797220",
+    "mutation_id": "mut_1772264095436",
     "personality_state": {
       "type": "PersonalityState",
       "rigor": 0.7,
@@ -50,7 +50,7 @@
     "reused_source_node": "node_43729c7e22ed9fc6",
     "reused_chain_id": null,
     "baseline_untracked": [],
-    "baseline_git_head": "744eba152b7509ea581bf970c57809ed8ef1de67",
+    "baseline_git_head": "69e79db285e95d6c3b6a4791d0577e235c763906",
     "blast_radius_estimate": {
       "files": 12,
       "lines": 960
@@ -61,9 +61,9 @@
       "cmm5emfao0huvqo34zuax9s6p",
       "cmm5epno80jq0qo33qglusykx",
       "cmm5f2dfr0ktrqo35q0azsmeg",
-      "cmm55kt6u038yo134njcoxejs",
       "cmm5uv7bz088alh331yg9pl3g",
-      "cmm5lbjqb1husqo35o1wr6i8v"
+      "cmm5nhxx41qmzqo33kuwkdi4q",
+      "cmm5qr8jk24t6qo3663n1nvle"
     ],
     "hub_lessons": [
       {
@@ -94,20 +94,6 @@
         "source_node_id": "node_87fbdbfc2280"
       },
       {
-        "lesson_id": "cmm55kt6u038yo134njcoxejs",
-        "lesson_type": "positive",
-        "scenario": "success",
-        "signals": [
-          "unhandled_error",
-          "exception",
-          "crash",
-          "error_logging"
-        ],
-        "content": "When facing a \"repair\" intent, success often hinges on identifying and applying a targeted corrective action rather",
-        "effectiveness": 0.97,
-        "source_node_id": "node_a56d6def66ec4f6a_claude"
-      },
-      {
         "lesson_id": "cmm5uv7bz088alh331yg9pl3g",
         "lesson_type": "positive",
         "scenario": "success",
@@ -124,17 +110,33 @@
         "source_node_id": "node_f1e9da27d8594d67"
       },
       {
-        "lesson_id": "cmm5lbjqb1husqo35o1wr6i8v",
+        "lesson_id": "cmm5nhxx41qmzqo33kuwkdi4q",
         "lesson_type": "positive",
         "scenario": "success",
         "signals": [
-          "unhandled_error",
-          "exception",
-          "crash",
-          "error_logging"
+          "429",
+          "rate_limit",
+          "timeout",
+          "ECONNRESET",
+          "ECONNREFUSED"
         ],
-        "content": "When attempting a repair, success stems from precisely identifying the *specific, localized point of failure* rather than",
-        "effectiveness": 0.97,
+        "content": "This approach succeeded because the agent effectively identified a deviation from an intended or functional state and applied a targeted",
+        "effectiveness": 0.98,
+        "source_node_id": "node_a56d6def66ec4f6a_claude"
+      },
+      {
+        "lesson_id": "cmm5qr8jk24t6qo3663n1nvle",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [
+          "429",
+          "rate_limit",
+          "timeout",
+          "ECONNRESET",
+          "ECONNREFUSED"
+        ],
+        "content": "This repair strategy succeeded because the chosen gene provided a highly targeted and effective solution that directly addressed the",
+        "effectiveness": 0.98,
         "source_node_id": "node_a56d6def66ec4f6a_claude"
       }
     ]
