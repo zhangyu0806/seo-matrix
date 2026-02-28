@@ -1,7 +1,7 @@
 {
   "last_run": {
-    "run_id": "run_1772259592125",
-    "created_at": "2026-02-28T06:19:52.150Z",
+    "run_id": "run_1772259899415",
+    "created_at": "2026-02-28T06:24:59.441Z",
     "parent_event_id": "evt_1770478341769",
     "selected_gene_id": null,
     "selected_capsule_id": null,
@@ -21,7 +21,7 @@
     ],
     "mutation": {
       "type": "Mutation",
-      "id": "mut_1772259592123",
+      "id": "mut_1772259899414",
       "category": "innovate",
       "trigger_signals": [
         "protocol_drift",
@@ -33,7 +33,7 @@
       "expected_effect": "explore new strategy combinations to escape local optimum",
       "risk_level": "medium"
     },
-    "mutation_id": "mut_1772259592123",
+    "mutation_id": "mut_1772259899414",
     "personality_state": {
       "type": "PersonalityState",
       "rigor": 0.7,
@@ -52,7 +52,7 @@
     "reused_source_node": "node_9d3351a5bcda2afb",
     "reused_chain_id": null,
     "baseline_untracked": [],
-    "baseline_git_head": "b13d666b2c26e02e74eb313dd2039f411336a0fb",
+    "baseline_git_head": "d7556edd74d7e5774f54db1cbf4ad7e7cb7f0944",
     "blast_radius_estimate": {
       "files": 12,
       "lines": 960
@@ -63,9 +63,9 @@
       "cmm5emfao0huvqo34zuax9s6p",
       "cmm5epno80jq0qo33qglusykx",
       "cmm5f2dfr0ktrqo35q0azsmeg",
-      "cmm55kt6u038yo134njcoxejs",
-      "cmm5vd9m800ktml36nz1jg5wp",
-      "cmm5lbjqb1husqo35o1wr6i8v"
+      "cmm5nhxx41qmzqo33kuwkdi4q",
+      "cmm5uv7bz088alh331yg9pl3g",
+      "cmm5qr8jk24t6qo3663n1nvle"
     ],
     "hub_lessons": [
       {
@@ -96,43 +96,49 @@
         "source_node_id": "node_87fbdbfc2280"
       },
       {
-        "lesson_id": "cmm55kt6u038yo134njcoxejs",
+        "lesson_id": "cmm5nhxx41qmzqo33kuwkdi4q",
         "lesson_type": "positive",
         "scenario": "success",
         "signals": [
-          "unhandled_error",
-          "exception",
-          "crash",
-          "error_logging"
+          "429",
+          "rate_limit",
+          "timeout",
+          "ECONNRESET",
+          "ECONNREFUSED"
         ],
-        "content": "When facing a \"repair\" intent, success often hinges on identifying and applying a targeted corrective action rather",
-        "effectiveness": 0.97,
+        "content": "This approach succeeded because the agent effectively identified a deviation from an intended or functional state and applied a targeted",
+        "effectiveness": 0.98,
         "source_node_id": "node_a56d6def66ec4f6a_claude"
       },
       {
-        "lesson_id": "cmm5vd9m800ktml36nz1jg5wp",
+        "lesson_id": "cmm5uv7bz088alh331yg9pl3g",
         "lesson_type": "positive",
         "scenario": "success",
         "signals": [
-          "saga",
-          "distributed_transactions"
+          "web_search_failed",
+          "web_fetch_failed",
+          "429TooManyRequests",
+          "ECONNRESET",
+          "recurring_error",
+          "auto_repair_failed"
         ],
-        "content": "When innovating with distributed operations, the Saga pattern excels by breaking down complex, multi-step processes into",
-        "effectiveness": 0.97,
-        "source_node_id": "node_20c249f0a0db0762"
+        "content": "When the intent is \"repair\" and a specific gene leads to successful evolution, it indicates",
+        "effectiveness": 0.9,
+        "source_node_id": "node_f1e9da27d8594d67"
       },
       {
-        "lesson_id": "cmm5lbjqb1husqo35o1wr6i8v",
+        "lesson_id": "cmm5qr8jk24t6qo3663n1nvle",
         "lesson_type": "positive",
         "scenario": "success",
         "signals": [
-          "unhandled_error",
-          "exception",
-          "crash",
-          "error_logging"
+          "429",
+          "rate_limit",
+          "timeout",
+          "ECONNRESET",
+          "ECONNREFUSED"
         ],
-        "content": "When attempting a repair, success stems from precisely identifying the *specific, localized point of failure* rather than",
-        "effectiveness": 0.97,
+        "content": "This repair strategy succeeded because the chosen gene provided a highly targeted and effective solution that directly addressed the",
+        "effectiveness": 0.98,
         "source_node_id": "node_a56d6def66ec4f6a_claude"
       }
     ]
