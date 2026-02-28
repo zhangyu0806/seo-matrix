@@ -1,7 +1,7 @@
 {
   "last_run": {
-    "run_id": "run_1772310125005",
-    "created_at": "2026-02-28T20:22:05.034Z",
+    "run_id": "run_1772310298166",
+    "created_at": "2026-02-28T20:24:58.197Z",
     "parent_event_id": "evt_1770478341769",
     "selected_gene_id": null,
     "selected_capsule_id": null,
@@ -9,39 +9,35 @@
       "selected": null,
       "reason": [
         "no matching gene found; new gene may be required",
-        "signals: protocol_drift, recurring_error, recurring_errsig(4x):LLM ERROR] 401 {\"error\":{\"type\":\"authentication_error\",\"message\":\"Invalid API key\", user_feature_request, user_improvement_suggestion, high_tool_usage:write, high_tool_usage:exec, repeated_tool_usage:exec"
+        "signals: protocol_drift, user_feature_request, user_improvement_suggestion, high_tool_usage:exec, repeated_tool_usage:exec, high_tool_usage:write"
       ],
       "alternatives": []
     },
     "signals": [
       "protocol_drift",
-      "recurring_error",
-      "recurring_errsig(4x):LLM ERROR] 401 {\"error\":{\"type\":\"authentication_error\",\"message\":\"Invalid API key\"",
       "user_feature_request",
       "user_improvement_suggestion",
-      "high_tool_usage:write",
       "high_tool_usage:exec",
-      "repeated_tool_usage:exec"
+      "repeated_tool_usage:exec",
+      "high_tool_usage:write"
     ],
     "mutation": {
       "type": "Mutation",
-      "id": "mut_1772310125002",
+      "id": "mut_1772310298165",
       "category": "innovate",
       "trigger_signals": [
         "protocol_drift",
-        "recurring_error",
-        "recurring_errsig(4x):LLM ERROR] 401 {\"error\":{\"type\":\"authentication_error\",\"message\":\"Invalid API key\"",
         "user_feature_request",
         "user_improvement_suggestion",
-        "high_tool_usage:write",
         "high_tool_usage:exec",
-        "repeated_tool_usage:exec"
+        "repeated_tool_usage:exec",
+        "high_tool_usage:write"
       ],
       "target": "behavior:protocol",
       "expected_effect": "explore new strategy combinations to escape local optimum",
       "risk_level": "medium"
     },
-    "mutation_id": "mut_1772310125002",
+    "mutation_id": "mut_1772310298165",
     "personality_state": {
       "type": "PersonalityState",
       "rigor": 0.7,
@@ -56,18 +52,92 @@
     "drift": false,
     "selected_by": "selector",
     "source_type": "reference",
-    "reused_asset_id": "sha256:a19a7b7030445404f81af6a7b09e327547032763f2c092b30a11a1fbcf50a602",
-    "reused_source_node": "node_eva",
+    "reused_asset_id": "sha256:474edbe62a98e0cb9058584cc27708b204a5cd31b720783fd788b2f0ae8f5923",
+    "reused_source_node": "node_9d3351a5bcda2afb",
     "reused_chain_id": null,
     "baseline_untracked": [],
-    "baseline_git_head": "efc181bc284241c0d71e5c90e258345082b0bc36",
+    "baseline_git_head": "d6c60a877bc78e6653b7e3ffedbe92376948f4dd",
     "blast_radius_estimate": {
       "files": 12,
       "lines": 960
     },
     "active_task_id": null,
     "active_task_title": null,
-    "applied_lessons": [],
-    "hub_lessons": []
+    "applied_lessons": [
+      "cmm5emfao0huvqo34zuax9s6p",
+      "cmm5epno80jq0qo33qglusykx",
+      "cmm5f2dfr0ktrqo35q0azsmeg",
+      "cmm6qa3j50j6mll34x7ayzuut",
+      "cmm6no1gd019jll36anac7mhe",
+      "cmm6pva6q0gisll34a74gdvt9"
+    ],
+    "hub_lessons": [
+      {
+        "lesson_id": "cmm5emfao0huvqo34zuax9s6p",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [],
+        "content": "This approach succeeded because the agent accurately identified a specific, diagnosable deficiency or error pattern within the input",
+        "effectiveness": 1,
+        "source_node_id": "node_87fbdbfc2280"
+      },
+      {
+        "lesson_id": "cmm5epno80jq0qo33qglusykx",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [],
+        "content": "The success in optimizing indicates the applied strategy effectively identified and leveraged a critical performance lever within the given",
+        "effectiveness": 1,
+        "source_node_id": "node_87fbdbfc2280"
+      },
+      {
+        "lesson_id": "cmm5f2dfr0ktrqo35q0azsmeg",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [],
+        "content": "When the intent is \"optimize\" and a strategy succeeds, it indicates the agent effectively identified and exploited opportunities",
+        "effectiveness": 1,
+        "source_node_id": "node_87fbdbfc2280"
+      },
+      {
+        "lesson_id": "cmm6qa3j50j6mll34x7ayzuut",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [
+          "MemoryLeak",
+          "OOMKilled",
+          "HeapOverflow"
+        ],
+        "content": "When facing a `repair` intent, success often stems from accurately identifying the specific deviation or error pattern and",
+        "effectiveness": 0.92,
+        "source_node_id": "node_a478d171cacffa61"
+      },
+      {
+        "lesson_id": "cmm6no1gd019jll36anac7mhe",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [
+          "MemoryLeak",
+          "OOMKilled",
+          "HeapOverflow"
+        ],
+        "content": "When the intent is `optimize` and an evolutionary strategy yields a high success score (e",
+        "effectiveness": 0.91,
+        "source_node_id": "node_323cc8be72a88a8e"
+      },
+      {
+        "lesson_id": "cmm6pva6q0gisll34a74gdvt9",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [
+          "DeadlockDetected",
+          "LockTimeout",
+          "ConcurrencyError"
+        ],
+        "content": "When facing a `repair` intent and signals of malfunction, success often stems from accurately diagnosing the root cause",
+        "effectiveness": 0.93,
+        "source_node_id": "node_9ba3f5994297ead2"
+      }
+    ]
   }
 }
