@@ -1,7 +1,7 @@
 {
   "last_run": {
-    "run_id": "run_1772281200591",
-    "created_at": "2026-02-28T12:20:00.625Z",
+    "run_id": "run_1772281499052",
+    "created_at": "2026-02-28T12:24:59.074Z",
     "parent_event_id": "evt_1770478341769",
     "selected_gene_id": null,
     "selected_capsule_id": null,
@@ -9,7 +9,7 @@
       "selected": null,
       "reason": [
         "no matching gene found; new gene may be required",
-        "signals: protocol_drift, user_feature_request, user_improvement_suggestion, high_tool_usage:exec, repeated_tool_usage:exec"
+        "signals: protocol_drift, user_feature_request, user_improvement_suggestion, high_tool_usage:write, high_tool_usage:exec, repeated_tool_usage:exec"
       ],
       "alternatives": []
     },
@@ -17,17 +17,19 @@
       "protocol_drift",
       "user_feature_request",
       "user_improvement_suggestion",
+      "high_tool_usage:write",
       "high_tool_usage:exec",
       "repeated_tool_usage:exec"
     ],
     "mutation": {
       "type": "Mutation",
-      "id": "mut_1772281200589",
+      "id": "mut_1772281499051",
       "category": "innovate",
       "trigger_signals": [
         "protocol_drift",
         "user_feature_request",
         "user_improvement_suggestion",
+        "high_tool_usage:write",
         "high_tool_usage:exec",
         "repeated_tool_usage:exec"
       ],
@@ -35,7 +37,7 @@
       "expected_effect": "explore new strategy combinations to escape local optimum",
       "risk_level": "medium"
     },
-    "mutation_id": "mut_1772281200589",
+    "mutation_id": "mut_1772281499051",
     "personality_state": {
       "type": "PersonalityState",
       "rigor": 0.7,
@@ -54,7 +56,7 @@
     "reused_source_node": null,
     "reused_chain_id": null,
     "baseline_untracked": [],
-    "baseline_git_head": "9fe95e04f3d45800d5dfde930163a28b45c35b6a",
+    "baseline_git_head": "af2d9553480f9ad31db0607fb6cfd5f70de8afee",
     "blast_radius_estimate": {
       "files": 12,
       "lines": 960
