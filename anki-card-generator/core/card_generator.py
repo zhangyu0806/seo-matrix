@@ -160,6 +160,11 @@ class ClozeCardGenerator(CardGenerator):
     def _create_cloze(self, text: str) -> str:
         """创建填空题 - 挖掉关键概念"""
         
+        # 模式0: "定义：X是Y" → "定义：X是{{c1::Y}}"
+        m = re.match(r'^(定义[：:]\s*.+?(?:是指|是))(.{5,})', text)
+        if m:
+            return f"{m.group(1)}{{{{c1::{m.group(2)}}}}}"
+        
         # 模式1: "X是指Y" → "X是指{{c1::Y}}"
         m = re.match(r'^(.+?是指)(.+)', text)
         if m and len(m.group(2)) > 3:
@@ -223,10 +228,10 @@ class ConceptCardGenerator(CardGenerator):
     
     def _split_concept(self, text: str):
         """将文本拆分为概念+解释"""
-        # "定义：X是Y" → (X, Y)
+        # "定义：X是Y" → (X, 完整文本)
         m = re.match(r'定义[：:]\s*(.+?)(?:是指|是)(.+)', text)
-        if m:
-            return m.group(1), m.group(2)
+        if m and 2 <= len(m.group(1)) <= 20:
+            return m.group(1), text
         
         # "X是指Y" → (X, Y)
         m = re.match(r'^(.+?)是指(.+)', text)
