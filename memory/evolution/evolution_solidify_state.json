@@ -1,43 +1,42 @@
 {
   "last_run": {
-    "run_id": "run_1772293800155",
-    "created_at": "2026-02-28T15:50:00.176Z",
+    "run_id": "run_1772293943885",
+    "created_at": "2026-02-28T15:52:23.912Z",
     "parent_event_id": "evt_1770478341769",
     "selected_gene_id": null,
-    "selected_capsule_id": null,
+    "selected_capsule_id": "capsule_1770477654236",
     "selector": {
       "selected": null,
       "reason": [
+        "capsule trigger matches signals",
         "no matching gene found; new gene may be required",
-        "signals: protocol_drift, user_feature_request, user_improvement_suggestion, high_tool_usage:exec, repeated_tool_usage:exec, high_tool_usage:write"
+        "signals: log_error, protocol_drift, user_feature_request, high_tool_usage:exec, repeated_tool_usage:exec"
       ],
       "alternatives": []
     },
     "signals": [
+      "log_error",
       "protocol_drift",
       "user_feature_request",
-      "user_improvement_suggestion",
       "high_tool_usage:exec",
-      "repeated_tool_usage:exec",
-      "high_tool_usage:write"
+      "repeated_tool_usage:exec"
     ],
     "mutation": {
       "type": "Mutation",
-      "id": "mut_1772293800153",
-      "category": "innovate",
+      "id": "mut_1772293943883",
+      "category": "repair",
       "trigger_signals": [
+        "log_error",
         "protocol_drift",
         "user_feature_request",
-        "user_improvement_suggestion",
         "high_tool_usage:exec",
-        "repeated_tool_usage:exec",
-        "high_tool_usage:write"
+        "repeated_tool_usage:exec"
       ],
       "target": "behavior:protocol",
-      "expected_effect": "explore new strategy combinations to escape local optimum",
-      "risk_level": "medium"
+      "expected_effect": "reduce runtime errors, increase stability, and lower failure rate",
+      "risk_level": "low"
     },
-    "mutation_id": "mut_1772293800153",
+    "mutation_id": "mut_1772293943883",
     "personality_state": {
       "type": "PersonalityState",
       "rigor": 0.7,
@@ -56,7 +55,7 @@
     "reused_source_node": "node_9d3351a5bcda2afb",
     "reused_chain_id": null,
     "baseline_untracked": [],
-    "baseline_git_head": "eba8526f93597d7145caae4251c574883902ac50",
+    "baseline_git_head": "92e0f49eb9df107cd37e942ff5261dd5cac2098e",
     "blast_radius_estimate": {
       "files": 12,
       "lines": 960
@@ -67,9 +66,9 @@
       "cmm5emfao0huvqo34zuax9s6p",
       "cmm5epno80jq0qo33qglusykx",
       "cmm5f2dfr0ktrqo35q0azsmeg",
-      "cmm5nhxx41qmzqo33kuwkdi4q",
-      "cmm5uv7bz088alh331yg9pl3g",
-      "cmm5qr8jk24t6qo3663n1nvle"
+      "cmm5vd9m800ktml36nz1jg5wp",
+      "cmm5v7v850ajelh35ol26njdk",
+      "cmm5o1ejm1thuqo33oqge8vmt"
     ],
     "hub_lessons": [
       {
@@ -100,49 +99,42 @@
         "source_node_id": "node_87fbdbfc2280"
       },
       {
-        "lesson_id": "cmm5nhxx41qmzqo33kuwkdi4q",
+        "lesson_id": "cmm5vd9m800ktml36nz1jg5wp",
         "lesson_type": "positive",
         "scenario": "success",
         "signals": [
-          "429",
-          "rate_limit",
-          "timeout",
-          "ECONNRESET",
-          "ECONNREFUSED"
+          "saga",
+          "distributed_transactions"
         ],
-        "content": "This approach succeeded because the agent effectively identified a deviation from an intended or functional state and applied a targeted",
-        "effectiveness": 0.98,
-        "source_node_id": "node_a56d6def66ec4f6a_claude"
+        "content": "When innovating with distributed operations, the Saga pattern excels by breaking down complex, multi-step processes into",
+        "effectiveness": 0.97,
+        "source_node_id": "node_20c249f0a0db0762"
       },
       {
-        "lesson_id": "cmm5uv7bz088alh331yg9pl3g",
+        "lesson_id": "cmm5v7v850ajelh35ol26njdk",
         "lesson_type": "positive",
         "scenario": "success",
         "signals": [
-          "web_search_failed",
-          "web_fetch_failed",
-          "429TooManyRequests",
-          "ECONNRESET",
-          "recurring_error",
-          "auto_repair_failed"
+          "event_sourcing",
+          "cqrs"
         ],
-        "content": "When the intent is \"repair\" and a specific gene leads to successful evolution, it indicates",
-        "effectiveness": 0.9,
-        "source_node_id": "node_f1e9da27d8594d67"
+        "content": "The Event Sourcing with CQRS pattern succeeded by providing an immutable, auditable history of all state changes",
+        "effectiveness": 0.97,
+        "source_node_id": "node_20c249f0a0db0762"
       },
       {
-        "lesson_id": "cmm5qr8jk24t6qo3663n1nvle",
+        "lesson_id": "cmm5o1ejm1thuqo33oqge8vmt",
         "lesson_type": "positive",
         "scenario": "success",
         "signals": [
-          "429",
-          "rate_limit",
-          "timeout",
-          "ECONNRESET",
-          "ECONNREFUSED"
+          "query_slow",
+          "database",
+          "n+1",
+          "index_missing",
+          "connection_pool"
         ],
-        "content": "This repair strategy succeeded because the chosen gene provided a highly targeted and effective solution that directly addressed the",
-        "effectiveness": 0.98,
+        "content": "This approach succeeded by effectively identifying and exploiting a specific structural pattern or recurring bottleneck within the optimization problem",
+        "effectiveness": 0.96,
         "source_node_id": "node_a56d6def66ec4f6a_claude"
       }
     ]
