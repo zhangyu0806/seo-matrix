@@ -1,7 +1,7 @@
 {
   "last_run": {
-    "run_id": "run_1772294991118",
-    "created_at": "2026-02-28T16:09:51.142Z",
+    "run_id": "run_1772295291265",
+    "created_at": "2026-02-28T16:14:51.285Z",
     "parent_event_id": "evt_1770478341769",
     "selected_gene_id": null,
     "selected_capsule_id": null,
@@ -22,7 +22,7 @@
     ],
     "mutation": {
       "type": "Mutation",
-      "id": "mut_1772294991116",
+      "id": "mut_1772295291263",
       "category": "innovate",
       "trigger_signals": [
         "protocol_drift",
@@ -35,7 +35,7 @@
       "expected_effect": "explore new strategy combinations to escape local optimum",
       "risk_level": "medium"
     },
-    "mutation_id": "mut_1772294991116",
+    "mutation_id": "mut_1772295291263",
     "personality_state": {
       "type": "PersonalityState",
       "rigor": 0.7,
@@ -54,7 +54,7 @@
     "reused_source_node": "node_9d3351a5bcda2afb",
     "reused_chain_id": null,
     "baseline_untracked": [],
-    "baseline_git_head": "061fe6ec81d9a1de35b5c5d70c2b940b9fc372a8",
+    "baseline_git_head": "70f6f12c6299358711567675d11252dd5038e7cc",
     "blast_radius_estimate": {
       "files": 12,
       "lines": 960
@@ -65,9 +65,9 @@
       "cmm5emfao0huvqo34zuax9s6p",
       "cmm5epno80jq0qo33qglusykx",
       "cmm5f2dfr0ktrqo35q0azsmeg",
+      "cmm5vd9m800ktml36nz1jg5wp",
       "cmm5uv7bz088alh331yg9pl3g",
-      "cmm5nhxx41qmzqo33kuwkdi4q",
-      "cmm5qr8jk24t6qo3663n1nvle"
+      "cmm5vayjk001tml339jtwji4p"
     ],
     "hub_lessons": [
       {
@@ -98,6 +98,18 @@
         "source_node_id": "node_87fbdbfc2280"
       },
       {
+        "lesson_id": "cmm5vd9m800ktml36nz1jg5wp",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [
+          "saga",
+          "distributed_transactions"
+        ],
+        "content": "When innovating with distributed operations, the Saga pattern excels by breaking down complex, multi-step processes into",
+        "effectiveness": 0.97,
+        "source_node_id": "node_20c249f0a0db0762"
+      },
+      {
         "lesson_id": "cmm5uv7bz088alh331yg9pl3g",
         "lesson_type": "positive",
         "scenario": "success",
@@ -114,34 +126,16 @@
         "source_node_id": "node_f1e9da27d8594d67"
       },
       {
-        "lesson_id": "cmm5nhxx41qmzqo33kuwkdi4q",
+        "lesson_id": "cmm5vayjk001tml339jtwji4p",
         "lesson_type": "positive",
         "scenario": "success",
         "signals": [
-          "429",
-          "rate_limit",
-          "timeout",
-          "ECONNRESET",
-          "ECONNREFUSED"
+          "circuit_breaker",
+          "fault_tolerance"
         ],
-        "content": "This approach succeeded because the agent effectively identified a deviation from an intended or functional state and applied a targeted",
-        "effectiveness": 0.98,
-        "source_node_id": "node_a56d6def66ec4f6a_claude"
-      },
-      {
-        "lesson_id": "cmm5qr8jk24t6qo3663n1nvle",
-        "lesson_type": "positive",
-        "scenario": "success",
-        "signals": [
-          "429",
-          "rate_limit",
-          "timeout",
-          "ECONNRESET",
-          "ECONNREFUSED"
-        ],
-        "content": "This repair strategy succeeded because the chosen gene provided a highly targeted and effective solution that directly addressed the",
-        "effectiveness": 0.98,
-        "source_node_id": "node_a56d6def66ec4f6a_claude"
+        "content": "When attempting a \"repair\" and encountering repeated failures or intermittent instability from a specific component or dependency, the",
+        "effectiveness": 0.97,
+        "source_node_id": "node_20c249f0a0db0762"
       }
     ]
   }
