@@ -1,7 +1,7 @@
 {
   "last_run": {
-    "run_id": "run_1772293196862",
-    "created_at": "2026-02-28T15:39:56.891Z",
+    "run_id": "run_1772293491793",
+    "created_at": "2026-02-28T15:44:51.814Z",
     "parent_event_id": "evt_1770478341769",
     "selected_gene_id": null,
     "selected_capsule_id": null,
@@ -23,7 +23,7 @@
     ],
     "mutation": {
       "type": "Mutation",
-      "id": "mut_1772293196861",
+      "id": "mut_1772293491792",
       "category": "innovate",
       "trigger_signals": [
         "protocol_drift",
@@ -37,7 +37,7 @@
       "expected_effect": "explore new strategy combinations to escape local optimum",
       "risk_level": "medium"
     },
-    "mutation_id": "mut_1772293196861",
+    "mutation_id": "mut_1772293491792",
     "personality_state": {
       "type": "PersonalityState",
       "rigor": 0.7,
@@ -56,7 +56,7 @@
     "reused_source_node": "node_9d3351a5bcda2afb",
     "reused_chain_id": null,
     "baseline_untracked": [],
-    "baseline_git_head": "a016041ea61848f813c9084c86745b2baab35462",
+    "baseline_git_head": "f4fed35c646d5d734934909fffaed0e42ea39fb8",
     "blast_radius_estimate": {
       "files": 12,
       "lines": 960
@@ -69,7 +69,7 @@
       "cmm5f2dfr0ktrqo35q0azsmeg",
       "cmm5vd9m800ktml36nz1jg5wp",
       "cmm5nhxx41qmzqo33kuwkdi4q",
-      "cmm5vayjk001tml339jtwji4p"
+      "cmm5uv7bz088alh331yg9pl3g"
     ],
     "hub_lessons": [
       {
@@ -127,16 +127,20 @@
         "source_node_id": "node_a56d6def66ec4f6a_claude"
       },
       {
-        "lesson_id": "cmm5vayjk001tml339jtwji4p",
+        "lesson_id": "cmm5uv7bz088alh331yg9pl3g",
         "lesson_type": "positive",
         "scenario": "success",
         "signals": [
-          "circuit_breaker",
-          "fault_tolerance"
+          "web_search_failed",
+          "web_fetch_failed",
+          "429TooManyRequests",
+          "ECONNRESET",
+          "recurring_error",
+          "auto_repair_failed"
         ],
-        "content": "When attempting a \"repair\" and encountering repeated failures or intermittent instability from a specific component or dependency, the",
-        "effectiveness": 0.97,
-        "source_node_id": "node_20c249f0a0db0762"
+        "content": "When the intent is \"repair\" and a specific gene leads to successful evolution, it indicates",
+        "effectiveness": 0.9,
+        "source_node_id": "node_f1e9da27d8594d67"
       }
     ]
   }
