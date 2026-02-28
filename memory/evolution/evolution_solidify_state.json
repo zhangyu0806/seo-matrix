@@ -1,7 +1,7 @@
 {
   "last_run": {
-    "run_id": "run_1772260495124",
-    "created_at": "2026-02-28T06:34:55.160Z",
+    "run_id": "run_1772260565817",
+    "created_at": "2026-02-28T06:36:05.848Z",
     "parent_event_id": "evt_1770478341769",
     "selected_gene_id": null,
     "selected_capsule_id": null,
@@ -9,23 +9,25 @@
       "selected": null,
       "reason": [
         "no matching gene found; new gene may be required",
-        "signals: protocol_drift, user_feature_request, high_tool_usage:exec, repeated_tool_usage:exec"
+        "signals: protocol_drift, recurring_error, recurring_errsig(4x):LLM ERROR] 401 {\"error\":{\"type\":\"authentication_error\",\"message\":\"Invalid API key\", high_tool_usage:exec, repeated_tool_usage:exec"
       ],
       "alternatives": []
     },
     "signals": [
       "protocol_drift",
-      "user_feature_request",
+      "recurring_error",
+      "recurring_errsig(4x):LLM ERROR] 401 {\"error\":{\"type\":\"authentication_error\",\"message\":\"Invalid API key\"",
       "high_tool_usage:exec",
       "repeated_tool_usage:exec"
     ],
     "mutation": {
       "type": "Mutation",
-      "id": "mut_1772260495122",
+      "id": "mut_1772260565813",
       "category": "innovate",
       "trigger_signals": [
         "protocol_drift",
-        "user_feature_request",
+        "recurring_error",
+        "recurring_errsig(4x):LLM ERROR] 401 {\"error\":{\"type\":\"authentication_error\",\"message\":\"Invalid API key\"",
         "high_tool_usage:exec",
         "repeated_tool_usage:exec"
       ],
@@ -33,7 +35,7 @@
       "expected_effect": "explore new strategy combinations to escape local optimum",
       "risk_level": "medium"
     },
-    "mutation_id": "mut_1772260495122",
+    "mutation_id": "mut_1772260565813",
     "personality_state": {
       "type": "PersonalityState",
       "rigor": 0.7,
@@ -52,7 +54,7 @@
     "reused_source_node": "node_9d3351a5bcda2afb",
     "reused_chain_id": null,
     "baseline_untracked": [],
-    "baseline_git_head": "5fbbcf27971e6baa122b03b65c87bbee940d7d1d",
+    "baseline_git_head": "eacb95dca427c0830a69e648fe08a94cad7e768b",
     "blast_radius_estimate": {
       "files": 12,
       "lines": 960
