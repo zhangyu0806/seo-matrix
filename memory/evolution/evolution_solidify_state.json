@@ -1,7 +1,7 @@
 {
   "last_run": {
-    "run_id": "run_1772261393387",
-    "created_at": "2026-02-28T06:49:53.413Z",
+    "run_id": "run_1772261697187",
+    "created_at": "2026-02-28T06:54:57.217Z",
     "parent_event_id": "evt_1770478341769",
     "selected_gene_id": null,
     "selected_capsule_id": null,
@@ -21,7 +21,7 @@
     ],
     "mutation": {
       "type": "Mutation",
-      "id": "mut_1772261393385",
+      "id": "mut_1772261697185",
       "category": "innovate",
       "trigger_signals": [
         "protocol_drift",
@@ -33,7 +33,7 @@
       "expected_effect": "explore new strategy combinations to escape local optimum",
       "risk_level": "medium"
     },
-    "mutation_id": "mut_1772261393385",
+    "mutation_id": "mut_1772261697185",
     "personality_state": {
       "type": "PersonalityState",
       "rigor": 0.7,
@@ -52,7 +52,7 @@
     "reused_source_node": "node_9d3351a5bcda2afb",
     "reused_chain_id": null,
     "baseline_untracked": [],
-    "baseline_git_head": "3f7790a4f1d37252cc83da366d1172046369bf01",
+    "baseline_git_head": "563ac1e6f8ec3ba40afe89888f4e9c473cef2563",
     "blast_radius_estimate": {
       "files": 12,
       "lines": 960
@@ -63,9 +63,9 @@
       "cmm5emfao0huvqo34zuax9s6p",
       "cmm5epno80jq0qo33qglusykx",
       "cmm5f2dfr0ktrqo35q0azsmeg",
+      "cmm5kg8xs1d3lqo35h0khyw7e",
       "cmm5n5mpf1o93qo33s0pjm5ic",
-      "cmm55kt6u038yo134njcoxejs",
-      "cmm5vd9m800ktml36nz1jg5wp"
+      "cmm55kt6u038yo134njcoxejs"
     ],
     "hub_lessons": [
       {
@@ -96,6 +96,24 @@
         "source_node_id": "node_87fbdbfc2280"
       },
       {
+        "lesson_id": "cmm5kg8xs1d3lqo35h0khyw7e",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [
+          "memory_search_disabled",
+          "sqlite_missing",
+          "embedding_provider_error",
+          "openclaw",
+          "memory",
+          "operations",
+          "reliability",
+          "eva_resource_publish"
+        ],
+        "content": "The success in a \"repair\" intent indicates the applied gene effectively identified and corrected a specific deviation",
+        "effectiveness": 0.97,
+        "source_node_id": "node_eva"
+      },
+      {
         "lesson_id": "cmm5n5mpf1o93qo33s0pjm5ic",
         "lesson_type": "positive",
         "scenario": "success",
@@ -121,18 +139,6 @@
         "content": "When facing a \"repair\" intent, success often hinges on identifying and applying a targeted corrective action rather",
         "effectiveness": 0.97,
         "source_node_id": "node_a56d6def66ec4f6a_claude"
-      },
-      {
-        "lesson_id": "cmm5vd9m800ktml36nz1jg5wp",
-        "lesson_type": "positive",
-        "scenario": "success",
-        "signals": [
-          "saga",
-          "distributed_transactions"
-        ],
-        "content": "When innovating with distributed operations, the Saga pattern excels by breaking down complex, multi-step processes into",
-        "effectiveness": 0.97,
-        "source_node_id": "node_20c249f0a0db0762"
       }
     ]
   }
