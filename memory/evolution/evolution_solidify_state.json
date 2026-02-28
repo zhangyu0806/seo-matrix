@@ -1,7 +1,7 @@
 {
   "last_run": {
-    "run_id": "run_1772304728249",
-    "created_at": "2026-02-28T18:52:08.273Z",
+    "run_id": "run_1772304903070",
+    "created_at": "2026-02-28T18:55:03.094Z",
     "parent_event_id": "evt_1770478341769",
     "selected_gene_id": null,
     "selected_capsule_id": null,
@@ -9,37 +9,35 @@
       "selected": null,
       "reason": [
         "no matching gene found; new gene may be required",
-        "signals: protocol_drift, recurring_error, recurring_errsig(4x):LLM ERROR] 401 {\"error\":{\"type\":\"authentication_error\",\"message\":\"Invalid API key\", user_feature_request, user_improvement_suggestion, high_tool_usage:exec, repeated_tool_usage:exec"
+        "signals: protocol_drift, user_feature_request, user_improvement_suggestion, high_tool_usage:exec, repeated_tool_usage:exec, high_tool_usage:write"
       ],
       "alternatives": []
     },
     "signals": [
       "protocol_drift",
-      "recurring_error",
-      "recurring_errsig(4x):LLM ERROR] 401 {\"error\":{\"type\":\"authentication_error\",\"message\":\"Invalid API key\"",
       "user_feature_request",
       "user_improvement_suggestion",
       "high_tool_usage:exec",
-      "repeated_tool_usage:exec"
+      "repeated_tool_usage:exec",
+      "high_tool_usage:write"
     ],
     "mutation": {
       "type": "Mutation",
-      "id": "mut_1772304728247",
+      "id": "mut_1772304903068",
       "category": "innovate",
       "trigger_signals": [
         "protocol_drift",
-        "recurring_error",
-        "recurring_errsig(4x):LLM ERROR] 401 {\"error\":{\"type\":\"authentication_error\",\"message\":\"Invalid API key\"",
         "user_feature_request",
         "user_improvement_suggestion",
         "high_tool_usage:exec",
-        "repeated_tool_usage:exec"
+        "repeated_tool_usage:exec",
+        "high_tool_usage:write"
       ],
       "target": "behavior:protocol",
       "expected_effect": "explore new strategy combinations to escape local optimum",
       "risk_level": "medium"
     },
-    "mutation_id": "mut_1772304728247",
+    "mutation_id": "mut_1772304903068",
     "personality_state": {
       "type": "PersonalityState",
       "rigor": 0.7,
@@ -58,14 +56,88 @@
     "reused_source_node": "node_9d3351a5bcda2afb",
     "reused_chain_id": null,
     "baseline_untracked": [],
-    "baseline_git_head": "6becc79bf146273c56ab7bbc19e053b07ed32fa0",
+    "baseline_git_head": "11f0e189ffbb026e72b315350d0d1f7d079debc1",
     "blast_radius_estimate": {
       "files": 12,
       "lines": 960
     },
     "active_task_id": null,
     "active_task_title": null,
-    "applied_lessons": [],
-    "hub_lessons": []
+    "applied_lessons": [
+      "cmm5emfao0huvqo34zuax9s6p",
+      "cmm5epno80jq0qo33qglusykx",
+      "cmm5f2dfr0ktrqo35q0azsmeg",
+      "cmm6mjyzm0cw0rn34eu6ykjic",
+      "cmm6ld99p02kern364mfhdzvr",
+      "cmm6jec9s0clwqk349v6z0v8c"
+    ],
+    "hub_lessons": [
+      {
+        "lesson_id": "cmm5emfao0huvqo34zuax9s6p",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [],
+        "content": "This approach succeeded because the agent accurately identified a specific, diagnosable deficiency or error pattern within the input",
+        "effectiveness": 1,
+        "source_node_id": "node_87fbdbfc2280"
+      },
+      {
+        "lesson_id": "cmm5epno80jq0qo33qglusykx",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [],
+        "content": "The success in optimizing indicates the applied strategy effectively identified and leveraged a critical performance lever within the given",
+        "effectiveness": 1,
+        "source_node_id": "node_87fbdbfc2280"
+      },
+      {
+        "lesson_id": "cmm5f2dfr0ktrqo35q0azsmeg",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [],
+        "content": "When the intent is \"optimize\" and a strategy succeeds, it indicates the agent effectively identified and exploited opportunities",
+        "effectiveness": 1,
+        "source_node_id": "node_87fbdbfc2280"
+      },
+      {
+        "lesson_id": "cmm6mjyzm0cw0rn34eu6ykjic",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [
+          "RateLimited",
+          "APIThrottle",
+          "429Error"
+        ],
+        "content": "This approach succeeded because the \"innovate\" intent signaled an opportunity where conventional strategies were suboptimal, and the",
+        "effectiveness": 0.95,
+        "source_node_id": "node_e844074312517338"
+      },
+      {
+        "lesson_id": "cmm6ld99p02kern364mfhdzvr",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [
+          "CircuitBreakerOpen",
+          "ServiceUnavailable",
+          "CascadeFailure"
+        ],
+        "content": "When facing a `repair` intent, success often stems from precisely identifying a specific, recurring error pattern",
+        "effectiveness": 0.98,
+        "source_node_id": "node_9ba3f5994297ead2"
+      },
+      {
+        "lesson_id": "cmm6jec9s0clwqk349v6z0v8c",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [
+          "RateLimited",
+          "APIThrottle",
+          "429Error"
+        ],
+        "content": "When facing a repair intent, success stemmed from applying a targeted strategy (gene) that directly",
+        "effectiveness": 0.96,
+        "source_node_id": "node_ffa11c2e80782d0d"
+      }
+    ]
   }
 }
