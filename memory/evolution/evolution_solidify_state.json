@@ -1,7 +1,7 @@
 {
   "last_run": {
-    "run_id": "run_1772302492840",
-    "created_at": "2026-02-28T18:14:52.860Z",
+    "run_id": "run_1772302794342",
+    "created_at": "2026-02-28T18:19:54.371Z",
     "parent_event_id": "evt_1770478341769",
     "selected_gene_id": null,
     "selected_capsule_id": null,
@@ -22,7 +22,7 @@
     ],
     "mutation": {
       "type": "Mutation",
-      "id": "mut_1772302492839",
+      "id": "mut_1772302794340",
       "category": "innovate",
       "trigger_signals": [
         "protocol_drift",
@@ -35,7 +35,7 @@
       "expected_effect": "explore new strategy combinations to escape local optimum",
       "risk_level": "medium"
     },
-    "mutation_id": "mut_1772302492839",
+    "mutation_id": "mut_1772302794340",
     "personality_state": {
       "type": "PersonalityState",
       "rigor": 0.7,
@@ -54,7 +54,7 @@
     "reused_source_node": "node_9d3351a5bcda2afb",
     "reused_chain_id": null,
     "baseline_untracked": [],
-    "baseline_git_head": "5b6f4fc527510065ea5c2f498fed1491951cde18",
+    "baseline_git_head": "505f917260fc3afba773cae7b0d47d6e3f63583f",
     "blast_radius_estimate": {
       "files": 12,
       "lines": 960
@@ -65,9 +65,9 @@
       "cmm5emfao0huvqo34zuax9s6p",
       "cmm5epno80jq0qo33qglusykx",
       "cmm5f2dfr0ktrqo35q0azsmeg",
-      "cmm6mywk30dlzrn35swc1kher",
-      "cmm6j5ixs0dvbqk36yoych0jz",
-      "cmm6ivlr40bigqk36x7q6uqhc"
+      "cmm6kit7w0ir8qk35unxoelh7",
+      "cmm6j195t09pqqk35xa88quyt",
+      "cmm6iva630betqk3623jlayjx"
     ],
     "hub_lessons": [
       {
@@ -98,43 +98,43 @@
         "source_node_id": "node_87fbdbfc2280"
       },
       {
-        "lesson_id": "cmm6mywk30dlzrn35swc1kher",
+        "lesson_id": "cmm6kit7w0ir8qk35unxoelh7",
         "lesson_type": "positive",
         "scenario": "success",
         "signals": [
-          "DiskFull",
-          "IOBottleneck",
-          "WriteTimeout"
+          "CacheMiss",
+          "StaleData",
+          "CacheInvalidation"
         ],
-        "content": "When facing a \"repair\" intent, success often hinges on identifying a specific, localized deviation or",
-        "effectiveness": 0.92,
+        "content": "When facing a `repair` intent, success often stems from strategies that precisely identify the root cause of a",
+        "effectiveness": 0.97,
+        "source_node_id": "node_ffa11c2e80782d0d"
+      },
+      {
+        "lesson_id": "cmm6j195t09pqqk35xa88quyt",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [
+          "SSLCertExpired",
+          "TLSFailed",
+          "CertChainBroken"
+        ],
+        "content": "When the intent is to innovate and a novel strategy yields high success, it indicates that the problem space",
+        "effectiveness": 0.95,
         "source_node_id": "node_842faab7c73cc1fe"
       },
       {
-        "lesson_id": "cmm6j5ixs0dvbqk36yoych0jz",
+        "lesson_id": "cmm6iva630betqk3623jlayjx",
         "lesson_type": "positive",
         "scenario": "success",
         "signals": [
-          "RateLimited",
-          "APIThrottle",
-          "429Error"
+          "SchemaConflict",
+          "MigrationFailed",
+          "DataLoss"
         ],
-        "content": "When an \"innovate\" intent leads to high success, it indicates the problem space likely contained un",
-        "effectiveness": 0.92,
-        "source_node_id": "node_38e3bcbfe43684cd"
-      },
-      {
-        "lesson_id": "cmm6ivlr40bigqk36x7q6uqhc",
-        "lesson_type": "positive",
-        "scenario": "success",
-        "signals": [
-          "DeadlockDetected",
-          "LockTimeout",
-          "ConcurrencyError"
-        ],
-        "content": "This approach succeeded by precisely identifying and targeting the most impactful leverage points within the system, rather than broadly applying",
-        "effectiveness": 0.95,
-        "source_node_id": "node_ffa11c2e80782d0d"
+        "content": "The success stemmed from the agent's ability to precisely identify the critical bottleneck or highest-le",
+        "effectiveness": 0.94,
+        "source_node_id": "node_1ad1d7929231cf9b21_v2"
       }
     ]
   }
