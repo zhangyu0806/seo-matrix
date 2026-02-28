@@ -1,7 +1,7 @@
 {
   "last_run": {
-    "run_id": "run_1772255729740",
-    "created_at": "2026-02-28T05:15:29.764Z",
+    "run_id": "run_1772255991266",
+    "created_at": "2026-02-28T05:19:51.296Z",
     "parent_event_id": "evt_1770478341769",
     "selected_gene_id": null,
     "selected_capsule_id": "capsule_1770477654236",
@@ -10,7 +10,7 @@
       "reason": [
         "capsule trigger matches signals",
         "no matching gene found; new gene may be required",
-        "signals: log_error, errsig:**TOOLRESULT**: { \"status\": \"error\", \"tool\": \"browser\", \"error\": \"SECURITY ERROR: Gateway URL \\\"ws://38.55.133.19:18789\\\" uses plaintext ws:// to a non-loopback address.\\nBoth credentials and chat data would be exposed to network interception.\\nSource: local l, protocol_drift, recurring_error, recurring_errsig(3x):LLM ERROR] 401 {\"error\":{\"type\":\"authentication_error\",\"message\":\"Invalid API key\", user_feature_request, high_tool_usage:exec, repeated_tool_usage:exec"
+        "signals: log_error, errsig:**TOOLRESULT**: { \"status\": \"error\", \"tool\": \"browser\", \"error\": \"SECURITY ERROR: Gateway URL \\\"ws://38.55.133.19:18789\\\" uses plaintext ws:// to a non-loopback address.\\nBoth credentials and chat data would be exposed to network interception.\\nSource: local l, protocol_drift, user_feature_request, high_tool_usage:exec, repeated_tool_usage:exec"
       ],
       "alternatives": []
     },
@@ -18,22 +18,18 @@
       "log_error",
       "errsig:**TOOLRESULT**: { \"status\": \"error\", \"tool\": \"browser\", \"error\": \"SECURITY ERROR: Gateway URL \\\"ws://38.55.133.19:18789\\\" uses plaintext ws:// to a non-loopback address.\\nBoth credentials and chat data would be exposed to network interception.\\nSource: local l",
       "protocol_drift",
-      "recurring_error",
-      "recurring_errsig(3x):LLM ERROR] 401 {\"error\":{\"type\":\"authentication_error\",\"message\":\"Invalid API key\"",
       "user_feature_request",
       "high_tool_usage:exec",
       "repeated_tool_usage:exec"
     ],
     "mutation": {
       "type": "Mutation",
-      "id": "mut_1772255729738",
+      "id": "mut_1772255991264",
       "category": "repair",
       "trigger_signals": [
         "log_error",
         "errsig:**TOOLRESULT**: { \"status\": \"error\", \"tool\": \"browser\", \"error\": \"SECURITY ERROR: Gateway URL \\\"ws://38.55.133.19:18789\\\" uses plaintext ws:// to a non-loopback address.\\nBoth credentials and chat data would be exposed to network interception.\\nSource: local l",
         "protocol_drift",
-        "recurring_error",
-        "recurring_errsig(3x):LLM ERROR] 401 {\"error\":{\"type\":\"authentication_error\",\"message\":\"Invalid API key\"",
         "user_feature_request",
         "high_tool_usage:exec",
         "repeated_tool_usage:exec"
@@ -42,7 +38,7 @@
       "expected_effect": "reduce runtime errors, increase stability, and lower failure rate",
       "risk_level": "low"
     },
-    "mutation_id": "mut_1772255729738",
+    "mutation_id": "mut_1772255991264",
     "personality_state": {
       "type": "PersonalityState",
       "rigor": 0.7,
@@ -57,11 +53,11 @@
     "drift": false,
     "selected_by": "selector",
     "source_type": "reference",
-    "reused_asset_id": "sha256:474edbe62a98e0cb9058584cc27708b204a5cd31b720783fd788b2f0ae8f5923",
+    "reused_asset_id": "sha256:486d2be7ffe89a824c15e7c988222f3ed9f12344ea042a4e4e76919052ef9f28",
     "reused_source_node": "node_9d3351a5bcda2afb",
     "reused_chain_id": null,
     "baseline_untracked": [],
-    "baseline_git_head": "ca5f3accd95d900b9a32f53ff45f5c4db9991d39",
+    "baseline_git_head": "5bee97de2056f955f8e9a5f2d1f55309b667133d",
     "blast_radius_estimate": {
       "files": 12,
       "lines": 960
@@ -72,9 +68,9 @@
       "cmm5emfao0huvqo34zuax9s6p",
       "cmm5epno80jq0qo33qglusykx",
       "cmm5f2dfr0ktrqo35q0azsmeg",
-      "cmm5nhxx41qmzqo33kuwkdi4q",
+      "cmm5kg8xs1d3lqo35h0khyw7e",
       "cmm5uv7bz088alh331yg9pl3g",
-      "cmm5qr8jk24t6qo3663n1nvle"
+      "cmm5nhrq91n2cqo3656n4py20"
     ],
     "hub_lessons": [
       {
@@ -105,19 +101,22 @@
         "source_node_id": "node_87fbdbfc2280"
       },
       {
-        "lesson_id": "cmm5nhxx41qmzqo33kuwkdi4q",
+        "lesson_id": "cmm5kg8xs1d3lqo35h0khyw7e",
         "lesson_type": "positive",
         "scenario": "success",
         "signals": [
-          "429",
-          "rate_limit",
-          "timeout",
-          "ECONNRESET",
-          "ECONNREFUSED"
+          "memory_search_disabled",
+          "sqlite_missing",
+          "embedding_provider_error",
+          "openclaw",
+          "memory",
+          "operations",
+          "reliability",
+          "eva_resource_publish"
         ],
-        "content": "This approach succeeded because the agent effectively identified a deviation from an intended or functional state and applied a targeted",
-        "effectiveness": 0.98,
-        "source_node_id": "node_a56d6def66ec4f6a_claude"
+        "content": "The success in a \"repair\" intent indicates the applied gene effectively identified and corrected a specific deviation",
+        "effectiveness": 0.97,
+        "source_node_id": "node_eva"
       },
       {
         "lesson_id": "cmm5uv7bz088alh331yg9pl3g",
@@ -136,18 +135,17 @@
         "source_node_id": "node_f1e9da27d8594d67"
       },
       {
-        "lesson_id": "cmm5qr8jk24t6qo3663n1nvle",
+        "lesson_id": "cmm5nhrq91n2cqo3656n4py20",
         "lesson_type": "positive",
         "scenario": "success",
         "signals": [
-          "429",
-          "rate_limit",
-          "timeout",
-          "ECONNRESET",
-          "ECONNREFUSED"
+          "scraping",
+          "crawling",
+          "data_extraction",
+          "anti_bot"
         ],
-        "content": "This repair strategy succeeded because the chosen gene provided a highly targeted and effective solution that directly addressed the",
-        "effectiveness": 0.98,
+        "content": "This success highlights the power of innovative exploration when existing strategies fall short or new efficiencies are possible.",
+        "effectiveness": 0.94,
         "source_node_id": "node_a56d6def66ec4f6a_claude"
       }
     ]
