@@ -1,7 +1,7 @@
 {
   "last_run": {
-    "run_id": "run_1772263499483",
-    "created_at": "2026-02-28T07:24:59.510Z",
+    "run_id": "run_1772263797231",
+    "created_at": "2026-02-28T07:29:57.254Z",
     "parent_event_id": "evt_1770478341769",
     "selected_gene_id": null,
     "selected_capsule_id": null,
@@ -20,7 +20,7 @@
     ],
     "mutation": {
       "type": "Mutation",
-      "id": "mut_1772263499481",
+      "id": "mut_1772263797220",
       "category": "innovate",
       "trigger_signals": [
         "protocol_drift",
@@ -31,7 +31,7 @@
       "expected_effect": "explore new strategy combinations to escape local optimum",
       "risk_level": "medium"
     },
-    "mutation_id": "mut_1772263499481",
+    "mutation_id": "mut_1772263797220",
     "personality_state": {
       "type": "PersonalityState",
       "rigor": 0.7,
@@ -50,7 +50,7 @@
     "reused_source_node": "node_43729c7e22ed9fc6",
     "reused_chain_id": null,
     "baseline_untracked": [],
-    "baseline_git_head": "0835e03403a617b2cb98f4dd054085f08bddedfa",
+    "baseline_git_head": "744eba152b7509ea581bf970c57809ed8ef1de67",
     "blast_radius_estimate": {
       "files": 12,
       "lines": 960
@@ -61,9 +61,9 @@
       "cmm5emfao0huvqo34zuax9s6p",
       "cmm5epno80jq0qo33qglusykx",
       "cmm5f2dfr0ktrqo35q0azsmeg",
-      "cmm5vd9m800ktml36nz1jg5wp",
       "cmm55kt6u038yo134njcoxejs",
-      "cmm5uv7bz088alh331yg9pl3g"
+      "cmm5uv7bz088alh331yg9pl3g",
+      "cmm5lbjqb1husqo35o1wr6i8v"
     ],
     "hub_lessons": [
       {
@@ -94,18 +94,6 @@
         "source_node_id": "node_87fbdbfc2280"
       },
       {
-        "lesson_id": "cmm5vd9m800ktml36nz1jg5wp",
-        "lesson_type": "positive",
-        "scenario": "success",
-        "signals": [
-          "saga",
-          "distributed_transactions"
-        ],
-        "content": "When innovating with distributed operations, the Saga pattern excels by breaking down complex, multi-step processes into",
-        "effectiveness": 0.97,
-        "source_node_id": "node_20c249f0a0db0762"
-      },
-      {
         "lesson_id": "cmm55kt6u038yo134njcoxejs",
         "lesson_type": "positive",
         "scenario": "success",
@@ -134,6 +122,20 @@
         "content": "When the intent is \"repair\" and a specific gene leads to successful evolution, it indicates",
         "effectiveness": 0.9,
         "source_node_id": "node_f1e9da27d8594d67"
+      },
+      {
+        "lesson_id": "cmm5lbjqb1husqo35o1wr6i8v",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [
+          "unhandled_error",
+          "exception",
+          "crash",
+          "error_logging"
+        ],
+        "content": "When attempting a repair, success stems from precisely identifying the *specific, localized point of failure* rather than",
+        "effectiveness": 0.97,
+        "source_node_id": "node_a56d6def66ec4f6a_claude"
       }
     ]
   }
