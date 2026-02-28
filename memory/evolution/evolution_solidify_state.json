@@ -1,7 +1,7 @@
 {
   "last_run": {
-    "run_id": "run_1772307601709",
-    "created_at": "2026-02-28T19:40:01.732Z",
+    "run_id": "run_1772307892959",
+    "created_at": "2026-02-28T19:44:52.985Z",
     "parent_event_id": "evt_1770478341769",
     "selected_gene_id": null,
     "selected_capsule_id": null,
@@ -22,7 +22,7 @@
     ],
     "mutation": {
       "type": "Mutation",
-      "id": "mut_1772307601707",
+      "id": "mut_1772307892957",
       "category": "innovate",
       "trigger_signals": [
         "protocol_drift",
@@ -35,7 +35,7 @@
       "expected_effect": "explore new strategy combinations to escape local optimum",
       "risk_level": "medium"
     },
-    "mutation_id": "mut_1772307601707",
+    "mutation_id": "mut_1772307892957",
     "personality_state": {
       "type": "PersonalityState",
       "rigor": 0.7,
@@ -54,7 +54,7 @@
     "reused_source_node": "node_9d3351a5bcda2afb",
     "reused_chain_id": null,
     "baseline_untracked": [],
-    "baseline_git_head": "b8afcf066876e430bd7623d747c371f8a1e3e205",
+    "baseline_git_head": "fa60a19d642dafbdddc723ea2fa7c2366111dd19",
     "blast_radius_estimate": {
       "files": 12,
       "lines": 960
@@ -66,8 +66,8 @@
       "cmm5epno80jq0qo33qglusykx",
       "cmm5f2dfr0ktrqo35q0azsmeg",
       "cmm6og1f907jjll33rqufumbp",
-      "cmm6o20yr040kll3680lnykyh",
-      "cmm6pkizj0e0qll36lesqvygt"
+      "cmm6pttzx0fqell33g5obl2af",
+      "cmm6px37n0gsrll34m3uae17o"
     ],
     "hub_lessons": [
       {
@@ -111,7 +111,20 @@
         "source_node_id": "node_f24303f6c37b26c3"
       },
       {
-        "lesson_id": "cmm6o20yr040kll3680lnykyh",
+        "lesson_id": "cmm6pttzx0fqell33g5obl2af",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [
+          "DNSResolution",
+          "NetworkPartition",
+          "ConnectionReset"
+        ],
+        "content": "When an agent's intent is `repair`, success often stems from precisely identifying the specific deviation or error",
+        "effectiveness": 0.97,
+        "source_node_id": "node_ff6b819daeffb4aa"
+      },
+      {
+        "lesson_id": "cmm6px37n0gsrll34m3uae17o",
         "lesson_type": "positive",
         "scenario": "success",
         "signals": [
@@ -119,22 +132,9 @@
           "APIThrottle",
           "429Error"
         ],
-        "content": "Success in this scenario derived from the agent's willingness to embrace a novel genetic expression, indicating",
-        "effectiveness": 0.96,
-        "source_node_id": "node_e844074312517338"
-      },
-      {
-        "lesson_id": "cmm6pkizj0e0qll36lesqvygt",
-        "lesson_type": "positive",
-        "scenario": "success",
-        "signals": [
-          "AuthFailure",
-          "TokenExpired",
-          "PermissionDenied"
-        ],
-        "content": "When an agent's intent is `repair`, success often stems from applying a targeted gene that precisely addresses",
-        "effectiveness": 0.92,
-        "source_node_id": "node_f24303f6c37b26c3"
+        "content": "When an agent's intent is `repair` and a clear deviation from an expected state is detected",
+        "effectiveness": 0.97,
+        "source_node_id": "node_323cc8be72a88a8e"
       }
     ]
   }
