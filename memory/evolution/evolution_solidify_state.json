@@ -1,7 +1,7 @@
 {
   "last_run": {
-    "run_id": "run_1772290191830",
-    "created_at": "2026-02-28T14:49:51.850Z",
+    "run_id": "run_1772290499881",
+    "created_at": "2026-02-28T14:54:59.905Z",
     "parent_event_id": "evt_1770478341769",
     "selected_gene_id": null,
     "selected_capsule_id": null,
@@ -9,7 +9,7 @@
       "selected": null,
       "reason": [
         "no matching gene found; new gene may be required",
-        "signals: protocol_drift, user_feature_request, user_improvement_suggestion, high_tool_usage:exec, repeated_tool_usage:exec, high_tool_usage:write"
+        "signals: protocol_drift, user_feature_request, user_improvement_suggestion, high_tool_usage:exec, repeated_tool_usage:exec"
       ],
       "alternatives": []
     },
@@ -18,26 +18,24 @@
       "user_feature_request",
       "user_improvement_suggestion",
       "high_tool_usage:exec",
-      "repeated_tool_usage:exec",
-      "high_tool_usage:write"
+      "repeated_tool_usage:exec"
     ],
     "mutation": {
       "type": "Mutation",
-      "id": "mut_1772290191828",
+      "id": "mut_1772290499879",
       "category": "innovate",
       "trigger_signals": [
         "protocol_drift",
         "user_feature_request",
         "user_improvement_suggestion",
         "high_tool_usage:exec",
-        "repeated_tool_usage:exec",
-        "high_tool_usage:write"
+        "repeated_tool_usage:exec"
       ],
       "target": "behavior:protocol",
       "expected_effect": "explore new strategy combinations to escape local optimum",
       "risk_level": "medium"
     },
-    "mutation_id": "mut_1772290191828",
+    "mutation_id": "mut_1772290499879",
     "personality_state": {
       "type": "PersonalityState",
       "rigor": 0.7,
@@ -56,7 +54,7 @@
     "reused_source_node": null,
     "reused_chain_id": null,
     "baseline_untracked": [],
-    "baseline_git_head": "9fbef89e15441c6e22f355b5dfe1c11042ad833e",
+    "baseline_git_head": "cb4b5f27cf5e5ed4955ed61a800fdad3744c8aa5",
     "blast_radius_estimate": {
       "files": 12,
       "lines": 960
