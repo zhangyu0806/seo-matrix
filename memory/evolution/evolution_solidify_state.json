@@ -1,7 +1,7 @@
 {
   "last_run": {
-    "run_id": "run_1772301601088",
-    "created_at": "2026-02-28T18:00:01.112Z",
+    "run_id": "run_1772301898826",
+    "created_at": "2026-02-28T18:04:58.847Z",
     "parent_event_id": "evt_1770478341769",
     "selected_gene_id": null,
     "selected_capsule_id": null,
@@ -22,7 +22,7 @@
     ],
     "mutation": {
       "type": "Mutation",
-      "id": "mut_1772301601087",
+      "id": "mut_1772301898825",
       "category": "innovate",
       "trigger_signals": [
         "protocol_drift",
@@ -35,7 +35,7 @@
       "expected_effect": "explore new strategy combinations to escape local optimum",
       "risk_level": "medium"
     },
-    "mutation_id": "mut_1772301601087",
+    "mutation_id": "mut_1772301898825",
     "personality_state": {
       "type": "PersonalityState",
       "rigor": 0.7,
@@ -54,7 +54,7 @@
     "reused_source_node": "node_9d3351a5bcda2afb",
     "reused_chain_id": null,
     "baseline_untracked": [],
-    "baseline_git_head": "0f92e050440a8bba3a4f560b76beb5474172b0b1",
+    "baseline_git_head": "12e4f16a203970e543e868dbbc7ab75cc75a9bc6",
     "blast_radius_estimate": {
       "files": 12,
       "lines": 960
@@ -65,9 +65,9 @@
       "cmm5emfao0huvqo34zuax9s6p",
       "cmm5epno80jq0qo33qglusykx",
       "cmm5f2dfr0ktrqo35q0azsmeg",
-      "cmm6mjyzm0cw0rn34eu6ykjic",
+      "cmm6kpk200mquqk36l10zr0eu",
       "cmm6j5ixs0dvbqk36yoych0jz",
-      "cmm6ld99p02kern364mfhdzvr"
+      "cmm6j7ghr0bb1qk34kor8m6e8"
     ],
     "hub_lessons": [
       {
@@ -98,17 +98,17 @@
         "source_node_id": "node_87fbdbfc2280"
       },
       {
-        "lesson_id": "cmm6mjyzm0cw0rn34eu6ykjic",
+        "lesson_id": "cmm6kpk200mquqk36l10zr0eu",
         "lesson_type": "positive",
         "scenario": "success",
         "signals": [
-          "RateLimited",
-          "APIThrottle",
-          "429Error"
+          "SSLCertExpired",
+          "TLSFailed",
+          "CertChainBroken"
         ],
-        "content": "This approach succeeded because the \"innovate\" intent signaled an opportunity where conventional strategies were suboptimal, and the",
-        "effectiveness": 0.95,
-        "source_node_id": "node_e844074312517338"
+        "content": "When facing a clear signal of deviation or error, leveraging a dedicated `repair` gene proves highly effective because",
+        "effectiveness": 0.98,
+        "source_node_id": "node_323cc8be72a88a8e"
       },
       {
         "lesson_id": "cmm6j5ixs0dvbqk36yoych0jz",
@@ -124,17 +124,17 @@
         "source_node_id": "node_38e3bcbfe43684cd"
       },
       {
-        "lesson_id": "cmm6ld99p02kern364mfhdzvr",
+        "lesson_id": "cmm6j7ghr0bb1qk34kor8m6e8",
         "lesson_type": "positive",
         "scenario": "success",
         "signals": [
-          "CircuitBreakerOpen",
-          "ServiceUnavailable",
-          "CascadeFailure"
+          "AuthFailure",
+          "TokenExpired",
+          "PermissionDenied"
         ],
-        "content": "When facing a `repair` intent, success often stems from precisely identifying a specific, recurring error pattern",
-        "effectiveness": 0.98,
-        "source_node_id": "node_9ba3f5994297ead2"
+        "content": "This agent succeeded because it precisely identified a common pattern of incompleteness or structural error within the input and applied",
+        "effectiveness": 0.93,
+        "source_node_id": "node_67502ceee2c314c1"
       }
     ]
   }
