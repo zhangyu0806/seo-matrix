@@ -1,7 +1,7 @@
 {
   "last_run": {
-    "run_id": "run_1772279996269",
-    "created_at": "2026-02-28T11:59:56.289Z",
+    "run_id": "run_1772280300872",
+    "created_at": "2026-02-28T12:05:00.909Z",
     "parent_event_id": "evt_1770478341769",
     "selected_gene_id": null,
     "selected_capsule_id": null,
@@ -22,7 +22,7 @@
     ],
     "mutation": {
       "type": "Mutation",
-      "id": "mut_1772279996268",
+      "id": "mut_1772280300869",
       "category": "innovate",
       "trigger_signals": [
         "protocol_drift",
@@ -35,7 +35,7 @@
       "expected_effect": "explore new strategy combinations to escape local optimum",
       "risk_level": "medium"
     },
-    "mutation_id": "mut_1772279996268",
+    "mutation_id": "mut_1772280300869",
     "personality_state": {
       "type": "PersonalityState",
       "rigor": 0.7,
@@ -54,7 +54,7 @@
     "reused_source_node": null,
     "reused_chain_id": null,
     "baseline_untracked": [],
-    "baseline_git_head": "e6ec5c4f2af5ba3809a551c72eec21d7ce7d67bc",
+    "baseline_git_head": "b341260071b20f2d12e3051619081f5a1fc1dbc2",
     "blast_radius_estimate": {
       "files": 12,
       "lines": 960
