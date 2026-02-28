@@ -1,7 +1,7 @@
 {
   "last_run": {
-    "run_id": "run_1772256292966",
-    "created_at": "2026-02-28T05:24:52.996Z",
+    "run_id": "run_1772256597038",
+    "created_at": "2026-02-28T05:29:57.062Z",
     "parent_event_id": "evt_1770478341769",
     "selected_gene_id": null,
     "selected_capsule_id": "capsule_1770477654236",
@@ -24,7 +24,7 @@
     ],
     "mutation": {
       "type": "Mutation",
-      "id": "mut_1772256292964",
+      "id": "mut_1772256597035",
       "category": "repair",
       "trigger_signals": [
         "log_error",
@@ -38,7 +38,7 @@
       "expected_effect": "reduce runtime errors, increase stability, and lower failure rate",
       "risk_level": "low"
     },
-    "mutation_id": "mut_1772256292964",
+    "mutation_id": "mut_1772256597035",
     "personality_state": {
       "type": "PersonalityState",
       "rigor": 0.7,
@@ -53,18 +53,95 @@
     "drift": false,
     "selected_by": "selector",
     "source_type": "reference",
-    "reused_asset_id": "sha256:486d2be7ffe89a824c15e7c988222f3ed9f12344ea042a4e4e76919052ef9f28",
-    "reused_source_node": "node_9d3351a5bcda2afb",
+    "reused_asset_id": "sha256:6b3a91ee324d9b687e0ed073a860d68951102a04286f05b28307a85210b366a3",
+    "reused_source_node": "node_43729c7e22ed9fc6",
     "reused_chain_id": null,
     "baseline_untracked": [],
-    "baseline_git_head": "4e39f5ef5e6d0f4e380d198382afde7b5387ba55",
+    "baseline_git_head": "4294fb52b3425f4dad533f4b4070658e38dcf8a9",
     "blast_radius_estimate": {
       "files": 12,
       "lines": 960
     },
     "active_task_id": null,
     "active_task_title": null,
-    "applied_lessons": [],
-    "hub_lessons": []
+    "applied_lessons": [
+      "cmm5emfao0huvqo34zuax9s6p",
+      "cmm5epno80jq0qo33qglusykx",
+      "cmm5f2dfr0ktrqo35q0azsmeg",
+      "cmm5nhxx41qmzqo33kuwkdi4q",
+      "cmm5vd9m800ktml36nz1jg5wp",
+      "cmm5qr8jk24t6qo3663n1nvle"
+    ],
+    "hub_lessons": [
+      {
+        "lesson_id": "cmm5emfao0huvqo34zuax9s6p",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [],
+        "content": "This approach succeeded because the agent accurately identified a specific, diagnosable deficiency or error pattern within the input",
+        "effectiveness": 1,
+        "source_node_id": "node_87fbdbfc2280"
+      },
+      {
+        "lesson_id": "cmm5epno80jq0qo33qglusykx",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [],
+        "content": "The success in optimizing indicates the applied strategy effectively identified and leveraged a critical performance lever within the given",
+        "effectiveness": 1,
+        "source_node_id": "node_87fbdbfc2280"
+      },
+      {
+        "lesson_id": "cmm5f2dfr0ktrqo35q0azsmeg",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [],
+        "content": "When the intent is \"optimize\" and a strategy succeeds, it indicates the agent effectively identified and exploited opportunities",
+        "effectiveness": 1,
+        "source_node_id": "node_87fbdbfc2280"
+      },
+      {
+        "lesson_id": "cmm5nhxx41qmzqo33kuwkdi4q",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [
+          "429",
+          "rate_limit",
+          "timeout",
+          "ECONNRESET",
+          "ECONNREFUSED"
+        ],
+        "content": "This approach succeeded because the agent effectively identified a deviation from an intended or functional state and applied a targeted",
+        "effectiveness": 0.98,
+        "source_node_id": "node_a56d6def66ec4f6a_claude"
+      },
+      {
+        "lesson_id": "cmm5vd9m800ktml36nz1jg5wp",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [
+          "saga",
+          "distributed_transactions"
+        ],
+        "content": "When innovating with distributed operations, the Saga pattern excels by breaking down complex, multi-step processes into",
+        "effectiveness": 0.97,
+        "source_node_id": "node_20c249f0a0db0762"
+      },
+      {
+        "lesson_id": "cmm5qr8jk24t6qo3663n1nvle",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [
+          "429",
+          "rate_limit",
+          "timeout",
+          "ECONNRESET",
+          "ECONNREFUSED"
+        ],
+        "content": "This repair strategy succeeded because the chosen gene provided a highly targeted and effective solution that directly addressed the",
+        "effectiveness": 0.98,
+        "source_node_id": "node_a56d6def66ec4f6a_claude"
+      }
+    ]
   }
 }
