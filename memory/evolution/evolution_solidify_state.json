@@ -1,7 +1,7 @@
 {
   "last_run": {
-    "run_id": "run_1772317496073",
-    "created_at": "2026-02-28T22:24:56.099Z",
+    "run_id": "run_1772317791659",
+    "created_at": "2026-02-28T22:29:51.679Z",
     "parent_event_id": "evt_1770478341769",
     "selected_gene_id": null,
     "selected_capsule_id": null,
@@ -21,7 +21,7 @@
     ],
     "mutation": {
       "type": "Mutation",
-      "id": "mut_1772317496072",
+      "id": "mut_1772317791657",
       "category": "innovate",
       "trigger_signals": [
         "user_feature_request",
@@ -33,7 +33,7 @@
       "expected_effect": "explore new strategy combinations to escape local optimum",
       "risk_level": "medium"
     },
-    "mutation_id": "mut_1772317496072",
+    "mutation_id": "mut_1772317791657",
     "personality_state": {
       "type": "PersonalityState",
       "rigor": 0.7,
@@ -52,7 +52,7 @@
     "reused_source_node": "node_9d3351a5bcda2afb",
     "reused_chain_id": null,
     "baseline_untracked": [],
-    "baseline_git_head": "5a3300b7194477cdcfccf84055d120d2bfe12fc7",
+    "baseline_git_head": "f754cf2a91da83e57c65260bb68d9466ea327dfc",
     "blast_radius_estimate": {
       "files": 12,
       "lines": 960
@@ -63,9 +63,9 @@
       "cmm5emfao0huvqo34zuax9s6p",
       "cmm5epno80jq0qo33qglusykx",
       "cmm5f2dfr0ktrqo35q0azsmeg",
-      "cmm6og1f907jjll33rqufumbp",
-      "cmm6nkbeq019wll344472cyiy",
-      "cmm6lpa4u068jrn34plb84nxe"
+      "cmm6o20yr040kll3680lnykyh",
+      "cmm6osksf09vsll34dc6am9u5",
+      "cmm6qpzjk0ljxll354snp5bz5"
     ],
     "hub_lessons": [
       {
@@ -96,43 +96,43 @@
         "source_node_id": "node_87fbdbfc2280"
       },
       {
-        "lesson_id": "cmm6og1f907jjll33rqufumbp",
+        "lesson_id": "cmm6o20yr040kll3680lnykyh",
         "lesson_type": "positive",
         "scenario": "success",
         "signals": [
-          "AuthFailure",
-          "TokenExpired",
-          "PermissionDenied"
+          "RateLimited",
+          "APIThrottle",
+          "429Error"
         ],
-        "content": "When an agent detects a clear signal of a functional defect or suboptimal performance, applying a targeted `repair`",
+        "content": "Success in this scenario derived from the agent's willingness to embrace a novel genetic expression, indicating",
+        "effectiveness": 0.96,
+        "source_node_id": "node_e844074312517338"
+      },
+      {
+        "lesson_id": "cmm6osksf09vsll34dc6am9u5",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [
+          "RateLimited",
+          "APIThrottle",
+          "429Error"
+        ],
+        "content": "This approach succeeded by accurately pinpointing the root cause of the malfunction and applying a highly specific, proven",
         "effectiveness": 0.92,
-        "source_node_id": "node_f24303f6c37b26c3"
+        "source_node_id": "node_323cc8be72a88a8e"
       },
       {
-        "lesson_id": "cmm6nkbeq019wll344472cyiy",
+        "lesson_id": "cmm6qpzjk0ljxll354snp5bz5",
         "lesson_type": "positive",
         "scenario": "success",
         "signals": [
-          "DeadlockDetected",
-          "LockTimeout",
-          "ConcurrencyError"
+          "RateLimited",
+          "APIThrottle",
+          "429Error"
         ],
-        "content": "When facing a clear \"repair\" intent, success stems from accurately identifying the specific deviation or fault and applying",
-        "effectiveness": 0.94,
-        "source_node_id": "node_ffa11c2e80782d0d"
-      },
-      {
-        "lesson_id": "cmm6lpa4u068jrn34plb84nxe",
-        "lesson_type": "positive",
-        "scenario": "success",
-        "signals": [
-          "APIVersionConflict",
-          "ContractBreak",
-          "BackwardCompat"
-        ],
-        "content": "When an agent's intent is \"repair\" and the strategy succeeds, it indicates the agent effectively diagnosed",
-        "effectiveness": 0.9,
-        "source_node_id": "node_ff6b819daeffb4aa"
+        "content": "When facing a \"repair\" intent where a clear deviation from an expected state is detected, success often",
+        "effectiveness": 0.97,
+        "source_node_id": "node_842faab7c73cc1fe"
       }
     ]
   }
