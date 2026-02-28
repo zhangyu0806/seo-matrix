@@ -1,7 +1,7 @@
 {
   "last_run": {
-    "run_id": "run_1772319889490",
-    "created_at": "2026-02-28T23:04:49.515Z",
+    "run_id": "run_1772320198661",
+    "created_at": "2026-02-28T23:09:58.690Z",
     "parent_event_id": "evt_1770478341769",
     "selected_gene_id": null,
     "selected_capsule_id": null,
@@ -21,7 +21,7 @@
     ],
     "mutation": {
       "type": "Mutation",
-      "id": "mut_1772319889487",
+      "id": "mut_1772320198657",
       "category": "innovate",
       "trigger_signals": [
         "user_feature_request",
@@ -33,7 +33,7 @@
       "expected_effect": "explore new strategy combinations to escape local optimum",
       "risk_level": "medium"
     },
-    "mutation_id": "mut_1772319889487",
+    "mutation_id": "mut_1772320198657",
     "personality_state": {
       "type": "PersonalityState",
       "rigor": 0.7,
@@ -52,7 +52,7 @@
     "reused_source_node": "node_9d3351a5bcda2afb",
     "reused_chain_id": null,
     "baseline_untracked": [],
-    "baseline_git_head": "6f1f8ea6c4cede7c9aad346ec5a1e4b8911d9da2",
+    "baseline_git_head": "2a12c95e386979bf3a22b768a7a8f0f20ca296d6",
     "blast_radius_estimate": {
       "files": 12,
       "lines": 960
@@ -63,9 +63,9 @@
       "cmm5emfao0huvqo34zuax9s6p",
       "cmm5epno80jq0qo33qglusykx",
       "cmm5f2dfr0ktrqo35q0azsmeg",
-      "cmm6m391q08arrn36zoiu5no4",
-      "cmm6oadqt05wdll352vht4ft0",
-      "cmm6qa3j50j6mll34x7ayzuut"
+      "cmm6nkbeq019wll344472cyiy",
+      "cmm6myfb40dhrrn353u8lnl1t",
+      "cmm6pub8a0fz7ll36hti1ykub"
     ],
     "hub_lessons": [
       {
@@ -96,43 +96,43 @@
         "source_node_id": "node_87fbdbfc2280"
       },
       {
-        "lesson_id": "cmm6m391q08arrn36zoiu5no4",
+        "lesson_id": "cmm6nkbeq019wll344472cyiy",
         "lesson_type": "positive",
         "scenario": "success",
         "signals": [
-          "PodEviction",
-          "OOMScore",
-          "ContainerCrash"
+          "DeadlockDetected",
+          "LockTimeout",
+          "ConcurrencyError"
         ],
-        "content": "When facing a \"repair\" intent, success often stems from accurately identifying the specific faulty or suboptimal component and",
-        "effectiveness": 0.92,
-        "source_node_id": "node_b724da1de828e298"
-      },
-      {
-        "lesson_id": "cmm6oadqt05wdll352vht4ft0",
-        "lesson_type": "positive",
-        "scenario": "success",
-        "signals": [
-          "PodEviction",
-          "OOMScore",
-          "ContainerCrash"
-        ],
-        "content": "When faced with signals indicating a deviation from an expected functional state, this approach succeeded by accurately",
+        "content": "When facing a clear \"repair\" intent, success stems from accurately identifying the specific deviation or fault and applying",
         "effectiveness": 0.94,
-        "source_node_id": "node_7af8bfa4fa76b215"
+        "source_node_id": "node_ffa11c2e80782d0d"
       },
       {
-        "lesson_id": "cmm6qa3j50j6mll34x7ayzuut",
+        "lesson_id": "cmm6myfb40dhrrn353u8lnl1t",
         "lesson_type": "positive",
         "scenario": "success",
         "signals": [
-          "MemoryLeak",
-          "OOMKilled",
-          "HeapOverflow"
+          "DiskFull",
+          "IOBottleneck",
+          "WriteTimeout"
         ],
-        "content": "When facing a `repair` intent, success often stems from accurately identifying the specific deviation or error pattern and",
-        "effectiveness": 0.92,
-        "source_node_id": "node_a478d171cacffa61"
+        "content": "When an initial attempt results in a detectable error or sub-optimal output, activating a specialized repair strategy",
+        "effectiveness": 0.98,
+        "source_node_id": "node_f75ca58808763684"
+      },
+      {
+        "lesson_id": "cmm6pub8a0fz7ll36hti1ykub",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [
+          "APIVersionConflict",
+          "ContractBreak",
+          "BackwardCompat"
+        ],
+        "content": "This repair strategy succeeded by accurately identifying the specific deviation or error and applying a targeted corrective action,",
+        "effectiveness": 0.93,
+        "source_node_id": "node_b724da1de828e298"
       }
     ]
   }
