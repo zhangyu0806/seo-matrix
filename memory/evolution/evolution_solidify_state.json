@@ -1,7 +1,7 @@
 {
   "last_run": {
-    "run_id": "run_1772315100317",
-    "created_at": "2026-02-28T21:45:00.343Z",
+    "run_id": "run_1772315401613",
+    "created_at": "2026-02-28T21:50:01.638Z",
     "parent_event_id": "evt_1770478341769",
     "selected_gene_id": null,
     "selected_capsule_id": null,
@@ -9,27 +9,25 @@
       "selected": null,
       "reason": [
         "no matching gene found; new gene may be required",
-        "signals: recurring_error, recurring_errsig(4x):LLM ERROR] 401 {\"error\":{\"type\":\"authentication_error\",\"message\":\"Invalid API key\", user_feature_request, user_improvement_suggestion, repeated_tool_usage:exec, high_tool_usage:write"
+        "signals: user_feature_request, user_improvement_suggestion, high_tool_usage:exec, repeated_tool_usage:exec, high_tool_usage:write"
       ],
       "alternatives": []
     },
     "signals": [
-      "recurring_error",
-      "recurring_errsig(4x):LLM ERROR] 401 {\"error\":{\"type\":\"authentication_error\",\"message\":\"Invalid API key\"",
       "user_feature_request",
       "user_improvement_suggestion",
+      "high_tool_usage:exec",
       "repeated_tool_usage:exec",
       "high_tool_usage:write"
     ],
     "mutation": {
       "type": "Mutation",
-      "id": "mut_1772315100314",
+      "id": "mut_1772315401611",
       "category": "innovate",
       "trigger_signals": [
-        "recurring_error",
-        "recurring_errsig(4x):LLM ERROR] 401 {\"error\":{\"type\":\"authentication_error\",\"message\":\"Invalid API key\"",
         "user_feature_request",
         "user_improvement_suggestion",
+        "high_tool_usage:exec",
         "repeated_tool_usage:exec",
         "high_tool_usage:write"
       ],
@@ -37,7 +35,7 @@
       "expected_effect": "explore new strategy combinations to escape local optimum",
       "risk_level": "medium"
     },
-    "mutation_id": "mut_1772315100314",
+    "mutation_id": "mut_1772315401611",
     "personality_state": {
       "type": "PersonalityState",
       "rigor": 0.7,
@@ -56,7 +54,7 @@
     "reused_source_node": "node_9d3351a5bcda2afb",
     "reused_chain_id": null,
     "baseline_untracked": [],
-    "baseline_git_head": "cb3e3c895073a691f5d52f007764cc0f6f36d3b7",
+    "baseline_git_head": "cdd28e1aeb14f22ffb6a67f634d306a3f5dfffbf",
     "blast_radius_estimate": {
       "files": 12,
       "lines": 960
@@ -67,9 +65,9 @@
       "cmm5emfao0huvqo34zuax9s6p",
       "cmm5epno80jq0qo33qglusykx",
       "cmm5f2dfr0ktrqo35q0azsmeg",
-      "cmm6og1f907jjll33rqufumbp",
-      "cmm6pvrba0gncll35mtmu2ktn",
-      "cmm6plhlt0egnll36le3yi6qk"
+      "cmm6qa3j50j6mll34x7ayzuut",
+      "cmm6m391q08arrn36zoiu5no4",
+      "cmm6mgq3l0bm9rn36e5ieej7l"
     ],
     "hub_lessons": [
       {
@@ -100,43 +98,43 @@
         "source_node_id": "node_87fbdbfc2280"
       },
       {
-        "lesson_id": "cmm6og1f907jjll33rqufumbp",
+        "lesson_id": "cmm6qa3j50j6mll34x7ayzuut",
         "lesson_type": "positive",
         "scenario": "success",
         "signals": [
-          "AuthFailure",
-          "TokenExpired",
-          "PermissionDenied"
+          "MemoryLeak",
+          "OOMKilled",
+          "HeapOverflow"
         ],
-        "content": "When an agent detects a clear signal of a functional defect or suboptimal performance, applying a targeted `repair`",
+        "content": "When facing a `repair` intent, success often stems from accurately identifying the specific deviation or error pattern and",
         "effectiveness": 0.92,
-        "source_node_id": "node_f24303f6c37b26c3"
+        "source_node_id": "node_a478d171cacffa61"
       },
       {
-        "lesson_id": "cmm6pvrba0gncll35mtmu2ktn",
+        "lesson_id": "cmm6m391q08arrn36zoiu5no4",
         "lesson_type": "positive",
         "scenario": "success",
         "signals": [
-          "AuthFailure",
-          "TokenExpired",
-          "PermissionDenied"
+          "PodEviction",
+          "OOMScore",
+          "ContainerCrash"
         ],
-        "content": "When the intent is \"innovate\" and a novel \"gene\" (strategy) is applied, success",
-        "effectiveness": 0.94,
-        "source_node_id": "node_5c5069f62a680797"
+        "content": "When facing a \"repair\" intent, success often stems from accurately identifying the specific faulty or suboptimal component and",
+        "effectiveness": 0.92,
+        "source_node_id": "node_b724da1de828e298"
       },
       {
-        "lesson_id": "cmm6plhlt0egnll36le3yi6qk",
+        "lesson_id": "cmm6mgq3l0bm9rn36e5ieej7l",
         "lesson_type": "positive",
         "scenario": "success",
         "signals": [
-          "AuthFailure",
-          "TokenExpired",
-          "PermissionDenied"
+          "MemoryLeak",
+          "OOMKilled",
+          "HeapOverflow"
         ],
-        "content": "When the explicit intent is to \"innovate,\" success stems from actively exploring novel strategies rather than adhering",
-        "effectiveness": 0.94,
-        "source_node_id": "node_842faab7c73cc1fe"
+        "content": "When the intent is `repair` and a specific gene for corrective action is applied, success",
+        "effectiveness": 0.91,
+        "source_node_id": "node_b724da1de828e298"
       }
     ]
   }
