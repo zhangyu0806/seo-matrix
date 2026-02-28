@@ -11,7 +11,7 @@ from pathlib import Path
 # 添加当前目录到 Python 路径
 sys.path.insert(0, str(Path(__file__).parent))
 
-from pdf_to_excel import PDFInvoiceProcessor
+from pdf_to_excel_v2 import PDFProcessorV2
 from excel_cleaner import ExcelCleaner
 from template_generator import WordTemplateGenerator
 
@@ -19,15 +19,15 @@ from template_generator import WordTemplateGenerator
 def cmd_pdf_to_excel(args):
     """PDF转Excel命令"""
     print("=" * 60)
-    print("PDF发票处理 → Excel")
+    print("PDF发票处理 → Excel（双引擎v2）")
     print("=" * 60)
     
-    processor = PDFInvoiceProcessor(use_ocr=args.ocr)
+    processor = PDFProcessorV2()
     
     input_path = Path(args.input)
     
     if input_path.is_file():
-        processor.process_invoice(str(input_path), args.output)
+        processor.process_single(str(input_path), args.output)
     elif input_path.is_dir():
         processor.batch_process(str(input_path), args.output)
     else:
