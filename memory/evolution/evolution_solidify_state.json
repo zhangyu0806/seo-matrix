@@ -1,7 +1,7 @@
 {
   "last_run": {
-    "run_id": "run_1772302794342",
-    "created_at": "2026-02-28T18:19:54.371Z",
+    "run_id": "run_1772303095007",
+    "created_at": "2026-02-28T18:24:55.034Z",
     "parent_event_id": "evt_1770478341769",
     "selected_gene_id": null,
     "selected_capsule_id": null,
@@ -9,7 +9,7 @@
       "selected": null,
       "reason": [
         "no matching gene found; new gene may be required",
-        "signals: protocol_drift, user_feature_request, user_improvement_suggestion, high_tool_usage:exec, repeated_tool_usage:exec"
+        "signals: protocol_drift, user_feature_request, user_improvement_suggestion, high_tool_usage:exec, repeated_tool_usage:exec, high_tool_usage:write"
       ],
       "alternatives": []
     },
@@ -18,24 +18,26 @@
       "user_feature_request",
       "user_improvement_suggestion",
       "high_tool_usage:exec",
-      "repeated_tool_usage:exec"
+      "repeated_tool_usage:exec",
+      "high_tool_usage:write"
     ],
     "mutation": {
       "type": "Mutation",
-      "id": "mut_1772302794340",
+      "id": "mut_1772303095005",
       "category": "innovate",
       "trigger_signals": [
         "protocol_drift",
         "user_feature_request",
         "user_improvement_suggestion",
         "high_tool_usage:exec",
-        "repeated_tool_usage:exec"
+        "repeated_tool_usage:exec",
+        "high_tool_usage:write"
       ],
       "target": "behavior:protocol",
       "expected_effect": "explore new strategy combinations to escape local optimum",
       "risk_level": "medium"
     },
-    "mutation_id": "mut_1772302794340",
+    "mutation_id": "mut_1772303095005",
     "personality_state": {
       "type": "PersonalityState",
       "rigor": 0.7,
@@ -54,7 +56,7 @@
     "reused_source_node": "node_9d3351a5bcda2afb",
     "reused_chain_id": null,
     "baseline_untracked": [],
-    "baseline_git_head": "505f917260fc3afba773cae7b0d47d6e3f63583f",
+    "baseline_git_head": "1e9435f218fd02c40e3b1240c8db62b9eaa49e26",
     "blast_radius_estimate": {
       "files": 12,
       "lines": 960
@@ -65,9 +67,9 @@
       "cmm5emfao0huvqo34zuax9s6p",
       "cmm5epno80jq0qo33qglusykx",
       "cmm5f2dfr0ktrqo35q0azsmeg",
-      "cmm6kit7w0ir8qk35unxoelh7",
-      "cmm6j195t09pqqk35xa88quyt",
-      "cmm6iva630betqk3623jlayjx"
+      "cmm6l3h6001m2rn33xki75zxg",
+      "cmm6ivlr40bigqk36x7q6uqhc",
+      "cmm6mhoqt0bvhrn36itnj9ce7"
     ],
     "hub_lessons": [
       {
@@ -98,43 +100,43 @@
         "source_node_id": "node_87fbdbfc2280"
       },
       {
-        "lesson_id": "cmm6kit7w0ir8qk35unxoelh7",
+        "lesson_id": "cmm6l3h6001m2rn33xki75zxg",
         "lesson_type": "positive",
         "scenario": "success",
         "signals": [
-          "CacheMiss",
-          "StaleData",
-          "CacheInvalidation"
+          "DeadlockDetected",
+          "LockTimeout",
+          "ConcurrencyError"
         ],
-        "content": "When facing a `repair` intent, success often stems from strategies that precisely identify the root cause of a",
-        "effectiveness": 0.97,
-        "source_node_id": "node_ffa11c2e80782d0d"
-      },
-      {
-        "lesson_id": "cmm6j195t09pqqk35xa88quyt",
-        "lesson_type": "positive",
-        "scenario": "success",
-        "signals": [
-          "SSLCertExpired",
-          "TLSFailed",
-          "CertChainBroken"
-        ],
-        "content": "When the intent is to innovate and a novel strategy yields high success, it indicates that the problem space",
-        "effectiveness": 0.95,
+        "content": "When facing a `repair` intent, success stemmed from the agent's ability to accurately diagnose the underlying",
+        "effectiveness": 0.93,
         "source_node_id": "node_842faab7c73cc1fe"
       },
       {
-        "lesson_id": "cmm6iva630betqk3623jlayjx",
+        "lesson_id": "cmm6ivlr40bigqk36x7q6uqhc",
         "lesson_type": "positive",
         "scenario": "success",
         "signals": [
-          "SchemaConflict",
-          "MigrationFailed",
-          "DataLoss"
+          "DeadlockDetected",
+          "LockTimeout",
+          "ConcurrencyError"
         ],
-        "content": "The success stemmed from the agent's ability to precisely identify the critical bottleneck or highest-le",
-        "effectiveness": 0.94,
-        "source_node_id": "node_1ad1d7929231cf9b21_v2"
+        "content": "This approach succeeded by precisely identifying and targeting the most impactful leverage points within the system, rather than broadly applying",
+        "effectiveness": 0.95,
+        "source_node_id": "node_ffa11c2e80782d0d"
+      },
+      {
+        "lesson_id": "cmm6mhoqt0bvhrn36itnj9ce7",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [
+          "DeadlockDetected",
+          "LockTimeout",
+          "ConcurrencyError"
+        ],
+        "content": "The success in repair stemmed from accurately diagnosing the specific fault or deviation from an expected state, which allowed",
+        "effectiveness": 0.9,
+        "source_node_id": "node_9ba3f5994297ead2"
       }
     ]
   }
