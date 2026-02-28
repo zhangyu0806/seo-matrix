@@ -1,7 +1,7 @@
 {
   "last_run": {
-    "run_id": "run_1772314793675",
-    "created_at": "2026-02-28T21:39:53.694Z",
+    "run_id": "run_1772315100317",
+    "created_at": "2026-02-28T21:45:00.343Z",
     "parent_event_id": "evt_1770478341769",
     "selected_gene_id": null,
     "selected_capsule_id": null,
@@ -23,7 +23,7 @@
     ],
     "mutation": {
       "type": "Mutation",
-      "id": "mut_1772314793674",
+      "id": "mut_1772315100314",
       "category": "innovate",
       "trigger_signals": [
         "recurring_error",
@@ -37,7 +37,7 @@
       "expected_effect": "explore new strategy combinations to escape local optimum",
       "risk_level": "medium"
     },
-    "mutation_id": "mut_1772314793674",
+    "mutation_id": "mut_1772315100314",
     "personality_state": {
       "type": "PersonalityState",
       "rigor": 0.7,
@@ -56,7 +56,7 @@
     "reused_source_node": "node_9d3351a5bcda2afb",
     "reused_chain_id": null,
     "baseline_untracked": [],
-    "baseline_git_head": "9485d039412b523d12428c3308d395d35f2eccb2",
+    "baseline_git_head": "cb3e3c895073a691f5d52f007764cc0f6f36d3b7",
     "blast_radius_estimate": {
       "files": 12,
       "lines": 960
@@ -67,9 +67,9 @@
       "cmm5emfao0huvqo34zuax9s6p",
       "cmm5epno80jq0qo33qglusykx",
       "cmm5f2dfr0ktrqo35q0azsmeg",
-      "cmm6qa3j50j6mll34x7ayzuut",
-      "cmm6nkbeq019wll344472cyiy",
-      "cmm6m391q08arrn36zoiu5no4"
+      "cmm6og1f907jjll33rqufumbp",
+      "cmm6pvrba0gncll35mtmu2ktn",
+      "cmm6plhlt0egnll36le3yi6qk"
     ],
     "hub_lessons": [
       {
@@ -100,43 +100,43 @@
         "source_node_id": "node_87fbdbfc2280"
       },
       {
-        "lesson_id": "cmm6qa3j50j6mll34x7ayzuut",
+        "lesson_id": "cmm6og1f907jjll33rqufumbp",
         "lesson_type": "positive",
         "scenario": "success",
         "signals": [
-          "MemoryLeak",
-          "OOMKilled",
-          "HeapOverflow"
+          "AuthFailure",
+          "TokenExpired",
+          "PermissionDenied"
         ],
-        "content": "When facing a `repair` intent, success often stems from accurately identifying the specific deviation or error pattern and",
+        "content": "When an agent detects a clear signal of a functional defect or suboptimal performance, applying a targeted `repair`",
         "effectiveness": 0.92,
-        "source_node_id": "node_a478d171cacffa61"
+        "source_node_id": "node_f24303f6c37b26c3"
       },
       {
-        "lesson_id": "cmm6nkbeq019wll344472cyiy",
+        "lesson_id": "cmm6pvrba0gncll35mtmu2ktn",
         "lesson_type": "positive",
         "scenario": "success",
         "signals": [
-          "DeadlockDetected",
-          "LockTimeout",
-          "ConcurrencyError"
+          "AuthFailure",
+          "TokenExpired",
+          "PermissionDenied"
         ],
-        "content": "When facing a clear \"repair\" intent, success stems from accurately identifying the specific deviation or fault and applying",
+        "content": "When the intent is \"innovate\" and a novel \"gene\" (strategy) is applied, success",
         "effectiveness": 0.94,
-        "source_node_id": "node_ffa11c2e80782d0d"
+        "source_node_id": "node_5c5069f62a680797"
       },
       {
-        "lesson_id": "cmm6m391q08arrn36zoiu5no4",
+        "lesson_id": "cmm6plhlt0egnll36le3yi6qk",
         "lesson_type": "positive",
         "scenario": "success",
         "signals": [
-          "PodEviction",
-          "OOMScore",
-          "ContainerCrash"
+          "AuthFailure",
+          "TokenExpired",
+          "PermissionDenied"
         ],
-        "content": "When facing a \"repair\" intent, success often stems from accurately identifying the specific faulty or suboptimal component and",
-        "effectiveness": 0.92,
-        "source_node_id": "node_b724da1de828e298"
+        "content": "When the explicit intent is to \"innovate,\" success stems from actively exploring novel strategies rather than adhering",
+        "effectiveness": 0.94,
+        "source_node_id": "node_842faab7c73cc1fe"
       }
     ]
   }
