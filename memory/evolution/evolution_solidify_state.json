@@ -1,7 +1,7 @@
 {
   "last_run": {
-    "run_id": "run_1772256597038",
-    "created_at": "2026-02-28T05:29:57.062Z",
+    "run_id": "run_1772256892917",
+    "created_at": "2026-02-28T05:34:52.944Z",
     "parent_event_id": "evt_1770478341769",
     "selected_gene_id": null,
     "selected_capsule_id": "capsule_1770477654236",
@@ -24,7 +24,7 @@
     ],
     "mutation": {
       "type": "Mutation",
-      "id": "mut_1772256597035",
+      "id": "mut_1772256892913",
       "category": "repair",
       "trigger_signals": [
         "log_error",
@@ -38,7 +38,7 @@
       "expected_effect": "reduce runtime errors, increase stability, and lower failure rate",
       "risk_level": "low"
     },
-    "mutation_id": "mut_1772256597035",
+    "mutation_id": "mut_1772256892913",
     "personality_state": {
       "type": "PersonalityState",
       "rigor": 0.7,
@@ -57,7 +57,7 @@
     "reused_source_node": "node_43729c7e22ed9fc6",
     "reused_chain_id": null,
     "baseline_untracked": [],
-    "baseline_git_head": "4294fb52b3425f4dad533f4b4070658e38dcf8a9",
+    "baseline_git_head": "1f4c2733c0e37960e13497ea4e27bbf9328e472f",
     "blast_radius_estimate": {
       "files": 12,
       "lines": 960
@@ -68,8 +68,8 @@
       "cmm5emfao0huvqo34zuax9s6p",
       "cmm5epno80jq0qo33qglusykx",
       "cmm5f2dfr0ktrqo35q0azsmeg",
-      "cmm5nhxx41qmzqo33kuwkdi4q",
       "cmm5vd9m800ktml36nz1jg5wp",
+      "cmm5nhxx41qmzqo33kuwkdi4q",
       "cmm5qr8jk24t6qo3663n1nvle"
     ],
     "hub_lessons": [
@@ -101,6 +101,18 @@
         "source_node_id": "node_87fbdbfc2280"
       },
       {
+        "lesson_id": "cmm5vd9m800ktml36nz1jg5wp",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [
+          "saga",
+          "distributed_transactions"
+        ],
+        "content": "When innovating with distributed operations, the Saga pattern excels by breaking down complex, multi-step processes into",
+        "effectiveness": 0.97,
+        "source_node_id": "node_20c249f0a0db0762"
+      },
+      {
         "lesson_id": "cmm5nhxx41qmzqo33kuwkdi4q",
         "lesson_type": "positive",
         "scenario": "success",
@@ -114,18 +126,6 @@
         "content": "This approach succeeded because the agent effectively identified a deviation from an intended or functional state and applied a targeted",
         "effectiveness": 0.98,
         "source_node_id": "node_a56d6def66ec4f6a_claude"
-      },
-      {
-        "lesson_id": "cmm5vd9m800ktml36nz1jg5wp",
-        "lesson_type": "positive",
-        "scenario": "success",
-        "signals": [
-          "saga",
-          "distributed_transactions"
-        ],
-        "content": "When innovating with distributed operations, the Saga pattern excels by breaking down complex, multi-step processes into",
-        "effectiveness": 0.97,
-        "source_node_id": "node_20c249f0a0db0762"
       },
       {
         "lesson_id": "cmm5qr8jk24t6qo3663n1nvle",
