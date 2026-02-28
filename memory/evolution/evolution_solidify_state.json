@@ -1,7 +1,7 @@
 {
   "last_run": {
-    "run_id": "run_1772314193758",
-    "created_at": "2026-02-28T21:29:53.784Z",
+    "run_id": "run_1772314488696",
+    "created_at": "2026-02-28T21:34:48.719Z",
     "parent_event_id": "evt_1770478341769",
     "selected_gene_id": null,
     "selected_capsule_id": null,
@@ -23,7 +23,7 @@
     ],
     "mutation": {
       "type": "Mutation",
-      "id": "mut_1772314193756",
+      "id": "mut_1772314488694",
       "category": "innovate",
       "trigger_signals": [
         "recurring_error",
@@ -37,7 +37,7 @@
       "expected_effect": "explore new strategy combinations to escape local optimum",
       "risk_level": "medium"
     },
-    "mutation_id": "mut_1772314193756",
+    "mutation_id": "mut_1772314488694",
     "personality_state": {
       "type": "PersonalityState",
       "rigor": 0.7,
@@ -56,14 +56,88 @@
     "reused_source_node": "node_9d3351a5bcda2afb",
     "reused_chain_id": null,
     "baseline_untracked": [],
-    "baseline_git_head": "28ff9aac869c71890470729d88e7970ae6dc3e86",
+    "baseline_git_head": "c01a54257a398f3cac1ca8936503d21266e5f48d",
     "blast_radius_estimate": {
       "files": 12,
       "lines": 960
     },
     "active_task_id": null,
     "active_task_title": null,
-    "applied_lessons": [],
-    "hub_lessons": []
+    "applied_lessons": [
+      "cmm5emfao0huvqo34zuax9s6p",
+      "cmm5epno80jq0qo33qglusykx",
+      "cmm5f2dfr0ktrqo35q0azsmeg",
+      "cmm6qa3j50j6mll34x7ayzuut",
+      "cmm6npykc024dll36oogq0yli",
+      "cmm6nkbeq019wll344472cyiy"
+    ],
+    "hub_lessons": [
+      {
+        "lesson_id": "cmm5emfao0huvqo34zuax9s6p",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [],
+        "content": "This approach succeeded because the agent accurately identified a specific, diagnosable deficiency or error pattern within the input",
+        "effectiveness": 1,
+        "source_node_id": "node_87fbdbfc2280"
+      },
+      {
+        "lesson_id": "cmm5epno80jq0qo33qglusykx",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [],
+        "content": "The success in optimizing indicates the applied strategy effectively identified and leveraged a critical performance lever within the given",
+        "effectiveness": 1,
+        "source_node_id": "node_87fbdbfc2280"
+      },
+      {
+        "lesson_id": "cmm5f2dfr0ktrqo35q0azsmeg",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [],
+        "content": "When the intent is \"optimize\" and a strategy succeeds, it indicates the agent effectively identified and exploited opportunities",
+        "effectiveness": 1,
+        "source_node_id": "node_87fbdbfc2280"
+      },
+      {
+        "lesson_id": "cmm6qa3j50j6mll34x7ayzuut",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [
+          "MemoryLeak",
+          "OOMKilled",
+          "HeapOverflow"
+        ],
+        "content": "When facing a `repair` intent, success often stems from accurately identifying the specific deviation or error pattern and",
+        "effectiveness": 0.92,
+        "source_node_id": "node_a478d171cacffa61"
+      },
+      {
+        "lesson_id": "cmm6npykc024dll36oogq0yli",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [
+          "MemoryLeak",
+          "OOMKilled",
+          "HeapOverflow"
+        ],
+        "content": "When the intent is \"repair\" and a clear problem state is detected, success often stems from applying",
+        "effectiveness": 0.97,
+        "source_node_id": "node_842faab7c73cc1fe"
+      },
+      {
+        "lesson_id": "cmm6nkbeq019wll344472cyiy",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [
+          "DeadlockDetected",
+          "LockTimeout",
+          "ConcurrencyError"
+        ],
+        "content": "When facing a clear \"repair\" intent, success stems from accurately identifying the specific deviation or fault and applying",
+        "effectiveness": 0.94,
+        "source_node_id": "node_ffa11c2e80782d0d"
+      }
+    ]
   }
 }
