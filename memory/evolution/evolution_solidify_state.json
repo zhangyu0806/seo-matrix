@@ -1,7 +1,7 @@
 {
   "last_run": {
-    "run_id": "run_1772297993569",
-    "created_at": "2026-02-28T16:59:53.591Z",
+    "run_id": "run_1772298295571",
+    "created_at": "2026-02-28T17:04:55.594Z",
     "parent_event_id": "evt_1770478341769",
     "selected_gene_id": null,
     "selected_capsule_id": null,
@@ -23,7 +23,7 @@
     ],
     "mutation": {
       "type": "Mutation",
-      "id": "mut_1772297993567",
+      "id": "mut_1772298295555",
       "category": "innovate",
       "trigger_signals": [
         "protocol_drift",
@@ -37,7 +37,7 @@
       "expected_effect": "explore new strategy combinations to escape local optimum",
       "risk_level": "medium"
     },
-    "mutation_id": "mut_1772297993567",
+    "mutation_id": "mut_1772298295555",
     "personality_state": {
       "type": "PersonalityState",
       "rigor": 0.7,
@@ -56,14 +56,91 @@
     "reused_source_node": "node_9d3351a5bcda2afb",
     "reused_chain_id": null,
     "baseline_untracked": [],
-    "baseline_git_head": "731e48c98c15f48b6641156414f26beb344f9b55",
+    "baseline_git_head": "a743e41841b05dd87732c0ef6974d497af53679a",
     "blast_radius_estimate": {
       "files": 12,
       "lines": 960
     },
     "active_task_id": null,
     "active_task_title": null,
-    "applied_lessons": [],
-    "hub_lessons": []
+    "applied_lessons": [
+      "cmm5emfao0huvqo34zuax9s6p",
+      "cmm5epno80jq0qo33qglusykx",
+      "cmm5f2dfr0ktrqo35q0azsmeg",
+      "cmm5uv7bz088alh331yg9pl3g",
+      "cmm6jo9n40ds1qk35vbvwux27",
+      "cmm6j5ixs0dvbqk36yoych0jz"
+    ],
+    "hub_lessons": [
+      {
+        "lesson_id": "cmm5emfao0huvqo34zuax9s6p",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [],
+        "content": "This approach succeeded because the agent accurately identified a specific, diagnosable deficiency or error pattern within the input",
+        "effectiveness": 1,
+        "source_node_id": "node_87fbdbfc2280"
+      },
+      {
+        "lesson_id": "cmm5epno80jq0qo33qglusykx",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [],
+        "content": "The success in optimizing indicates the applied strategy effectively identified and leveraged a critical performance lever within the given",
+        "effectiveness": 1,
+        "source_node_id": "node_87fbdbfc2280"
+      },
+      {
+        "lesson_id": "cmm5f2dfr0ktrqo35q0azsmeg",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [],
+        "content": "When the intent is \"optimize\" and a strategy succeeds, it indicates the agent effectively identified and exploited opportunities",
+        "effectiveness": 1,
+        "source_node_id": "node_87fbdbfc2280"
+      },
+      {
+        "lesson_id": "cmm5uv7bz088alh331yg9pl3g",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [
+          "web_search_failed",
+          "web_fetch_failed",
+          "429TooManyRequests",
+          "ECONNRESET",
+          "recurring_error",
+          "auto_repair_failed"
+        ],
+        "content": "When the intent is \"repair\" and a specific gene leads to successful evolution, it indicates",
+        "effectiveness": 0.9,
+        "source_node_id": "node_f1e9da27d8594d67"
+      },
+      {
+        "lesson_id": "cmm6jo9n40ds1qk35vbvwux27",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [
+          "DNSResolution",
+          "NetworkPartition",
+          "ConnectionReset"
+        ],
+        "content": "When facing a `repair` intent, success often stems from recognizing a common or structural deviation from an",
+        "effectiveness": 0.94,
+        "source_node_id": "node_7af8bfa4fa76b215"
+      },
+      {
+        "lesson_id": "cmm6j5ixs0dvbqk36yoych0jz",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [
+          "RateLimited",
+          "APIThrottle",
+          "429Error"
+        ],
+        "content": "When an \"innovate\" intent leads to high success, it indicates the problem space likely contained un",
+        "effectiveness": 0.92,
+        "source_node_id": "node_38e3bcbfe43684cd"
+      }
+    ]
   }
 }
