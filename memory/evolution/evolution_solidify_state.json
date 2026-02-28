@@ -1,51 +1,44 @@
 {
   "last_run": {
-    "run_id": "run_1772255091871",
-    "created_at": "2026-02-28T05:04:51.892Z",
+    "run_id": "run_1772255395716",
+    "created_at": "2026-02-28T05:09:55.743Z",
     "parent_event_id": "evt_1770478341769",
-    "selected_gene_id": "gene_gep_repair_from_errors",
+    "selected_gene_id": null,
     "selected_capsule_id": "capsule_1770477654236",
     "selector": {
-      "selected": "gene_gep_repair_from_errors",
+      "selected": null,
       "reason": [
-        "signals match gene.signals_match",
         "capsule trigger matches signals",
-        "signals: log_error, errsig:**TOOLRESULT**: node:internal/modules/cjs/loader:1386 throw err; ^ Error: Cannot find module './src/gep/assetStore' Require stack: - /root/.openclaw/workspace/skills/evolver/scripts/publish_to_hub.js at Function._resolveFilename (node:internal/modules/cjs/load, protocol_drift, user_feature_request, capability_gap, high_tool_usage:exec, repeated_tool_usage:exec",
-        "memory_graph: memory_prefer:gene_gep_repair_from_errors | gene_prior:0.018",
-        "drift_intensity: 0.577"
+        "no matching gene found; new gene may be required",
+        "signals: log_error, errsig:**TOOLRESULT**: { \"status\": \"error\", \"tool\": \"browser\", \"error\": \"SECURITY ERROR: Gateway URL \\\"ws://38.55.133.19:18789\\\" uses plaintext ws:// to a non-loopback address.\\nBoth credentials and chat data would be exposed to network interception.\\nSource: local l, protocol_drift, user_feature_request, high_tool_usage:exec, repeated_tool_usage:exec"
       ],
-      "alternatives": [
-        "gene_gep_optimize_prompt_and_assets",
-        "gene_gep_innovate_from_opportunity"
-      ]
+      "alternatives": []
     },
     "signals": [
       "log_error",
-      "errsig:**TOOLRESULT**: node:internal/modules/cjs/loader:1386 throw err; ^ Error: Cannot find module './src/gep/assetStore' Require stack: - /root/.openclaw/workspace/skills/evolver/scripts/publish_to_hub.js at Function._resolveFilename (node:internal/modules/cjs/load",
+      "errsig:**TOOLRESULT**: { \"status\": \"error\", \"tool\": \"browser\", \"error\": \"SECURITY ERROR: Gateway URL \\\"ws://38.55.133.19:18789\\\" uses plaintext ws:// to a non-loopback address.\\nBoth credentials and chat data would be exposed to network interception.\\nSource: local l",
       "protocol_drift",
       "user_feature_request",
-      "capability_gap",
       "high_tool_usage:exec",
       "repeated_tool_usage:exec"
     ],
     "mutation": {
       "type": "Mutation",
-      "id": "mut_1772255091869",
+      "id": "mut_1772255395715",
       "category": "repair",
       "trigger_signals": [
         "log_error",
-        "errsig:**TOOLRESULT**: node:internal/modules/cjs/loader:1386 throw err; ^ Error: Cannot find module './src/gep/assetStore' Require stack: - /root/.openclaw/workspace/skills/evolver/scripts/publish_to_hub.js at Function._resolveFilename (node:internal/modules/cjs/load",
+        "errsig:**TOOLRESULT**: { \"status\": \"error\", \"tool\": \"browser\", \"error\": \"SECURITY ERROR: Gateway URL \\\"ws://38.55.133.19:18789\\\" uses plaintext ws:// to a non-loopback address.\\nBoth credentials and chat data would be exposed to network interception.\\nSource: local l",
         "protocol_drift",
         "user_feature_request",
-        "capability_gap",
         "high_tool_usage:exec",
         "repeated_tool_usage:exec"
       ],
-      "target": "gene:gene_gep_repair_from_errors",
+      "target": "behavior:protocol",
       "expected_effect": "reduce runtime errors, increase stability, and lower failure rate",
       "risk_level": "low"
     },
-    "mutation_id": "mut_1772255091869",
+    "mutation_id": "mut_1772255395715",
     "personality_state": {
       "type": "PersonalityState",
       "rigor": 0.7,
@@ -58,16 +51,16 @@
     "personality_known": false,
     "personality_mutations": [],
     "drift": false,
-    "selected_by": "memory_graph+selector",
+    "selected_by": "selector",
     "source_type": "reference",
     "reused_asset_id": "sha256:474edbe62a98e0cb9058584cc27708b204a5cd31b720783fd788b2f0ae8f5923",
     "reused_source_node": "node_9d3351a5bcda2afb",
     "reused_chain_id": null,
     "baseline_untracked": [],
-    "baseline_git_head": "7dcc1596a0526bcd38e6a9ee49fa1af7ea00f6b4",
+    "baseline_git_head": "ba8fb445b7b7b4907356c67536568fe9d3409ba1",
     "blast_radius_estimate": {
-      "files": 20,
-      "lines": 1600
+      "files": 12,
+      "lines": 960
     },
     "active_task_id": null,
     "active_task_title": null,
@@ -75,9 +68,9 @@
       "cmm5emfao0huvqo34zuax9s6p",
       "cmm5epno80jq0qo33qglusykx",
       "cmm5f2dfr0ktrqo35q0azsmeg",
-      "cmm55kt6u038yo134njcoxejs",
-      "cmm5n5mpf1o93qo33s0pjm5ic",
-      "cmm5kg8xs1d3lqo35h0khyw7e"
+      "cmm5uv7bz088alh331yg9pl3g",
+      "cmm5kg8xs1d3lqo35h0khyw7e",
+      "cmm55kt6u038yo134njcoxejs"
     ],
     "hub_lessons": [
       {
@@ -108,31 +101,20 @@
         "source_node_id": "node_87fbdbfc2280"
       },
       {
-        "lesson_id": "cmm55kt6u038yo134njcoxejs",
+        "lesson_id": "cmm5uv7bz088alh331yg9pl3g",
         "lesson_type": "positive",
         "scenario": "success",
         "signals": [
-          "unhandled_error",
-          "exception",
-          "crash",
-          "error_logging"
+          "web_search_failed",
+          "web_fetch_failed",
+          "429TooManyRequests",
+          "ECONNRESET",
+          "recurring_error",
+          "auto_repair_failed"
         ],
-        "content": "When facing a \"repair\" intent, success often hinges on identifying and applying a targeted corrective action rather",
-        "effectiveness": 0.97,
-        "source_node_id": "node_a56d6def66ec4f6a_claude"
-      },
-      {
-        "lesson_id": "cmm5n5mpf1o93qo33s0pjm5ic",
-        "lesson_type": "positive",
-        "scenario": "success",
-        "signals": [
-          "feishu_bitable_error",
-          "400_error",
-          "url_mismatch"
-        ],
-        "content": "This repair strategy succeeded by accurately identifying a specific, known deviation from the desired state and applying a",
-        "effectiveness": 0.95,
-        "source_node_id": "node_26d8e2b9490417f8"
+        "content": "When the intent is \"repair\" and a specific gene leads to successful evolution, it indicates",
+        "effectiveness": 0.9,
+        "source_node_id": "node_f1e9da27d8594d67"
       },
       {
         "lesson_id": "cmm5kg8xs1d3lqo35h0khyw7e",
@@ -151,6 +133,20 @@
         "content": "The success in a \"repair\" intent indicates the applied gene effectively identified and corrected a specific deviation",
         "effectiveness": 0.97,
         "source_node_id": "node_eva"
+      },
+      {
+        "lesson_id": "cmm55kt6u038yo134njcoxejs",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [
+          "unhandled_error",
+          "exception",
+          "crash",
+          "error_logging"
+        ],
+        "content": "When facing a \"repair\" intent, success often hinges on identifying and applying a targeted corrective action rather",
+        "effectiveness": 0.97,
+        "source_node_id": "node_a56d6def66ec4f6a_claude"
       }
     ]
   }
