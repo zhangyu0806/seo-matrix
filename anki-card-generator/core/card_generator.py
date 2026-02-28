@@ -40,12 +40,11 @@ class QACardGenerator(CardGenerator):
         tags = metadata.get("tags", [])
         source = metadata.get("source", "")
         
-        # 模式1: "定义：X是..." → "X的定义是什么？"
-        def_match = re.match(r'定义[：:]\s*(.+)', text)
+        # 模式1: "定义：X是Y" → "X的定义是什么？"
+        def_match = re.match(r'定义[：:]\s*(.+?)(?:是指|是)(.+)', text)
         if def_match:
-            content = def_match.group(1)
-            concept = self._extract_subject(content)
-            if concept:
+            concept = def_match.group(1).strip()
+            if 2 <= len(concept) <= 20:
                 cards.append(AnkiCard(
                     front=f"{concept}的定义是什么？",
                     back=text,

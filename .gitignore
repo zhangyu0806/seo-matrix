@@ -32,3 +32,9 @@ venv/
 !gtd/011-Area/新闻/AI/
 !gtd/011-Area/新闻/linuxdo/
 venv2/
+
+# Evolution system files (too large for git)
+memory/evolution/
+# Keep only specific small files
+!memory/evolution/dormant_hypothesis.json
+!memory/evolution/personality_state.json
