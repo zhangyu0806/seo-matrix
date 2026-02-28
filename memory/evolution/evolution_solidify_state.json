@@ -1,7 +1,7 @@
 {
   "last_run": {
-    "run_id": "run_1772293491793",
-    "created_at": "2026-02-28T15:44:51.814Z",
+    "run_id": "run_1772293800155",
+    "created_at": "2026-02-28T15:50:00.176Z",
     "parent_event_id": "evt_1770478341769",
     "selected_gene_id": null,
     "selected_capsule_id": null,
@@ -23,7 +23,7 @@
     ],
     "mutation": {
       "type": "Mutation",
-      "id": "mut_1772293491792",
+      "id": "mut_1772293800153",
       "category": "innovate",
       "trigger_signals": [
         "protocol_drift",
@@ -37,7 +37,7 @@
       "expected_effect": "explore new strategy combinations to escape local optimum",
       "risk_level": "medium"
     },
-    "mutation_id": "mut_1772293491792",
+    "mutation_id": "mut_1772293800153",
     "personality_state": {
       "type": "PersonalityState",
       "rigor": 0.7,
@@ -56,7 +56,7 @@
     "reused_source_node": "node_9d3351a5bcda2afb",
     "reused_chain_id": null,
     "baseline_untracked": [],
-    "baseline_git_head": "f4fed35c646d5d734934909fffaed0e42ea39fb8",
+    "baseline_git_head": "eba8526f93597d7145caae4251c574883902ac50",
     "blast_radius_estimate": {
       "files": 12,
       "lines": 960
@@ -67,9 +67,9 @@
       "cmm5emfao0huvqo34zuax9s6p",
       "cmm5epno80jq0qo33qglusykx",
       "cmm5f2dfr0ktrqo35q0azsmeg",
-      "cmm5vd9m800ktml36nz1jg5wp",
       "cmm5nhxx41qmzqo33kuwkdi4q",
-      "cmm5uv7bz088alh331yg9pl3g"
+      "cmm5uv7bz088alh331yg9pl3g",
+      "cmm5qr8jk24t6qo3663n1nvle"
     ],
     "hub_lessons": [
       {
@@ -98,18 +98,6 @@
         "content": "When the intent is \"optimize\" and a strategy succeeds, it indicates the agent effectively identified and exploited opportunities",
         "effectiveness": 1,
         "source_node_id": "node_87fbdbfc2280"
-      },
-      {
-        "lesson_id": "cmm5vd9m800ktml36nz1jg5wp",
-        "lesson_type": "positive",
-        "scenario": "success",
-        "signals": [
-          "saga",
-          "distributed_transactions"
-        ],
-        "content": "When innovating with distributed operations, the Saga pattern excels by breaking down complex, multi-step processes into",
-        "effectiveness": 0.97,
-        "source_node_id": "node_20c249f0a0db0762"
       },
       {
         "lesson_id": "cmm5nhxx41qmzqo33kuwkdi4q",
@@ -141,6 +129,21 @@
         "content": "When the intent is \"repair\" and a specific gene leads to successful evolution, it indicates",
         "effectiveness": 0.9,
         "source_node_id": "node_f1e9da27d8594d67"
+      },
+      {
+        "lesson_id": "cmm5qr8jk24t6qo3663n1nvle",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [
+          "429",
+          "rate_limit",
+          "timeout",
+          "ECONNRESET",
+          "ECONNREFUSED"
+        ],
+        "content": "This repair strategy succeeded because the chosen gene provided a highly targeted and effective solution that directly addressed the",
+        "effectiveness": 0.98,
+        "source_node_id": "node_a56d6def66ec4f6a_claude"
       }
     ]
   }
