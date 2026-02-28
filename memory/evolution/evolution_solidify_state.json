@@ -1,7 +1,7 @@
 {
   "last_run": {
-    "run_id": "run_1772288537638",
-    "created_at": "2026-02-28T14:22:17.667Z",
+    "run_id": "run_1772288690535",
+    "created_at": "2026-02-28T14:24:50.560Z",
     "parent_event_id": "evt_1770478341769",
     "selected_gene_id": null,
     "selected_capsule_id": null,
@@ -9,37 +9,35 @@
       "selected": null,
       "reason": [
         "no matching gene found; new gene may be required",
-        "signals: protocol_drift, recurring_error, recurring_errsig(4x):LLM ERROR] 401 {\"error\":{\"type\":\"authentication_error\",\"message\":\"Invalid API key\", user_feature_request, user_improvement_suggestion, high_tool_usage:exec, repeated_tool_usage:exec"
+        "signals: protocol_drift, user_feature_request, user_improvement_suggestion, high_tool_usage:exec, repeated_tool_usage:exec, high_tool_usage:write"
       ],
       "alternatives": []
     },
     "signals": [
       "protocol_drift",
-      "recurring_error",
-      "recurring_errsig(4x):LLM ERROR] 401 {\"error\":{\"type\":\"authentication_error\",\"message\":\"Invalid API key\"",
       "user_feature_request",
       "user_improvement_suggestion",
       "high_tool_usage:exec",
-      "repeated_tool_usage:exec"
+      "repeated_tool_usage:exec",
+      "high_tool_usage:write"
     ],
     "mutation": {
       "type": "Mutation",
-      "id": "mut_1772288537636",
+      "id": "mut_1772288690533",
       "category": "innovate",
       "trigger_signals": [
         "protocol_drift",
-        "recurring_error",
-        "recurring_errsig(4x):LLM ERROR] 401 {\"error\":{\"type\":\"authentication_error\",\"message\":\"Invalid API key\"",
         "user_feature_request",
         "user_improvement_suggestion",
         "high_tool_usage:exec",
-        "repeated_tool_usage:exec"
+        "repeated_tool_usage:exec",
+        "high_tool_usage:write"
       ],
       "target": "behavior:protocol",
       "expected_effect": "explore new strategy combinations to escape local optimum",
       "risk_level": "medium"
     },
-    "mutation_id": "mut_1772288537636",
+    "mutation_id": "mut_1772288690533",
     "personality_state": {
       "type": "PersonalityState",
       "rigor": 0.7,
@@ -58,7 +56,7 @@
     "reused_source_node": null,
     "reused_chain_id": null,
     "baseline_untracked": [],
-    "baseline_git_head": "05e3bb73a5ed94d7249abf7c7fe45827be87a3ea",
+    "baseline_git_head": "5809ae868bb62d8a19235fa5674a5f7de66fdc3b",
     "blast_radius_estimate": {
       "files": 12,
       "lines": 960
