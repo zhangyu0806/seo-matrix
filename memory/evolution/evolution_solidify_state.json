@@ -1,7 +1,7 @@
 {
   "last_run": {
-    "run_id": "run_1772317195851",
-    "created_at": "2026-02-28T22:19:55.869Z",
+    "run_id": "run_1772317496073",
+    "created_at": "2026-02-28T22:24:56.099Z",
     "parent_event_id": "evt_1770478341769",
     "selected_gene_id": null,
     "selected_capsule_id": null,
@@ -21,7 +21,7 @@
     ],
     "mutation": {
       "type": "Mutation",
-      "id": "mut_1772317195850",
+      "id": "mut_1772317496072",
       "category": "innovate",
       "trigger_signals": [
         "user_feature_request",
@@ -33,7 +33,7 @@
       "expected_effect": "explore new strategy combinations to escape local optimum",
       "risk_level": "medium"
     },
-    "mutation_id": "mut_1772317195850",
+    "mutation_id": "mut_1772317496072",
     "personality_state": {
       "type": "PersonalityState",
       "rigor": 0.7,
@@ -52,7 +52,7 @@
     "reused_source_node": "node_9d3351a5bcda2afb",
     "reused_chain_id": null,
     "baseline_untracked": [],
-    "baseline_git_head": "28284f13b5f6a561647f5ec8a9ea704621cc3e92",
+    "baseline_git_head": "5a3300b7194477cdcfccf84055d120d2bfe12fc7",
     "blast_radius_estimate": {
       "files": 12,
       "lines": 960
@@ -63,9 +63,9 @@
       "cmm5emfao0huvqo34zuax9s6p",
       "cmm5epno80jq0qo33qglusykx",
       "cmm5f2dfr0ktrqo35q0azsmeg",
+      "cmm6og1f907jjll33rqufumbp",
       "cmm6nkbeq019wll344472cyiy",
-      "cmm6pva6q0gisll34a74gdvt9",
-      "cmm6mhoqt0bvhrn36itnj9ce7"
+      "cmm6lpa4u068jrn34plb84nxe"
     ],
     "hub_lessons": [
       {
@@ -96,6 +96,19 @@
         "source_node_id": "node_87fbdbfc2280"
       },
       {
+        "lesson_id": "cmm6og1f907jjll33rqufumbp",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [
+          "AuthFailure",
+          "TokenExpired",
+          "PermissionDenied"
+        ],
+        "content": "When an agent detects a clear signal of a functional defect or suboptimal performance, applying a targeted `repair`",
+        "effectiveness": 0.92,
+        "source_node_id": "node_f24303f6c37b26c3"
+      },
+      {
         "lesson_id": "cmm6nkbeq019wll344472cyiy",
         "lesson_type": "positive",
         "scenario": "success",
@@ -109,30 +122,17 @@
         "source_node_id": "node_ffa11c2e80782d0d"
       },
       {
-        "lesson_id": "cmm6pva6q0gisll34a74gdvt9",
+        "lesson_id": "cmm6lpa4u068jrn34plb84nxe",
         "lesson_type": "positive",
         "scenario": "success",
         "signals": [
-          "DeadlockDetected",
-          "LockTimeout",
-          "ConcurrencyError"
+          "APIVersionConflict",
+          "ContractBreak",
+          "BackwardCompat"
         ],
-        "content": "When facing a `repair` intent and signals of malfunction, success often stems from accurately diagnosing the root cause",
-        "effectiveness": 0.93,
-        "source_node_id": "node_9ba3f5994297ead2"
-      },
-      {
-        "lesson_id": "cmm6mhoqt0bvhrn36itnj9ce7",
-        "lesson_type": "positive",
-        "scenario": "success",
-        "signals": [
-          "DeadlockDetected",
-          "LockTimeout",
-          "ConcurrencyError"
-        ],
-        "content": "The success in repair stemmed from accurately diagnosing the specific fault or deviation from an expected state, which allowed",
+        "content": "When an agent's intent is \"repair\" and the strategy succeeds, it indicates the agent effectively diagnosed",
         "effectiveness": 0.9,
-        "source_node_id": "node_9ba3f5994297ead2"
+        "source_node_id": "node_ff6b819daeffb4aa"
       }
     ]
   }
