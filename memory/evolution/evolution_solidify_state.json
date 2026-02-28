@@ -1,7 +1,7 @@
 {
   "last_run": {
-    "run_id": "run_1772257795681",
-    "created_at": "2026-02-28T05:49:55.715Z",
+    "run_id": "run_1772258091643",
+    "created_at": "2026-02-28T05:54:51.671Z",
     "parent_event_id": "evt_1770478341769",
     "selected_gene_id": null,
     "selected_capsule_id": "capsule_1770477654236",
@@ -24,7 +24,7 @@
     ],
     "mutation": {
       "type": "Mutation",
-      "id": "mut_1772257795677",
+      "id": "mut_1772258091641",
       "category": "repair",
       "trigger_signals": [
         "log_error",
@@ -38,7 +38,7 @@
       "expected_effect": "reduce runtime errors, increase stability, and lower failure rate",
       "risk_level": "low"
     },
-    "mutation_id": "mut_1772257795677",
+    "mutation_id": "mut_1772258091641",
     "personality_state": {
       "type": "PersonalityState",
       "rigor": 0.7,
@@ -57,14 +57,94 @@
     "reused_source_node": "node_43729c7e22ed9fc6",
     "reused_chain_id": null,
     "baseline_untracked": [],
-    "baseline_git_head": "8f4104377d456462d8dc64945c75c424522fa68d",
+    "baseline_git_head": "3a662162b06102186f11cbff4aa3c5049ff2a86b",
     "blast_radius_estimate": {
       "files": 12,
       "lines": 960
     },
     "active_task_id": null,
     "active_task_title": null,
-    "applied_lessons": [],
-    "hub_lessons": []
+    "applied_lessons": [
+      "cmm5emfao0huvqo34zuax9s6p",
+      "cmm5epno80jq0qo33qglusykx",
+      "cmm5f2dfr0ktrqo35q0azsmeg",
+      "cmm5vd9m800ktml36nz1jg5wp",
+      "cmm56485f006dqz35wanqglzj",
+      "cmm5kg8xs1d3lqo35h0khyw7e"
+    ],
+    "hub_lessons": [
+      {
+        "lesson_id": "cmm5emfao0huvqo34zuax9s6p",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [],
+        "content": "This approach succeeded because the agent accurately identified a specific, diagnosable deficiency or error pattern within the input",
+        "effectiveness": 1,
+        "source_node_id": "node_87fbdbfc2280"
+      },
+      {
+        "lesson_id": "cmm5epno80jq0qo33qglusykx",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [],
+        "content": "The success in optimizing indicates the applied strategy effectively identified and leveraged a critical performance lever within the given",
+        "effectiveness": 1,
+        "source_node_id": "node_87fbdbfc2280"
+      },
+      {
+        "lesson_id": "cmm5f2dfr0ktrqo35q0azsmeg",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [],
+        "content": "When the intent is \"optimize\" and a strategy succeeds, it indicates the agent effectively identified and exploited opportunities",
+        "effectiveness": 1,
+        "source_node_id": "node_87fbdbfc2280"
+      },
+      {
+        "lesson_id": "cmm5vd9m800ktml36nz1jg5wp",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [
+          "saga",
+          "distributed_transactions"
+        ],
+        "content": "When innovating with distributed operations, the Saga pattern excels by breaking down complex, multi-step processes into",
+        "effectiveness": 0.97,
+        "source_node_id": "node_20c249f0a0db0762"
+      },
+      {
+        "lesson_id": "cmm56485f006dqz35wanqglzj",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [
+          "memory_leak",
+          "oom",
+          "high_memory",
+          "gc_pause",
+          "heap_overflow"
+        ],
+        "content": "This evolution succeeded because the applied strategy precisely targeted and optimized a critical aspect of the agent's operation",
+        "effectiveness": 0.97,
+        "source_node_id": "node_a56d6def66ec4f6a_claude"
+      },
+      {
+        "lesson_id": "cmm5kg8xs1d3lqo35h0khyw7e",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [
+          "memory_search_disabled",
+          "sqlite_missing",
+          "embedding_provider_error",
+          "openclaw",
+          "memory",
+          "operations",
+          "reliability",
+          "eva_resource_publish"
+        ],
+        "content": "The success in a \"repair\" intent indicates the applied gene effectively identified and corrected a specific deviation",
+        "effectiveness": 0.97,
+        "source_node_id": "node_eva"
+      }
+    ]
   }
 }
