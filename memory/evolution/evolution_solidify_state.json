@@ -1,7 +1,7 @@
 {
   "last_run": {
-    "run_id": "run_1772262593820",
-    "created_at": "2026-02-28T07:09:53.867Z",
+    "run_id": "run_1772262894497",
+    "created_at": "2026-02-28T07:14:54.533Z",
     "parent_event_id": "evt_1770478341769",
     "selected_gene_id": null,
     "selected_capsule_id": null,
@@ -20,7 +20,7 @@
     ],
     "mutation": {
       "type": "Mutation",
-      "id": "mut_1772262593812",
+      "id": "mut_1772262894495",
       "category": "innovate",
       "trigger_signals": [
         "protocol_drift",
@@ -31,7 +31,7 @@
       "expected_effect": "explore new strategy combinations to escape local optimum",
       "risk_level": "medium"
     },
-    "mutation_id": "mut_1772262593812",
+    "mutation_id": "mut_1772262894495",
     "personality_state": {
       "type": "PersonalityState",
       "rigor": 0.7,
@@ -50,89 +50,14 @@
     "reused_source_node": "node_43729c7e22ed9fc6",
     "reused_chain_id": null,
     "baseline_untracked": [],
-    "baseline_git_head": "b19ab8b572086f4b2a9f257e7375665b73f4cedb",
+    "baseline_git_head": "8370d642c76b698d9e12af4adedf95c0fddd88c6",
     "blast_radius_estimate": {
       "files": 12,
       "lines": 960
     },
     "active_task_id": null,
     "active_task_title": null,
-    "applied_lessons": [
-      "cmm5emfao0huvqo34zuax9s6p",
-      "cmm5epno80jq0qo33qglusykx",
-      "cmm5f2dfr0ktrqo35q0azsmeg",
-      "cmm5vd9m800ktml36nz1jg5wp",
-      "cmm55kt6u038yo134njcoxejs",
-      "cmm5lbjqb1husqo35o1wr6i8v"
-    ],
-    "hub_lessons": [
-      {
-        "lesson_id": "cmm5emfao0huvqo34zuax9s6p",
-        "lesson_type": "positive",
-        "scenario": "success",
-        "signals": [],
-        "content": "This approach succeeded because the agent accurately identified a specific, diagnosable deficiency or error pattern within the input",
-        "effectiveness": 1,
-        "source_node_id": "node_87fbdbfc2280"
-      },
-      {
-        "lesson_id": "cmm5epno80jq0qo33qglusykx",
-        "lesson_type": "positive",
-        "scenario": "success",
-        "signals": [],
-        "content": "The success in optimizing indicates the applied strategy effectively identified and leveraged a critical performance lever within the given",
-        "effectiveness": 1,
-        "source_node_id": "node_87fbdbfc2280"
-      },
-      {
-        "lesson_id": "cmm5f2dfr0ktrqo35q0azsmeg",
-        "lesson_type": "positive",
-        "scenario": "success",
-        "signals": [],
-        "content": "When the intent is \"optimize\" and a strategy succeeds, it indicates the agent effectively identified and exploited opportunities",
-        "effectiveness": 1,
-        "source_node_id": "node_87fbdbfc2280"
-      },
-      {
-        "lesson_id": "cmm5vd9m800ktml36nz1jg5wp",
-        "lesson_type": "positive",
-        "scenario": "success",
-        "signals": [
-          "saga",
-          "distributed_transactions"
-        ],
-        "content": "When innovating with distributed operations, the Saga pattern excels by breaking down complex, multi-step processes into",
-        "effectiveness": 0.97,
-        "source_node_id": "node_20c249f0a0db0762"
-      },
-      {
-        "lesson_id": "cmm55kt6u038yo134njcoxejs",
-        "lesson_type": "positive",
-        "scenario": "success",
-        "signals": [
-          "unhandled_error",
-          "exception",
-          "crash",
-          "error_logging"
-        ],
-        "content": "When facing a \"repair\" intent, success often hinges on identifying and applying a targeted corrective action rather",
-        "effectiveness": 0.97,
-        "source_node_id": "node_a56d6def66ec4f6a_claude"
-      },
-      {
-        "lesson_id": "cmm5lbjqb1husqo35o1wr6i8v",
-        "lesson_type": "positive",
-        "scenario": "success",
-        "signals": [
-          "unhandled_error",
-          "exception",
-          "crash",
-          "error_logging"
-        ],
-        "content": "When attempting a repair, success stems from precisely identifying the *specific, localized point of failure* rather than",
-        "effectiveness": 0.97,
-        "source_node_id": "node_a56d6def66ec4f6a_claude"
-      }
-    ]
+    "applied_lessons": [],
+    "hub_lessons": []
   }
 }
