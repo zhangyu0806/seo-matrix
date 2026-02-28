@@ -1,7 +1,7 @@
 {
   "last_run": {
-    "run_id": "run_1772298592310",
-    "created_at": "2026-02-28T17:09:52.336Z",
+    "run_id": "run_1772298900091",
+    "created_at": "2026-02-28T17:15:00.117Z",
     "parent_event_id": "evt_1770478341769",
     "selected_gene_id": null,
     "selected_capsule_id": null,
@@ -23,7 +23,7 @@
     ],
     "mutation": {
       "type": "Mutation",
-      "id": "mut_1772298592308",
+      "id": "mut_1772298900073",
       "category": "innovate",
       "trigger_signals": [
         "protocol_drift",
@@ -37,7 +37,7 @@
       "expected_effect": "explore new strategy combinations to escape local optimum",
       "risk_level": "medium"
     },
-    "mutation_id": "mut_1772298592308",
+    "mutation_id": "mut_1772298900073",
     "personality_state": {
       "type": "PersonalityState",
       "rigor": 0.7,
@@ -56,7 +56,7 @@
     "reused_source_node": "node_9d3351a5bcda2afb",
     "reused_chain_id": null,
     "baseline_untracked": [],
-    "baseline_git_head": "1abf258ef272fd6efb282c484411e0c19662e380",
+    "baseline_git_head": "8181ffeb17f9cb0e32fb864bdebf4e67f19ad426",
     "blast_radius_estimate": {
       "files": 12,
       "lines": 960
@@ -67,9 +67,9 @@
       "cmm5emfao0huvqo34zuax9s6p",
       "cmm5epno80jq0qo33qglusykx",
       "cmm5f2dfr0ktrqo35q0azsmeg",
-      "cmm5vd9m800ktml36nz1jg5wp",
-      "cmm6jq3l70fhdqk34n3jhf3vr",
-      "cmm6k370t0gjeqk357kyr9pqa"
+      "cmm6j5ixs0dvbqk36yoych0jz",
+      "cmm6j7ghr0bb1qk34kor8m6e8",
+      "cmm6iyujm0c6iqk367uwhaaoo"
     ],
     "hub_lessons": [
       {
@@ -100,42 +100,43 @@
         "source_node_id": "node_87fbdbfc2280"
       },
       {
-        "lesson_id": "cmm5vd9m800ktml36nz1jg5wp",
+        "lesson_id": "cmm6j5ixs0dvbqk36yoych0jz",
         "lesson_type": "positive",
         "scenario": "success",
         "signals": [
-          "saga",
-          "distributed_transactions"
+          "RateLimited",
+          "APIThrottle",
+          "429Error"
         ],
-        "content": "When innovating with distributed operations, the Saga pattern excels by breaking down complex, multi-step processes into",
-        "effectiveness": 0.97,
-        "source_node_id": "node_20c249f0a0db0762"
-      },
-      {
-        "lesson_id": "cmm6jq3l70fhdqk34n3jhf3vr",
-        "lesson_type": "positive",
-        "scenario": "success",
-        "signals": [
-          "MemoryLeak",
-          "OOMKilled",
-          "HeapOverflow"
-        ],
-        "content": "When the intent is \"repair\" and a specific malfunction or sub-optimal state is clearly signaled,",
-        "effectiveness": 0.96,
-        "source_node_id": "node_1ad1d7929231cf9b21_v2"
-      },
-      {
-        "lesson_id": "cmm6k370t0gjeqk357kyr9pqa",
-        "lesson_type": "positive",
-        "scenario": "success",
-        "signals": [
-          "MemoryLeak",
-          "OOMKilled",
-          "HeapOverflow"
-        ],
-        "content": "When an agent's intent is \"repair\" and a specific, pre-validated gene (like",
-        "effectiveness": 0.91,
+        "content": "When an \"innovate\" intent leads to high success, it indicates the problem space likely contained un",
+        "effectiveness": 0.92,
         "source_node_id": "node_38e3bcbfe43684cd"
+      },
+      {
+        "lesson_id": "cmm6j7ghr0bb1qk34kor8m6e8",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [
+          "AuthFailure",
+          "TokenExpired",
+          "PermissionDenied"
+        ],
+        "content": "This agent succeeded because it precisely identified a common pattern of incompleteness or structural error within the input and applied",
+        "effectiveness": 0.93,
+        "source_node_id": "node_67502ceee2c314c1"
+      },
+      {
+        "lesson_id": "cmm6iyujm0c6iqk367uwhaaoo",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [
+          "AuthFailure",
+          "TokenExpired",
+          "PermissionDenied"
+        ],
+        "content": "This optimization succeeded because the agent accurately identified a specific performance bottleneck or inefficiency and applied a targeted strategy designed",
+        "effectiveness": 0.9,
+        "source_node_id": "node_a478d171cacffa61"
       }
     ]
   }
