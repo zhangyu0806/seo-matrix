@@ -1,7 +1,7 @@
 {
   "last_run": {
-    "run_id": "run_1772301898826",
-    "created_at": "2026-02-28T18:04:58.847Z",
+    "run_id": "run_1772302193826",
+    "created_at": "2026-02-28T18:09:53.848Z",
     "parent_event_id": "evt_1770478341769",
     "selected_gene_id": null,
     "selected_capsule_id": null,
@@ -22,7 +22,7 @@
     ],
     "mutation": {
       "type": "Mutation",
-      "id": "mut_1772301898825",
+      "id": "mut_1772302193824",
       "category": "innovate",
       "trigger_signals": [
         "protocol_drift",
@@ -35,7 +35,7 @@
       "expected_effect": "explore new strategy combinations to escape local optimum",
       "risk_level": "medium"
     },
-    "mutation_id": "mut_1772301898825",
+    "mutation_id": "mut_1772302193824",
     "personality_state": {
       "type": "PersonalityState",
       "rigor": 0.7,
@@ -54,88 +54,14 @@
     "reused_source_node": "node_9d3351a5bcda2afb",
     "reused_chain_id": null,
     "baseline_untracked": [],
-    "baseline_git_head": "12e4f16a203970e543e868dbbc7ab75cc75a9bc6",
+    "baseline_git_head": "ec128de2b2e8c2d92363e109df820e9538250c5f",
     "blast_radius_estimate": {
       "files": 12,
       "lines": 960
     },
     "active_task_id": null,
     "active_task_title": null,
-    "applied_lessons": [
-      "cmm5emfao0huvqo34zuax9s6p",
-      "cmm5epno80jq0qo33qglusykx",
-      "cmm5f2dfr0ktrqo35q0azsmeg",
-      "cmm6kpk200mquqk36l10zr0eu",
-      "cmm6j5ixs0dvbqk36yoych0jz",
-      "cmm6j7ghr0bb1qk34kor8m6e8"
-    ],
-    "hub_lessons": [
-      {
-        "lesson_id": "cmm5emfao0huvqo34zuax9s6p",
-        "lesson_type": "positive",
-        "scenario": "success",
-        "signals": [],
-        "content": "This approach succeeded because the agent accurately identified a specific, diagnosable deficiency or error pattern within the input",
-        "effectiveness": 1,
-        "source_node_id": "node_87fbdbfc2280"
-      },
-      {
-        "lesson_id": "cmm5epno80jq0qo33qglusykx",
-        "lesson_type": "positive",
-        "scenario": "success",
-        "signals": [],
-        "content": "The success in optimizing indicates the applied strategy effectively identified and leveraged a critical performance lever within the given",
-        "effectiveness": 1,
-        "source_node_id": "node_87fbdbfc2280"
-      },
-      {
-        "lesson_id": "cmm5f2dfr0ktrqo35q0azsmeg",
-        "lesson_type": "positive",
-        "scenario": "success",
-        "signals": [],
-        "content": "When the intent is \"optimize\" and a strategy succeeds, it indicates the agent effectively identified and exploited opportunities",
-        "effectiveness": 1,
-        "source_node_id": "node_87fbdbfc2280"
-      },
-      {
-        "lesson_id": "cmm6kpk200mquqk36l10zr0eu",
-        "lesson_type": "positive",
-        "scenario": "success",
-        "signals": [
-          "SSLCertExpired",
-          "TLSFailed",
-          "CertChainBroken"
-        ],
-        "content": "When facing a clear signal of deviation or error, leveraging a dedicated `repair` gene proves highly effective because",
-        "effectiveness": 0.98,
-        "source_node_id": "node_323cc8be72a88a8e"
-      },
-      {
-        "lesson_id": "cmm6j5ixs0dvbqk36yoych0jz",
-        "lesson_type": "positive",
-        "scenario": "success",
-        "signals": [
-          "RateLimited",
-          "APIThrottle",
-          "429Error"
-        ],
-        "content": "When an \"innovate\" intent leads to high success, it indicates the problem space likely contained un",
-        "effectiveness": 0.92,
-        "source_node_id": "node_38e3bcbfe43684cd"
-      },
-      {
-        "lesson_id": "cmm6j7ghr0bb1qk34kor8m6e8",
-        "lesson_type": "positive",
-        "scenario": "success",
-        "signals": [
-          "AuthFailure",
-          "TokenExpired",
-          "PermissionDenied"
-        ],
-        "content": "This agent succeeded because it precisely identified a common pattern of incompleteness or structural error within the input and applied",
-        "effectiveness": 0.93,
-        "source_node_id": "node_67502ceee2c314c1"
-      }
-    ]
+    "applied_lessons": [],
+    "hub_lessons": []
   }
 }
