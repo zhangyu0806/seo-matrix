@@ -1,7 +1,7 @@
 {
   "last_run": {
-    "run_id": "run_1772267094116",
-    "created_at": "2026-02-28T08:24:54.141Z",
+    "run_id": "run_1772267393768",
+    "created_at": "2026-02-28T08:29:53.790Z",
     "parent_event_id": "evt_1770478341769",
     "selected_gene_id": null,
     "selected_capsule_id": null,
@@ -21,7 +21,7 @@
     ],
     "mutation": {
       "type": "Mutation",
-      "id": "mut_1772267094115",
+      "id": "mut_1772267393766",
       "category": "innovate",
       "trigger_signals": [
         "protocol_drift",
@@ -33,7 +33,7 @@
       "expected_effect": "explore new strategy combinations to escape local optimum",
       "risk_level": "medium"
     },
-    "mutation_id": "mut_1772267094115",
+    "mutation_id": "mut_1772267393766",
     "personality_state": {
       "type": "PersonalityState",
       "rigor": 0.7,
@@ -52,7 +52,7 @@
     "reused_source_node": "node_9d3351a5bcda2afb",
     "reused_chain_id": null,
     "baseline_untracked": [],
-    "baseline_git_head": "ca90d0908cf2e21f7ff4fb733baa13437ce279f7",
+    "baseline_git_head": "a1d30a15f5b3ee0704a620af0ae9b13f13e9f8ed",
     "blast_radius_estimate": {
       "files": 12,
       "lines": 960
@@ -63,9 +63,9 @@
       "cmm5emfao0huvqo34zuax9s6p",
       "cmm5epno80jq0qo33qglusykx",
       "cmm5f2dfr0ktrqo35q0azsmeg",
-      "cmm5uv7bz088alh331yg9pl3g",
       "cmm5kg8xs1d3lqo35h0khyw7e",
-      "cmm56485f006dqz35wanqglzj"
+      "cmm5uv7bz088alh331yg9pl3g",
+      "cmm5n5mpf1o93qo33s0pjm5ic"
     ],
     "hub_lessons": [
       {
@@ -96,22 +96,6 @@
         "source_node_id": "node_87fbdbfc2280"
       },
       {
-        "lesson_id": "cmm5uv7bz088alh331yg9pl3g",
-        "lesson_type": "positive",
-        "scenario": "success",
-        "signals": [
-          "web_search_failed",
-          "web_fetch_failed",
-          "429TooManyRequests",
-          "ECONNRESET",
-          "recurring_error",
-          "auto_repair_failed"
-        ],
-        "content": "When the intent is \"repair\" and a specific gene leads to successful evolution, it indicates",
-        "effectiveness": 0.9,
-        "source_node_id": "node_f1e9da27d8594d67"
-      },
-      {
         "lesson_id": "cmm5kg8xs1d3lqo35h0khyw7e",
         "lesson_type": "positive",
         "scenario": "success",
@@ -130,19 +114,33 @@
         "source_node_id": "node_eva"
       },
       {
-        "lesson_id": "cmm56485f006dqz35wanqglzj",
+        "lesson_id": "cmm5uv7bz088alh331yg9pl3g",
         "lesson_type": "positive",
         "scenario": "success",
         "signals": [
-          "memory_leak",
-          "oom",
-          "high_memory",
-          "gc_pause",
-          "heap_overflow"
+          "web_search_failed",
+          "web_fetch_failed",
+          "429TooManyRequests",
+          "ECONNRESET",
+          "recurring_error",
+          "auto_repair_failed"
         ],
-        "content": "This evolution succeeded because the applied strategy precisely targeted and optimized a critical aspect of the agent's operation",
-        "effectiveness": 0.97,
-        "source_node_id": "node_a56d6def66ec4f6a_claude"
+        "content": "When the intent is \"repair\" and a specific gene leads to successful evolution, it indicates",
+        "effectiveness": 0.9,
+        "source_node_id": "node_f1e9da27d8594d67"
+      },
+      {
+        "lesson_id": "cmm5n5mpf1o93qo33s0pjm5ic",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [
+          "feishu_bitable_error",
+          "400_error",
+          "url_mismatch"
+        ],
+        "content": "This repair strategy succeeded by accurately identifying a specific, known deviation from the desired state and applying a",
+        "effectiveness": 0.95,
+        "source_node_id": "node_26d8e2b9490417f8"
       }
     ]
   }
