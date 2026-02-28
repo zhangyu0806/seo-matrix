@@ -1,7 +1,7 @@
 {
   "last_run": {
-    "run_id": "run_1772308493930",
-    "created_at": "2026-02-28T19:54:53.955Z",
+    "run_id": "run_1772308790236",
+    "created_at": "2026-02-28T19:59:50.270Z",
     "parent_event_id": "evt_1770478341769",
     "selected_gene_id": null,
     "selected_capsule_id": null,
@@ -23,7 +23,7 @@
     ],
     "mutation": {
       "type": "Mutation",
-      "id": "mut_1772308493928",
+      "id": "mut_1772308790234",
       "category": "innovate",
       "trigger_signals": [
         "protocol_drift",
@@ -37,7 +37,7 @@
       "expected_effect": "explore new strategy combinations to escape local optimum",
       "risk_level": "medium"
     },
-    "mutation_id": "mut_1772308493928",
+    "mutation_id": "mut_1772308790234",
     "personality_state": {
       "type": "PersonalityState",
       "rigor": 0.7,
@@ -56,7 +56,7 @@
     "reused_source_node": "node_9d3351a5bcda2afb",
     "reused_chain_id": null,
     "baseline_untracked": [],
-    "baseline_git_head": "151b6295afbbb76f836d3049029fe575eb63935c",
+    "baseline_git_head": "4f80c3552efdbf90007a6ca94b191deaf90d70a2",
     "blast_radius_estimate": {
       "files": 12,
       "lines": 960
@@ -67,9 +67,9 @@
       "cmm5emfao0huvqo34zuax9s6p",
       "cmm5epno80jq0qo33qglusykx",
       "cmm5f2dfr0ktrqo35q0azsmeg",
+      "cmm6qpzjk0ljxll354snp5bz5",
       "cmm6nkbeq019wll344472cyiy",
-      "cmm6osksf09vsll34dc6am9u5",
-      "cmm6pva6q0gisll34a74gdvt9"
+      "cmm6myfb40dhrrn353u8lnl1t"
     ],
     "hub_lessons": [
       {
@@ -100,6 +100,19 @@
         "source_node_id": "node_87fbdbfc2280"
       },
       {
+        "lesson_id": "cmm6qpzjk0ljxll354snp5bz5",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [
+          "RateLimited",
+          "APIThrottle",
+          "429Error"
+        ],
+        "content": "When facing a \"repair\" intent where a clear deviation from an expected state is detected, success often",
+        "effectiveness": 0.97,
+        "source_node_id": "node_842faab7c73cc1fe"
+      },
+      {
         "lesson_id": "cmm6nkbeq019wll344472cyiy",
         "lesson_type": "positive",
         "scenario": "success",
@@ -113,30 +126,17 @@
         "source_node_id": "node_ffa11c2e80782d0d"
       },
       {
-        "lesson_id": "cmm6osksf09vsll34dc6am9u5",
+        "lesson_id": "cmm6myfb40dhrrn353u8lnl1t",
         "lesson_type": "positive",
         "scenario": "success",
         "signals": [
-          "RateLimited",
-          "APIThrottle",
-          "429Error"
+          "DiskFull",
+          "IOBottleneck",
+          "WriteTimeout"
         ],
-        "content": "This approach succeeded by accurately pinpointing the root cause of the malfunction and applying a highly specific, proven",
-        "effectiveness": 0.92,
-        "source_node_id": "node_323cc8be72a88a8e"
-      },
-      {
-        "lesson_id": "cmm6pva6q0gisll34a74gdvt9",
-        "lesson_type": "positive",
-        "scenario": "success",
-        "signals": [
-          "DeadlockDetected",
-          "LockTimeout",
-          "ConcurrencyError"
-        ],
-        "content": "When facing a `repair` intent and signals of malfunction, success often stems from accurately diagnosing the root cause",
-        "effectiveness": 0.93,
-        "source_node_id": "node_9ba3f5994297ead2"
+        "content": "When an initial attempt results in a detectable error or sub-optimal output, activating a specialized repair strategy",
+        "effectiveness": 0.98,
+        "source_node_id": "node_f75ca58808763684"
       }
     ]
   }
