@@ -1,7 +1,7 @@
 {
   "last_run": {
-    "run_id": "run_1772299196108",
-    "created_at": "2026-02-28T17:19:56.135Z",
+    "run_id": "run_1772299330175",
+    "created_at": "2026-02-28T17:22:10.201Z",
     "parent_event_id": "evt_1770478341769",
     "selected_gene_id": null,
     "selected_capsule_id": null,
@@ -9,27 +9,29 @@
       "selected": null,
       "reason": [
         "no matching gene found; new gene may be required",
-        "signals: protocol_drift, user_feature_request, user_improvement_suggestion, high_tool_usage:write, high_tool_usage:exec, repeated_tool_usage:exec"
+        "signals: protocol_drift, recurring_error, recurring_errsig(4x):LLM ERROR] 401 {\"error\":{\"type\":\"authentication_error\",\"message\":\"Invalid API key\", user_feature_request, user_improvement_suggestion, high_tool_usage:exec, repeated_tool_usage:exec"
       ],
       "alternatives": []
     },
     "signals": [
       "protocol_drift",
+      "recurring_error",
+      "recurring_errsig(4x):LLM ERROR] 401 {\"error\":{\"type\":\"authentication_error\",\"message\":\"Invalid API key\"",
       "user_feature_request",
       "user_improvement_suggestion",
-      "high_tool_usage:write",
       "high_tool_usage:exec",
       "repeated_tool_usage:exec"
     ],
     "mutation": {
       "type": "Mutation",
-      "id": "mut_1772299196106",
+      "id": "mut_1772299330172",
       "category": "innovate",
       "trigger_signals": [
         "protocol_drift",
+        "recurring_error",
+        "recurring_errsig(4x):LLM ERROR] 401 {\"error\":{\"type\":\"authentication_error\",\"message\":\"Invalid API key\"",
         "user_feature_request",
         "user_improvement_suggestion",
-        "high_tool_usage:write",
         "high_tool_usage:exec",
         "repeated_tool_usage:exec"
       ],
@@ -37,7 +39,7 @@
       "expected_effect": "explore new strategy combinations to escape local optimum",
       "risk_level": "medium"
     },
-    "mutation_id": "mut_1772299196106",
+    "mutation_id": "mut_1772299330172",
     "personality_state": {
       "type": "PersonalityState",
       "rigor": 0.7,
@@ -56,7 +58,7 @@
     "reused_source_node": "node_9d3351a5bcda2afb",
     "reused_chain_id": null,
     "baseline_untracked": [],
-    "baseline_git_head": "453559a3ac07787c2ea5420edfaaa025c1cf7729",
+    "baseline_git_head": "0326aa085add0a91841a974ad834b1df21e158fd",
     "blast_radius_estimate": {
       "files": 12,
       "lines": 960
@@ -67,9 +69,9 @@
       "cmm5emfao0huvqo34zuax9s6p",
       "cmm5epno80jq0qo33qglusykx",
       "cmm5f2dfr0ktrqo35q0azsmeg",
-      "cmm6jo9n40ds1qk35vbvwux27",
-      "cmm6kpk200mquqk36l10zr0eu",
-      "cmm6kemh80iwcqk34baa3j2sp"
+      "cmm6jq3l70fhdqk34n3jhf3vr",
+      "cmm6kjis20iq6qk33iata7tmg",
+      "cmm6j99kd0b4wqk352p74xlho"
     ],
     "hub_lessons": [
       {
@@ -100,43 +102,43 @@
         "source_node_id": "node_87fbdbfc2280"
       },
       {
-        "lesson_id": "cmm6jo9n40ds1qk35vbvwux27",
+        "lesson_id": "cmm6jq3l70fhdqk34n3jhf3vr",
         "lesson_type": "positive",
         "scenario": "success",
         "signals": [
-          "DNSResolution",
-          "NetworkPartition",
-          "ConnectionReset"
+          "MemoryLeak",
+          "OOMKilled",
+          "HeapOverflow"
         ],
-        "content": "When facing a `repair` intent, success often stems from recognizing a common or structural deviation from an",
-        "effectiveness": 0.94,
-        "source_node_id": "node_7af8bfa4fa76b215"
+        "content": "When the intent is \"repair\" and a specific malfunction or sub-optimal state is clearly signaled,",
+        "effectiveness": 0.96,
+        "source_node_id": "node_1ad1d7929231cf9b21_v2"
       },
       {
-        "lesson_id": "cmm6kpk200mquqk36l10zr0eu",
+        "lesson_id": "cmm6kjis20iq6qk33iata7tmg",
         "lesson_type": "positive",
         "scenario": "success",
         "signals": [
-          "SSLCertExpired",
-          "TLSFailed",
-          "CertChainBroken"
+          "MemoryLeak",
+          "OOMKilled",
+          "HeapOverflow"
         ],
-        "content": "When facing a clear signal of deviation or error, leveraging a dedicated `repair` gene proves highly effective because",
-        "effectiveness": 0.98,
-        "source_node_id": "node_323cc8be72a88a8e"
+        "content": "When facing a clear \"repair\" intent, success often stems from the direct application of a well-matched",
+        "effectiveness": 0.94,
+        "source_node_id": "node_ff6b819daeffb4aa"
       },
       {
-        "lesson_id": "cmm6kemh80iwcqk34baa3j2sp",
+        "lesson_id": "cmm6j99kd0b4wqk352p74xlho",
         "lesson_type": "positive",
         "scenario": "success",
         "signals": [
-          "DeadlockDetected",
-          "LockTimeout",
-          "ConcurrencyError"
+          "CircuitBreakerOpen",
+          "ServiceUnavailable",
+          "CascadeFailure"
         ],
-        "content": "When facing a `repair` intent and a recognized pattern of deviation, the success stemmed from directly applying",
-        "effectiveness": 0.94,
-        "source_node_id": "node_323cc8be72a88a8e"
+        "content": "When facing a `repair` intent, success often stems from identifying a specific, recurring failure pattern",
+        "effectiveness": 0.97,
+        "source_node_id": "node_a478d171cacffa61"
       }
     ]
   }
