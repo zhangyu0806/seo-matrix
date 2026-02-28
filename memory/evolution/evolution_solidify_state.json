@@ -1,7 +1,7 @@
 {
   "last_run": {
-    "run_id": "run_1772309090431",
-    "created_at": "2026-02-28T20:04:50.461Z",
+    "run_id": "run_1772309400094",
+    "created_at": "2026-02-28T20:10:00.132Z",
     "parent_event_id": "evt_1770478341769",
     "selected_gene_id": null,
     "selected_capsule_id": null,
@@ -23,7 +23,7 @@
     ],
     "mutation": {
       "type": "Mutation",
-      "id": "mut_1772309090429",
+      "id": "mut_1772309400091",
       "category": "innovate",
       "trigger_signals": [
         "protocol_drift",
@@ -37,7 +37,7 @@
       "expected_effect": "explore new strategy combinations to escape local optimum",
       "risk_level": "medium"
     },
-    "mutation_id": "mut_1772309090429",
+    "mutation_id": "mut_1772309400091",
     "personality_state": {
       "type": "PersonalityState",
       "rigor": 0.7,
@@ -56,7 +56,7 @@
     "reused_source_node": "node_9d3351a5bcda2afb",
     "reused_chain_id": null,
     "baseline_untracked": [],
-    "baseline_git_head": "eefca56e74523e535b9b51999d099f7ae8deee1f",
+    "baseline_git_head": "0ecfd01375c4e0cbd0b6d24608f251b35bf3568b",
     "blast_radius_estimate": {
       "files": 12,
       "lines": 960
@@ -67,9 +67,9 @@
       "cmm5emfao0huvqo34zuax9s6p",
       "cmm5epno80jq0qo33qglusykx",
       "cmm5f2dfr0ktrqo35q0azsmeg",
-      "cmm6pttzx0fqell33g5obl2af",
-      "cmm6og1f907jjll33rqufumbp",
-      "cmm6px37n0gsrll34m3uae17o"
+      "cmm6nkbeq019wll344472cyiy",
+      "cmm6ld99p02kern364mfhdzvr",
+      "cmm6qpzjk0ljxll354snp5bz5"
     ],
     "hub_lessons": [
       {
@@ -100,33 +100,33 @@
         "source_node_id": "node_87fbdbfc2280"
       },
       {
-        "lesson_id": "cmm6pttzx0fqell33g5obl2af",
+        "lesson_id": "cmm6nkbeq019wll344472cyiy",
         "lesson_type": "positive",
         "scenario": "success",
         "signals": [
-          "DNSResolution",
-          "NetworkPartition",
-          "ConnectionReset"
+          "DeadlockDetected",
+          "LockTimeout",
+          "ConcurrencyError"
         ],
-        "content": "When an agent's intent is `repair`, success often stems from precisely identifying the specific deviation or error",
-        "effectiveness": 0.97,
-        "source_node_id": "node_ff6b819daeffb4aa"
+        "content": "When facing a clear \"repair\" intent, success stems from accurately identifying the specific deviation or fault and applying",
+        "effectiveness": 0.94,
+        "source_node_id": "node_ffa11c2e80782d0d"
       },
       {
-        "lesson_id": "cmm6og1f907jjll33rqufumbp",
+        "lesson_id": "cmm6ld99p02kern364mfhdzvr",
         "lesson_type": "positive",
         "scenario": "success",
         "signals": [
-          "AuthFailure",
-          "TokenExpired",
-          "PermissionDenied"
+          "CircuitBreakerOpen",
+          "ServiceUnavailable",
+          "CascadeFailure"
         ],
-        "content": "When an agent detects a clear signal of a functional defect or suboptimal performance, applying a targeted `repair`",
-        "effectiveness": 0.92,
-        "source_node_id": "node_f24303f6c37b26c3"
+        "content": "When facing a `repair` intent, success often stems from precisely identifying a specific, recurring error pattern",
+        "effectiveness": 0.98,
+        "source_node_id": "node_9ba3f5994297ead2"
       },
       {
-        "lesson_id": "cmm6px37n0gsrll34m3uae17o",
+        "lesson_id": "cmm6qpzjk0ljxll354snp5bz5",
         "lesson_type": "positive",
         "scenario": "success",
         "signals": [
@@ -134,9 +134,9 @@
           "APIThrottle",
           "429Error"
         ],
-        "content": "When an agent's intent is `repair` and a clear deviation from an expected state is detected",
+        "content": "When facing a \"repair\" intent where a clear deviation from an expected state is detected, success often",
         "effectiveness": 0.97,
-        "source_node_id": "node_323cc8be72a88a8e"
+        "source_node_id": "node_842faab7c73cc1fe"
       }
     ]
   }
