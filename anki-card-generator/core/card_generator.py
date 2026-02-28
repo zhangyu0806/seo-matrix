@@ -142,59 +142,61 @@ class ClozeCardGenerator(CardGenerator):
     def generate(self, text: str, context: str, metadata: Dict) -> List[AnkiCard]:
         """从知识点生成填空卡"""
         cards = []
+        tags = metadata.get("tags", [])
+        source = metadata.get("source", "")
         
         # Anki填空格式: {{c1::答案}}
         cloze_text = self._create_cloze(text)
-        if cloze_text != text:
+        if cloze_text and cloze_text != text:
             cards.append(AnkiCard(
                 front=cloze_text,
                 back=text,
                 card_type="cloze",
-                tags=metadata.get("tags", []),
-                source=metadata.get("source", "")
+                tags=tags,
+                source=source
             ))
         
         return cards
     
     def _create_cloze(self, text: str) -> str:
-        """创建填空题"""
-        # 模式1: "XXX是YYY" → "{{c1::XXX}}是YYY"
-        match = re.match(r'^([\u4e00-\u9fa5\w]{2,10})(是|为|指)(.+)', text)
-        if match:
-            term = match.group(1)
-            rest = text[len(term):]
-            return f"{{{{c1::{term}}}}}{rest}"
+        """创建填空题 - 挖掉关键概念"""
         
-        # 模式2: "XXX分为YYY" → "{{c1::XXX}}分为YYY"
-        match = re.match(r'^([\u4e00-\u9fa5\w]{2,10})分为(.+)', text)
-        if match:
-            term = match.group(1)
-            rest = text[len(term):]
-            return f"{{{{c1::{term}}}}}{rest}"
+        # 模式1: "X是指Y" → "X是指{{c1::Y}}"
+        m = re.match(r'^(.+?是指)(.+)', text)
+        if m and len(m.group(2)) > 3:
+            return f"{m.group(1)}{{{{c1::{m.group(2)}}}}}"
         
-        # 模式3: "XXX包括YYY" → "{{c1::XXX}}包括YYY"
-        match = re.match(r'^([\u4e00-\u9fa5\w]{2,10})包括(.+)', text)
-        if match:
-            term = match.group(1)
-            rest = text[len(term):]
-            return f"{{{{c1::{term}}}}}{rest}"
+        # 模式2: "X包括Y" → "X包括{{c1::Y}}"
+        m = re.match(r'^(.+?包括)(.+)', text)
+        if m and len(m.group(2)) > 3:
+            return f"{m.group(1)}{{{{c1::{m.group(2)}}}}}"
         
-        # 模式4: "包括A, B, C" → "包括{{c1::A, B, C}}"
-        include_match = re.search(r'包括(.+)', text)
-        if include_match:
-            items = include_match.group(1)
-            if len(items) > 3 and len(items) < 50:
-                prefix = text[:include_match.start()]
-                return f"{prefix}包括{{{{c1::{items}}}}}"
+        # 模式3: "X分为Y" → "X分为{{c1::Y}}"
+        m = re.match(r'^(.+?分为)(.+)', text)
+        if m and len(m.group(2)) > 3:
+            return f"{m.group(1)}{{{{c1::{m.group(2)}}}}}"
         
-        # 默认: 挖第一个词
-        words = re.findall(r'([\u4e00-\u9fa5]{2,6})', text)
-        if len(words) >= 2:
-            first_word = words[0]
-            rest = text[len(first_word):]
-            return f"{{{{c1::{first_word}}}}}{rest}"
+        # 模式4: "X的特点是Y" → "X的特点是{{c1::Y}}"
+        m = re.match(r'^(.+?的特点是)(.+)', text)
+        if m and len(m.group(2)) > 3:
+            return f"{m.group(1)}{{{{c1::{m.group(2)}}}}}"
         
-        return text
+        # 模式5: "X的作用是Y" → "X的作用是{{c1::Y}}"
+        m = re.match(r'^(.+?的作用是)(.+)', text)
+        if m and len(m.group(2)) > 3:
+            return f"{m.group(1)}{{{{c1::{m.group(2)}}}}}"
+        
+        # 模式6: "定义：X是Y" → "定义：{{c1::X是Y}}"
+        m = re.match(r'^(定义[：:]\s*)(.+)', text)
+        if m:
+            return f"{m.group(1)}{{{{c1::{m.group(2)}}}}}"
+        
+        # 模式7: "X是Y"（通用） → "{{c1::X}}是Y"
+        m = re.match(r'^(.+?)是(.{5,})', text)
+        if m and 2 <= len(m.group(1)) <= 20:
+            return f"{{{{c1::{m.group(1)}}}}}是{m.group(2)}"
+        
+        return ""
 
 
 class ConceptCardGenerator(CardGenerator):
@@ -203,36 +205,51 @@ class ConceptCardGenerator(CardGenerator):
     def generate(self, text: str, context: str, metadata: Dict) -> List[AnkiCard]:
         """从知识点生成概念卡"""
         cards = []
+        tags = metadata.get("tags", [])
+        source = metadata.get("source", "")
         
         # 提取概念和解释
-        concept = self._extract_concept(text)
-        explanation = self._extract_explanation(text)
+        concept, explanation = self._split_concept(text)
         
-        if concept and explanation:
+        if concept and explanation and len(explanation) > 5:
             cards.append(AnkiCard(
-                front=concept,
+                front=f"📖 {concept}",
                 back=explanation,
                 card_type="concept",
-                tags=metadata.get("tags", []),
-                source=metadata.get("source", "")
+                tags=tags,
+                source=source
             ))
         
         return cards
     
-    def _extract_concept(self, text: str) -> str:
-        """提取概念"""
-        match = re.search(r'^(.{2,10}?)(?:是|为|指|：)', text)
-        if match:
-            return match.group(1)
-        return ""
-    
-    def _extract_explanation(self, text: str) -> str:
-        """提取解释"""
-        # 去掉概念部分，保留解释
-        match = re.match(r'^.{2,10?}(?:是|为|指|：)(.+)', text)
-        if match:
-            return match.group(1).strip()
-        return text
+    def _split_concept(self, text: str):
+        """将文本拆分为概念+解释"""
+        # "定义：X是Y" → (X, Y)
+        m = re.match(r'定义[：:]\s*(.+?)(?:是指|是)(.+)', text)
+        if m:
+            return m.group(1), m.group(2)
+        
+        # "X是指Y" → (X, Y)
+        m = re.match(r'^(.+?)是指(.+)', text)
+        if m and 2 <= len(m.group(1)) <= 20:
+            return m.group(1), m.group(2)
+        
+        # "X是Y" → (X, Y)
+        m = re.match(r'^(.+?)是(.{5,})', text)
+        if m and 2 <= len(m.group(1)) <= 20:
+            return m.group(1), text
+        
+        # "X包括Y" → (X, Y)
+        m = re.match(r'^(.+?)包括(.+)', text)
+        if m and 2 <= len(m.group(1)) <= 20:
+            return m.group(1), text
+        
+        # "X分为Y" → (X, Y)
+        m = re.match(r'^(.+?)分为(.+)', text)
+        if m and 2 <= len(m.group(1)) <= 20:
+            return m.group(1), text
+        
+        return "", ""
 
 
 class AnkiCardGenerator:
