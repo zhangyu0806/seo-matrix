@@ -49,10 +49,10 @@ def cmd_excel_clean(args):
     
     df_cleaned = cleaner.apply_all_cleaning(
         df,
-        remove_dup=not args.no_dup,
-        remove_empty=not args.no_empty,
-        standardize_date=not args.no_date,
-        standardize_phone=not args.no_phone
+        remove_dup=args.remove_dup,
+        remove_empty=args.remove_empty,
+        standardize_date=args.standardize_date,
+        standardize_phone=args.standardize_phone
     )
     
     if args.output:
