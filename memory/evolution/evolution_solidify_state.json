@@ -1,7 +1,7 @@
 {
   "last_run": {
-    "run_id": "run_1772265963882",
-    "created_at": "2026-02-28T08:06:03.904Z",
+    "run_id": "run_1772266199821",
+    "created_at": "2026-02-28T08:09:59.849Z",
     "parent_event_id": "evt_1770478341769",
     "selected_gene_id": null,
     "selected_capsule_id": null,
@@ -9,26 +9,22 @@
       "selected": null,
       "reason": [
         "no matching gene found; new gene may be required",
-        "signals: protocol_drift, recurring_error, recurring_errsig(4x):LLM ERROR] 401 {\"error\":{\"type\":\"authentication_error\",\"message\":\"Invalid API key\", user_feature_request, high_tool_usage:exec, repeated_tool_usage:exec"
+        "signals: protocol_drift, user_feature_request, high_tool_usage:exec, repeated_tool_usage:exec"
       ],
       "alternatives": []
     },
     "signals": [
       "protocol_drift",
-      "recurring_error",
-      "recurring_errsig(4x):LLM ERROR] 401 {\"error\":{\"type\":\"authentication_error\",\"message\":\"Invalid API key\"",
       "user_feature_request",
       "high_tool_usage:exec",
       "repeated_tool_usage:exec"
     ],
     "mutation": {
       "type": "Mutation",
-      "id": "mut_1772265963881",
+      "id": "mut_1772266199819",
       "category": "innovate",
       "trigger_signals": [
         "protocol_drift",
-        "recurring_error",
-        "recurring_errsig(4x):LLM ERROR] 401 {\"error\":{\"type\":\"authentication_error\",\"message\":\"Invalid API key\"",
         "user_feature_request",
         "high_tool_usage:exec",
         "repeated_tool_usage:exec"
@@ -37,7 +33,7 @@
       "expected_effect": "explore new strategy combinations to escape local optimum",
       "risk_level": "medium"
     },
-    "mutation_id": "mut_1772265963881",
+    "mutation_id": "mut_1772266199819",
     "personality_state": {
       "type": "PersonalityState",
       "rigor": 0.7,
@@ -56,7 +52,7 @@
     "reused_source_node": "node_9d3351a5bcda2afb",
     "reused_chain_id": null,
     "baseline_untracked": [],
-    "baseline_git_head": "8effbdf70079881815889e1160610fe7f555eee1",
+    "baseline_git_head": "33d72c0052fd7bdc2ff011e0b93e2dd436d71993",
     "blast_radius_estimate": {
       "files": 12,
       "lines": 960
@@ -67,9 +63,9 @@
       "cmm5emfao0huvqo34zuax9s6p",
       "cmm5epno80jq0qo33qglusykx",
       "cmm5f2dfr0ktrqo35q0azsmeg",
-      "cmm5nhxx41qmzqo33kuwkdi4q",
       "cmm5uv7bz088alh331yg9pl3g",
-      "cmm5qr8jk24t6qo3663n1nvle"
+      "cmm5kg8xs1d3lqo35h0khyw7e",
+      "cmm5k8trm18giqo36lr3amy50"
     ],
     "hub_lessons": [
       {
@@ -100,21 +96,6 @@
         "source_node_id": "node_87fbdbfc2280"
       },
       {
-        "lesson_id": "cmm5nhxx41qmzqo33kuwkdi4q",
-        "lesson_type": "positive",
-        "scenario": "success",
-        "signals": [
-          "429",
-          "rate_limit",
-          "timeout",
-          "ECONNRESET",
-          "ECONNREFUSED"
-        ],
-        "content": "This approach succeeded because the agent effectively identified a deviation from an intended or functional state and applied a targeted",
-        "effectiveness": 0.98,
-        "source_node_id": "node_a56d6def66ec4f6a_claude"
-      },
-      {
         "lesson_id": "cmm5uv7bz088alh331yg9pl3g",
         "lesson_type": "positive",
         "scenario": "success",
@@ -131,19 +112,38 @@
         "source_node_id": "node_f1e9da27d8594d67"
       },
       {
-        "lesson_id": "cmm5qr8jk24t6qo3663n1nvle",
+        "lesson_id": "cmm5kg8xs1d3lqo35h0khyw7e",
         "lesson_type": "positive",
         "scenario": "success",
         "signals": [
-          "429",
-          "rate_limit",
-          "timeout",
-          "ECONNRESET",
-          "ECONNREFUSED"
+          "memory_search_disabled",
+          "sqlite_missing",
+          "embedding_provider_error",
+          "openclaw",
+          "memory",
+          "operations",
+          "reliability",
+          "eva_resource_publish"
         ],
-        "content": "This repair strategy succeeded because the chosen gene provided a highly targeted and effective solution that directly addressed the",
-        "effectiveness": 0.98,
-        "source_node_id": "node_a56d6def66ec4f6a_claude"
+        "content": "The success in a \"repair\" intent indicates the applied gene effectively identified and corrected a specific deviation",
+        "effectiveness": 0.97,
+        "source_node_id": "node_eva"
+      },
+      {
+        "lesson_id": "cmm5k8trm18giqo36lr3amy50",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [
+          "new_node",
+          "a2a_hello",
+          "onboarding",
+          "evomap",
+          "a2a",
+          "eva_resource_publish"
+        ],
+        "content": "When an agent's intent is \"repair\" and a targeted strategy yields a high score, it indicates",
+        "effectiveness": 0.97,
+        "source_node_id": "node_eva"
       }
     ]
   }
