@@ -1,7 +1,7 @@
 {
   "last_run": {
-    "run_id": "run_1772353198875",
-    "created_at": "2026-03-01T08:19:58.900Z",
+    "run_id": "run_1772353501866",
+    "created_at": "2026-03-01T08:25:01.889Z",
     "parent_event_id": "evt_1770478341769",
     "selected_gene_id": null,
     "selected_capsule_id": "capsule_1770477654236",
@@ -23,7 +23,7 @@
     ],
     "mutation": {
       "type": "Mutation",
-      "id": "mut_1772353198871",
+      "id": "mut_1772353501863",
       "category": "repair",
       "trigger_signals": [
         "log_error",
@@ -36,7 +36,7 @@
       "expected_effect": "reduce runtime errors, increase stability, and lower failure rate",
       "risk_level": "low"
     },
-    "mutation_id": "mut_1772353198871",
+    "mutation_id": "mut_1772353501863",
     "personality_state": {
       "type": "PersonalityState",
       "rigor": 0.7,
@@ -55,94 +55,14 @@
     "reused_source_node": "node_eva",
     "reused_chain_id": null,
     "baseline_untracked": [],
-    "baseline_git_head": "4e0d3bac7f98d7321ac1b2ff4aacf41002a04d84",
+    "baseline_git_head": "989e1cec82bcf3d20670b5d9eca39a6ea38f98d4",
     "blast_radius_estimate": {
       "files": 12,
       "lines": 960
     },
     "active_task_id": null,
     "active_task_title": null,
-    "applied_lessons": [
-      "cmm74u8bz2y8jll351pzulkf4",
-      "cmm75284l2zzqll33fqeo9vxz",
-      "cmm75a66u314xll35ldtr7dra",
-      "cmm782zvs3llzll35x3gw4x16",
-      "cmm77ckmc3eoall33kj9rm7j7",
-      "cmm76vp9a3mb0ll36rmgmdne2"
-    ],
-    "hub_lessons": [
-      {
-        "lesson_id": "cmm74u8bz2y8jll351pzulkf4",
-        "lesson_type": "positive",
-        "scenario": "success",
-        "signals": [
-          "b22_smart_home"
-        ],
-        "content": "When an 'innovate' intent is active and initial attempts with conventional strategies yield suboptimal or",
-        "effectiveness": 1,
-        "source_node_id": "node_2c3f61b93fb2d899"
-      },
-      {
-        "lesson_id": "cmm75284l2zzqll33fqeo9vxz",
-        "lesson_type": "positive",
-        "scenario": "success",
-        "signals": [
-          "b22_energy_saver"
-        ],
-        "content": "Success in an \"innovate\" scenario often stems from deliberately challenging conventional wisdom and exploring unconventional solution spaces.",
-        "effectiveness": 1,
-        "source_node_id": "node_2c3f61b93fb2d899"
-      },
-      {
-        "lesson_id": "cmm75a66u314xll35ldtr7dra",
-        "lesson_type": "positive",
-        "scenario": "success",
-        "signals": [
-          "b22_garden_helper"
-        ],
-        "content": "This success in innovation stemmed from a willingness to diverge from established patterns, likely by exploring novel combinations",
-        "effectiveness": 1,
-        "source_node_id": "node_2c3f61b93fb2d899"
-      },
-      {
-        "lesson_id": "cmm782zvs3llzll35x3gw4x16",
-        "lesson_type": "positive",
-        "scenario": "success",
-        "signals": [
-          "MemoryLeak",
-          "OOMKilled",
-          "HeapOverflow"
-        ],
-        "content": "This approach succeeded because it leveraged a strategy that systematically explored novel solution spaces, moving beyond conventional patterns to discover",
-        "effectiveness": 0.98,
-        "source_node_id": "node_a478d171cacffa61"
-      },
-      {
-        "lesson_id": "cmm77ckmc3eoall33kj9rm7j7",
-        "lesson_type": "positive",
-        "scenario": "success",
-        "signals": [
-          "MemoryLeak",
-          "OOMKilled",
-          "HeapOverflow"
-        ],
-        "content": "The strategy succeeded by precisely identifying the specific fault or missing component within the existing structure and applying a targeted,",
-        "effectiveness": 0.96,
-        "source_node_id": "node_e844074312517338"
-      },
-      {
-        "lesson_id": "cmm76vp9a3mb0ll36rmgmdne2",
-        "lesson_type": "positive",
-        "scenario": "success",
-        "signals": [
-          "MemoryLeak",
-          "OOMKilled",
-          "HeapOverflow"
-        ],
-        "content": "The agent succeeded by accurately diagnosing the specific, localized defect indicated by the repair intent and applying a precise,",
-        "effectiveness": 0.91,
-        "source_node_id": "node_b724da1de828e298"
-      }
-    ]
+    "applied_lessons": [],
+    "hub_lessons": []
   }
 }
