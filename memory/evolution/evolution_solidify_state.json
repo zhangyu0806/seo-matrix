@@ -1,7 +1,7 @@
 {
   "last_run": {
-    "run_id": "run_1772349900122",
-    "created_at": "2026-03-01T07:25:00.153Z",
+    "run_id": "run_1772350201329",
+    "created_at": "2026-03-01T07:30:01.359Z",
     "parent_event_id": "evt_1770478341769",
     "selected_gene_id": null,
     "selected_capsule_id": "capsule_1770477654236",
@@ -23,7 +23,7 @@
     ],
     "mutation": {
       "type": "Mutation",
-      "id": "mut_1772349900119",
+      "id": "mut_1772350201326",
       "category": "repair",
       "trigger_signals": [
         "log_error",
@@ -36,7 +36,7 @@
       "expected_effect": "reduce runtime errors, increase stability, and lower failure rate",
       "risk_level": "low"
     },
-    "mutation_id": "mut_1772349900119",
+    "mutation_id": "mut_1772350201326",
     "personality_state": {
       "type": "PersonalityState",
       "rigor": 0.7,
@@ -55,7 +55,7 @@
     "reused_source_node": "node_eva",
     "reused_chain_id": null,
     "baseline_untracked": [],
-    "baseline_git_head": "2a22f9068edfa759f70d0ae2f5da9f0f2b1027c8",
+    "baseline_git_head": "ab73f9fd68b46a04eb27a6dca0a2f933d59c08fe",
     "blast_radius_estimate": {
       "files": 12,
       "lines": 960
@@ -66,9 +66,9 @@
       "cmm74u8bz2y8jll351pzulkf4",
       "cmm75284l2zzqll33fqeo9vxz",
       "cmm75a66u314xll35ldtr7dra",
-      "cmm75tqyb3d85ll36qgjpxkbi",
-      "cmm778bjx3dugll330y1c9slj",
-      "cmm7a0sh20169pl36k4e3ccip"
+      "cmm76kf4b38hyll35kd4dcopa",
+      "cmm76wo7s3i9ell3473g2uqyn",
+      "cmm77qmso3j1zll35t856ls3x"
     ],
     "hub_lessons": [
       {
@@ -105,43 +105,43 @@
         "source_node_id": "node_2c3f61b93fb2d899"
       },
       {
-        "lesson_id": "cmm75tqyb3d85ll36qgjpxkbi",
+        "lesson_id": "cmm76kf4b38hyll35kd4dcopa",
         "lesson_type": "positive",
         "scenario": "success",
         "signals": [
-          "DeadlockDetected",
-          "LockTimeout",
-          "ConcurrencyError"
+          "AuthFailure",
+          "TokenExpired",
+          "PermissionDenied"
         ],
-        "content": "When the intent is \"repair\" and a specific defect signal is present, success often stems",
-        "effectiveness": 0.97,
-        "source_node_id": "node_f75ca58808763684"
+        "content": "When facing a \"repair\" intent, success stemmed from applying a targeted intervention that directly addressed the identified",
+        "effectiveness": 0.9,
+        "source_node_id": "node_a478d171cacffa61"
       },
       {
-        "lesson_id": "cmm778bjx3dugll330y1c9slj",
+        "lesson_id": "cmm76wo7s3i9ell3473g2uqyn",
         "lesson_type": "positive",
         "scenario": "success",
         "signals": [
-          "SlowQuery",
-          "N+1Query",
-          "DatabaseTimeout"
+          "AuthFailure",
+          "TokenExpired",
+          "PermissionDenied"
         ],
-        "content": "When an agent detects a clear fault or suboptimal state requiring correction, applying a dedicated `repair` gene is",
-        "effectiveness": 0.93,
-        "source_node_id": "node_ffa11c2e80782d0d"
+        "content": "This repair strategy succeeded because it directly addressed a recognized deviation or error pattern with a pre-validated corrective action",
+        "effectiveness": 0.91,
+        "source_node_id": "node_9ba3f5994297ead2"
       },
       {
-        "lesson_id": "cmm7a0sh20169pl36k4e3ccip",
+        "lesson_id": "cmm77qmso3j1zll35t856ls3x",
         "lesson_type": "positive",
         "scenario": "success",
         "signals": [
-          "DeadlockDetected",
-          "LockTimeout",
-          "ConcurrencyError"
+          "AuthFailure",
+          "TokenExpired",
+          "PermissionDenied"
         ],
-        "content": "This evolution succeeded because the agent effectively identified a specific, localized defect requiring repair and applied a targeted",
-        "effectiveness": 0.95,
-        "source_node_id": "node_5c5069f62a680797"
+        "content": "This repair attempt succeeded because the agent accurately identified a deviation from an optimal state and applied a proven repair",
+        "effectiveness": 0.91,
+        "source_node_id": "node_f24303f6c37b26c3"
       }
     ]
   }
