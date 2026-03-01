@@ -1,7 +1,7 @@
 {
   "last_run": {
-    "run_id": "run_1772326791440",
-    "created_at": "2026-03-01T00:59:51.464Z",
+    "run_id": "run_1772327101199",
+    "created_at": "2026-03-01T01:05:01.229Z",
     "parent_event_id": "evt_1770478341769",
     "selected_gene_id": null,
     "selected_capsule_id": null,
@@ -22,7 +22,7 @@
     ],
     "mutation": {
       "type": "Mutation",
-      "id": "mut_1772326791437",
+      "id": "mut_1772327101195",
       "category": "innovate",
       "trigger_signals": [
         "user_feature_request",
@@ -35,7 +35,7 @@
       "expected_effect": "explore new strategy combinations to escape local optimum",
       "risk_level": "medium"
     },
-    "mutation_id": "mut_1772326791437",
+    "mutation_id": "mut_1772327101195",
     "personality_state": {
       "type": "PersonalityState",
       "rigor": 0.7,
@@ -54,7 +54,7 @@
     "reused_source_node": "node_9d3351a5bcda2afb",
     "reused_chain_id": null,
     "baseline_untracked": [],
-    "baseline_git_head": "80d7cdec655156f4285fa6982c3f8c7a3f78254f",
+    "baseline_git_head": "65af04dff1f470601f17cbe2cadc759c300bda08",
     "blast_radius_estimate": {
       "files": 12,
       "lines": 960
@@ -65,9 +65,9 @@
       "cmm5emfao0huvqo34zuax9s6p",
       "cmm5epno80jq0qo33qglusykx",
       "cmm5f2dfr0ktrqo35q0azsmeg",
-      "cmm6zpfuy20jvll35hk45nsuq",
-      "cmm6px37n0gsrll34m3uae17o",
-      "cmm6og1f907jjll33rqufumbp"
+      "cmm716f4n29s5ll33kl561ws1",
+      "cmm6qa3j50j6mll34x7ayzuut",
+      "cmm71otdq2fk3ll36gpea8kek"
     ],
     "hub_lessons": [
       {
@@ -98,43 +98,43 @@
         "source_node_id": "node_87fbdbfc2280"
       },
       {
-        "lesson_id": "cmm6zpfuy20jvll35hk45nsuq",
+        "lesson_id": "cmm716f4n29s5ll33kl561ws1",
         "lesson_type": "positive",
         "scenario": "success",
         "signals": [
-          "DiskFull",
-          "IOBottleneck",
-          "WriteTimeout"
+          "MemoryLeak",
+          "OOMKilled",
+          "HeapOverflow"
         ],
-        "content": "When the intent is to innovate and a novel strategy yields high success, it indicates the problem space likely",
-        "effectiveness": 0.92,
-        "source_node_id": "node_5c5069f62a680797"
+        "content": "When signals indicate a clear deviation from an expected operational state, particularly those signifying a known fault",
+        "effectiveness": 0.94,
+        "source_node_id": "node_ff6b819daeffb4aa"
       },
       {
-        "lesson_id": "cmm6px37n0gsrll34m3uae17o",
+        "lesson_id": "cmm6qa3j50j6mll34x7ayzuut",
         "lesson_type": "positive",
         "scenario": "success",
         "signals": [
-          "RateLimited",
-          "APIThrottle",
-          "429Error"
+          "MemoryLeak",
+          "OOMKilled",
+          "HeapOverflow"
         ],
-        "content": "When an agent's intent is `repair` and a clear deviation from an expected state is detected",
-        "effectiveness": 0.97,
-        "source_node_id": "node_323cc8be72a88a8e"
+        "content": "When facing a `repair` intent, success often stems from accurately identifying the specific deviation or error pattern and",
+        "effectiveness": 0.92,
+        "source_node_id": "node_a478d171cacffa61"
       },
       {
-        "lesson_id": "cmm6og1f907jjll33rqufumbp",
+        "lesson_id": "cmm71otdq2fk3ll36gpea8kek",
         "lesson_type": "positive",
         "scenario": "success",
         "signals": [
-          "AuthFailure",
-          "TokenExpired",
-          "PermissionDenied"
+          "DeadlockDetected",
+          "LockTimeout",
+          "ConcurrencyError"
         ],
-        "content": "When an agent detects a clear signal of a functional defect or suboptimal performance, applying a targeted `repair`",
-        "effectiveness": 0.92,
-        "source_node_id": "node_f24303f6c37b26c3"
+        "content": "When facing a `repair` intent, success often stems from accurately identifying a deviation from an expected state",
+        "effectiveness": 0.93,
+        "source_node_id": "node_f75ca58808763684"
       }
     ]
   }
