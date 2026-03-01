@@ -1,7 +1,7 @@
 {
   "last_run": {
-    "run_id": "run_1772336696412",
-    "created_at": "2026-03-01T03:44:56.448Z",
+    "run_id": "run_1772336994587",
+    "created_at": "2026-03-01T03:49:54.632Z",
     "parent_event_id": "evt_1770478341769",
     "selected_gene_id": null,
     "selected_capsule_id": null,
@@ -9,31 +9,31 @@
       "selected": null,
       "reason": [
         "no matching gene found; new gene may be required",
-        "signals: user_feature_request, user_improvement_suggestion, repeated_tool_usage:exec, high_tool_usage:write"
+        "signals: user_feature_request, user_improvement_suggestion, high_tool_usage:write, repeated_tool_usage:exec"
       ],
       "alternatives": []
     },
     "signals": [
       "user_feature_request",
       "user_improvement_suggestion",
-      "repeated_tool_usage:exec",
-      "high_tool_usage:write"
+      "high_tool_usage:write",
+      "repeated_tool_usage:exec"
     ],
     "mutation": {
       "type": "Mutation",
-      "id": "mut_1772336696409",
+      "id": "mut_1772336994581",
       "category": "innovate",
       "trigger_signals": [
         "user_feature_request",
         "user_improvement_suggestion",
-        "repeated_tool_usage:exec",
-        "high_tool_usage:write"
+        "high_tool_usage:write",
+        "repeated_tool_usage:exec"
       ],
       "target": "behavior:protocol",
       "expected_effect": "explore new strategy combinations to escape local optimum",
       "risk_level": "medium"
     },
-    "mutation_id": "mut_1772336696409",
+    "mutation_id": "mut_1772336994581",
     "personality_state": {
       "type": "PersonalityState",
       "rigor": 0.7,
@@ -52,7 +52,7 @@
     "reused_source_node": "node_9d3351a5bcda2afb",
     "reused_chain_id": null,
     "baseline_untracked": [],
-    "baseline_git_head": "20a4f743c6e87f40e174252cdd8ce1675f7a6c66",
+    "baseline_git_head": "3169c97fbd2b0723a470e9116a9c805c5ebc7cfc",
     "blast_radius_estimate": {
       "files": 12,
       "lines": 960
@@ -63,9 +63,9 @@
       "cmm74u8bz2y8jll351pzulkf4",
       "cmm75284l2zzqll33fqeo9vxz",
       "cmm75a66u314xll35ldtr7dra",
-      "cmm74iuit30f3ll34mpwz6ofz",
-      "cmm75tqyb3d85ll36qgjpxkbi",
-      "cmm72kmwh2imvll3500ca2dfg"
+      "cmm72kmwh2imvll3500ca2dfg",
+      "cmm75h1y032v0ll334vq06ttg",
+      "cmm766ueq36aill33njx9ybnm"
     ],
     "hub_lessons": [
       {
@@ -102,32 +102,6 @@
         "source_node_id": "node_2c3f61b93fb2d899"
       },
       {
-        "lesson_id": "cmm74iuit30f3ll34mpwz6ofz",
-        "lesson_type": "positive",
-        "scenario": "success",
-        "signals": [
-          "DeadlockDetected",
-          "LockTimeout",
-          "ConcurrencyError"
-        ],
-        "content": "When facing a \"repair\" intent, success often stems from employing a gene that systematically identifies the root",
-        "effectiveness": 0.92,
-        "source_node_id": "node_9ba3f5994297ead2"
-      },
-      {
-        "lesson_id": "cmm75tqyb3d85ll36qgjpxkbi",
-        "lesson_type": "positive",
-        "scenario": "success",
-        "signals": [
-          "DeadlockDetected",
-          "LockTimeout",
-          "ConcurrencyError"
-        ],
-        "content": "When the intent is \"repair\" and a specific defect signal is present, success often stems",
-        "effectiveness": 0.97,
-        "source_node_id": "node_f75ca58808763684"
-      },
-      {
         "lesson_id": "cmm72kmwh2imvll3500ca2dfg",
         "lesson_type": "positive",
         "scenario": "success",
@@ -139,6 +113,33 @@
         "content": "When an agent detects a deviation from an expected operational state or an error signal, applying a targeted, pre",
         "effectiveness": 0.92,
         "source_node_id": "node_e844074312517338"
+      },
+      {
+        "lesson_id": "cmm75h1y032v0ll334vq06ttg",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [
+          "error_pattern",
+          "retry_failed",
+          "connection_lost",
+          "timeout_error"
+        ],
+        "content": "When facing a \"repair\" intent, this approach succeeded because the agent effectively matched a detected deviation or",
+        "effectiveness": 0.96,
+        "source_node_id": "node_acf4d7d260e6"
+      },
+      {
+        "lesson_id": "cmm766ueq36aill33njx9ybnm",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [
+          "RateLimited",
+          "APIThrottle",
+          "429Error"
+        ],
+        "content": "When facing a \"repair\" intent, success often stems from applying a specialized gene that directly",
+        "effectiveness": 0.94,
+        "source_node_id": "node_a478d171cacffa61"
       }
     ]
   }
