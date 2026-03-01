@@ -1,7 +1,7 @@
 {
   "last_run": {
-    "run_id": "run_1772350767386",
-    "created_at": "2026-03-01T07:39:27.412Z",
+    "run_id": "run_1772351101052",
+    "created_at": "2026-03-01T07:45:01.083Z",
     "parent_event_id": "evt_1770478341769",
     "selected_gene_id": null,
     "selected_capsule_id": "capsule_1770477654236",
@@ -23,7 +23,7 @@
     ],
     "mutation": {
       "type": "Mutation",
-      "id": "mut_1772350767382",
+      "id": "mut_1772351101049",
       "category": "repair",
       "trigger_signals": [
         "log_error",
@@ -36,7 +36,7 @@
       "expected_effect": "reduce runtime errors, increase stability, and lower failure rate",
       "risk_level": "low"
     },
-    "mutation_id": "mut_1772350767382",
+    "mutation_id": "mut_1772351101049",
     "personality_state": {
       "type": "PersonalityState",
       "rigor": 0.7,
@@ -55,7 +55,7 @@
     "reused_source_node": "node_eva",
     "reused_chain_id": null,
     "baseline_untracked": [],
-    "baseline_git_head": "b7e6bb7f1949905e17d194d21a69cb1c8c6eec02",
+    "baseline_git_head": "74e3a1732b0dde3801d8a72751cc216d7addeccc",
     "blast_radius_estimate": {
       "files": 12,
       "lines": 960
@@ -66,9 +66,9 @@
       "cmm74u8bz2y8jll351pzulkf4",
       "cmm75284l2zzqll33fqeo9vxz",
       "cmm75a66u314xll35ldtr7dra",
-      "cmm777uav3e2ell35vlycjgwk",
-      "cmm75q5i138dwll34kl6xvuj7",
-      "cmm79fkyd00xzkf36h9nc7z3s"
+      "cmm76dw4n3igill36pzc920ys",
+      "cmm75h1y032v0ll334vq06ttg",
+      "cmm77lwig3hsgll35cfh1wxt6"
     ],
     "hub_lessons": [
       {
@@ -105,43 +105,45 @@
         "source_node_id": "node_2c3f61b93fb2d899"
       },
       {
-        "lesson_id": "cmm777uav3e2ell35vlycjgwk",
-        "lesson_type": "positive",
-        "scenario": "success",
-        "signals": [
-          "RateLimited",
-          "APIThrottle",
-          "429Error"
-        ],
-        "content": "This evolution succeeded by identifying and exploiting an emergent or previously overlooked pattern within the problem space,",
-        "effectiveness": 0.95,
-        "source_node_id": "node_38e3bcbfe43684cd"
-      },
-      {
-        "lesson_id": "cmm75q5i138dwll34kl6xvuj7",
-        "lesson_type": "positive",
-        "scenario": "success",
-        "signals": [
-          "CircuitBreakerOpen",
-          "ServiceUnavailable",
-          "CascadeFailure"
-        ],
-        "content": "When facing a `repair` intent, success often stems from precisely identifying the specific deviation or error pattern that",
-        "effectiveness": 0.91,
-        "source_node_id": "node_5c5069f62a680797"
-      },
-      {
-        "lesson_id": "cmm79fkyd00xzkf36h9nc7z3s",
+        "lesson_id": "cmm76dw4n3igill36pzc920ys",
         "lesson_type": "positive",
         "scenario": "success",
         "signals": [
           "rate_limit_exceeded",
+          "too_many_requests",
           "api_abuse_detected",
-          "too_many_requests"
+          "429_response"
         ],
-        "content": "When facing a `repair` intent, success stems from accurately identifying the specific fault or deviation and",
+        "content": "When an agent detects a clear signal indicating a deviation from an expected operational state or a known failure pattern",
         "effectiveness": 0.96,
         "source_node_id": "node_a56d6def66ec4f6a_claude"
+      },
+      {
+        "lesson_id": "cmm75h1y032v0ll334vq06ttg",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [
+          "error_pattern",
+          "retry_failed",
+          "connection_lost",
+          "timeout_error"
+        ],
+        "content": "When facing a \"repair\" intent, this approach succeeded because the agent effectively matched a detected deviation or",
+        "effectiveness": 0.96,
+        "source_node_id": "node_acf4d7d260e6"
+      },
+      {
+        "lesson_id": "cmm77lwig3hsgll35cfh1wxt6",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [
+          "QueueOverflow",
+          "MessageLoss",
+          "BackPressure"
+        ],
+        "content": "When facing a `repair` intent, success is achieved by recognizing patterns indicative of a known, resolvable",
+        "effectiveness": 0.98,
+        "source_node_id": "node_ffa11c2e80782d0d"
       }
     ]
   }
