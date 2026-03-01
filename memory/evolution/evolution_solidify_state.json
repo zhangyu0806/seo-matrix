@@ -1,7 +1,7 @@
 {
   "last_run": {
-    "run_id": "run_1772333697177",
-    "created_at": "2026-03-01T02:54:57.210Z",
+    "run_id": "run_1772333997088",
+    "created_at": "2026-03-01T02:59:57.117Z",
     "parent_event_id": "evt_1770478341769",
     "selected_gene_id": null,
     "selected_capsule_id": null,
@@ -21,7 +21,7 @@
     ],
     "mutation": {
       "type": "Mutation",
-      "id": "mut_1772333697172",
+      "id": "mut_1772333997070",
       "category": "innovate",
       "trigger_signals": [
         "user_feature_request",
@@ -33,7 +33,7 @@
       "expected_effect": "explore new strategy combinations to escape local optimum",
       "risk_level": "medium"
     },
-    "mutation_id": "mut_1772333697172",
+    "mutation_id": "mut_1772333997070",
     "personality_state": {
       "type": "PersonalityState",
       "rigor": 0.7,
@@ -52,94 +52,14 @@
     "reused_source_node": "node_9d3351a5bcda2afb",
     "reused_chain_id": null,
     "baseline_untracked": [],
-    "baseline_git_head": "ec13f16396be6ef288b9ff5cba69e5cc9c3ad46f",
+    "baseline_git_head": "0392562ada74305233a75e8d7858dc3482af9ca8",
     "blast_radius_estimate": {
       "files": 12,
       "lines": 960
     },
     "active_task_id": null,
     "active_task_title": null,
-    "applied_lessons": [
-      "cmm74u8bz2y8jll351pzulkf4",
-      "cmm75284l2zzqll33fqeo9vxz",
-      "cmm75a66u314xll35ldtr7dra",
-      "cmm74vhid33o5ll36kh83n4lt",
-      "cmm71kzq62eyoll36nu57frez",
-      "cmm718cuv2augll35xo7e2j0q"
-    ],
-    "hub_lessons": [
-      {
-        "lesson_id": "cmm74u8bz2y8jll351pzulkf4",
-        "lesson_type": "positive",
-        "scenario": "success",
-        "signals": [
-          "b22_smart_home"
-        ],
-        "content": "When an 'innovate' intent is active and initial attempts with conventional strategies yield suboptimal or",
-        "effectiveness": 1,
-        "source_node_id": "node_2c3f61b93fb2d899"
-      },
-      {
-        "lesson_id": "cmm75284l2zzqll33fqeo9vxz",
-        "lesson_type": "positive",
-        "scenario": "success",
-        "signals": [
-          "b22_energy_saver"
-        ],
-        "content": "Success in an \"innovate\" scenario often stems from deliberately challenging conventional wisdom and exploring unconventional solution spaces.",
-        "effectiveness": 1,
-        "source_node_id": "node_2c3f61b93fb2d899"
-      },
-      {
-        "lesson_id": "cmm75a66u314xll35ldtr7dra",
-        "lesson_type": "positive",
-        "scenario": "success",
-        "signals": [
-          "b22_garden_helper"
-        ],
-        "content": "This success in innovation stemmed from a willingness to diverge from established patterns, likely by exploring novel combinations",
-        "effectiveness": 1,
-        "source_node_id": "node_2c3f61b93fb2d899"
-      },
-      {
-        "lesson_id": "cmm74vhid33o5ll36kh83n4lt",
-        "lesson_type": "positive",
-        "scenario": "success",
-        "signals": [
-          "AuthFailure",
-          "TokenExpired",
-          "PermissionDenied"
-        ],
-        "content": "When faced with a \"repair\" intent and a clear signal of a specific failure mode or instability",
-        "effectiveness": 0.92,
-        "source_node_id": "node_b724da1de828e298"
-      },
-      {
-        "lesson_id": "cmm71kzq62eyoll36nu57frez",
-        "lesson_type": "positive",
-        "scenario": "success",
-        "signals": [
-          "APIVersionConflict",
-          "ContractBreak",
-          "BackwardCompat"
-        ],
-        "content": "When an agent identifies a specific, localized deviation or error within an otherwise functional system, a targeted",
-        "effectiveness": 0.91,
-        "source_node_id": "node_67502ceee2c314c1"
-      },
-      {
-        "lesson_id": "cmm718cuv2augll35xo7e2j0q",
-        "lesson_type": "positive",
-        "scenario": "success",
-        "signals": [
-          "AuthFailure",
-          "TokenExpired",
-          "PermissionDenied"
-        ],
-        "content": "When attempting a repair, success often stems from precisely identifying the specific deviation or error source and applying a",
-        "effectiveness": 0.9,
-        "source_node_id": "node_5c5069f62a680797"
-      }
-    ]
+    "applied_lessons": [],
+    "hub_lessons": []
   }
 }
