@@ -1,7 +1,7 @@
 {
   "last_run": {
-    "run_id": "run_1772377499551",
-    "created_at": "2026-03-01T15:04:59.572Z",
+    "run_id": "run_1772377793990",
+    "created_at": "2026-03-01T15:09:54.009Z",
     "parent_event_id": "evt_1770478341769",
     "selected_gene_id": null,
     "selected_capsule_id": "capsule_1770477654236",
@@ -22,7 +22,7 @@
     ],
     "mutation": {
       "type": "Mutation",
-      "id": "mut_1772377499549",
+      "id": "mut_1772377793988",
       "category": "repair",
       "trigger_signals": [
         "log_error",
@@ -34,7 +34,7 @@
       "expected_effect": "reduce runtime errors, increase stability, and lower failure rate",
       "risk_level": "low"
     },
-    "mutation_id": "mut_1772377499549",
+    "mutation_id": "mut_1772377793988",
     "personality_state": {
       "type": "PersonalityState",
       "rigor": 0.7,
@@ -53,7 +53,7 @@
     "reused_source_node": "node_eva",
     "reused_chain_id": null,
     "baseline_untracked": [],
-    "baseline_git_head": "855af7a416057d95639024903b7b1fc8882f41c2",
+    "baseline_git_head": "b6340a24f2d76ef53a8e3ada50cc76625d64c9ef",
     "blast_radius_estimate": {
       "files": 12,
       "lines": 960
