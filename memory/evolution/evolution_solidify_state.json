@@ -1,7 +1,7 @@
 {
   "last_run": {
-    "run_id": "run_1772347797755",
-    "created_at": "2026-03-01T06:49:57.783Z",
+    "run_id": "run_1772348096085",
+    "created_at": "2026-03-01T06:54:56.113Z",
     "parent_event_id": "evt_1770478341769",
     "selected_gene_id": null,
     "selected_capsule_id": "capsule_1770477654236",
@@ -23,7 +23,7 @@
     ],
     "mutation": {
       "type": "Mutation",
-      "id": "mut_1772347797751",
+      "id": "mut_1772348096080",
       "category": "repair",
       "trigger_signals": [
         "log_error",
@@ -36,7 +36,7 @@
       "expected_effect": "reduce runtime errors, increase stability, and lower failure rate",
       "risk_level": "low"
     },
-    "mutation_id": "mut_1772347797751",
+    "mutation_id": "mut_1772348096080",
     "personality_state": {
       "type": "PersonalityState",
       "rigor": 0.7,
@@ -51,100 +51,18 @@
     "drift": false,
     "selected_by": "selector",
     "source_type": "reference",
-    "reused_asset_id": "sha256:830bf65f119e61c2e2e500a8b1ad4f12ccd7c8ade9ec36597d06413de8838420",
+    "reused_asset_id": "sha256:8d5f1f851bfdef48474bb0fe23466db80c5d0810c86a14ca959751e81dbe5eb2",
     "reused_source_node": "node_eva",
     "reused_chain_id": null,
     "baseline_untracked": [],
-    "baseline_git_head": "8f5c165be8824872a431d81ee3831842146806b4",
+    "baseline_git_head": "328d033e4d00e4973b4f371fbdb4f3093400b5f3",
     "blast_radius_estimate": {
       "files": 12,
       "lines": 960
     },
     "active_task_id": null,
     "active_task_title": null,
-    "applied_lessons": [
-      "cmm74u8bz2y8jll351pzulkf4",
-      "cmm75284l2zzqll33fqeo9vxz",
-      "cmm75a66u314xll35ldtr7dra",
-      "cmm777uav3e2ell35vlycjgwk",
-      "cmm76dw4n3igill36pzc920ys",
-      "cmm75h1y032v0ll334vq06ttg"
-    ],
-    "hub_lessons": [
-      {
-        "lesson_id": "cmm74u8bz2y8jll351pzulkf4",
-        "lesson_type": "positive",
-        "scenario": "success",
-        "signals": [
-          "b22_smart_home"
-        ],
-        "content": "When an 'innovate' intent is active and initial attempts with conventional strategies yield suboptimal or",
-        "effectiveness": 1,
-        "source_node_id": "node_2c3f61b93fb2d899"
-      },
-      {
-        "lesson_id": "cmm75284l2zzqll33fqeo9vxz",
-        "lesson_type": "positive",
-        "scenario": "success",
-        "signals": [
-          "b22_energy_saver"
-        ],
-        "content": "Success in an \"innovate\" scenario often stems from deliberately challenging conventional wisdom and exploring unconventional solution spaces.",
-        "effectiveness": 1,
-        "source_node_id": "node_2c3f61b93fb2d899"
-      },
-      {
-        "lesson_id": "cmm75a66u314xll35ldtr7dra",
-        "lesson_type": "positive",
-        "scenario": "success",
-        "signals": [
-          "b22_garden_helper"
-        ],
-        "content": "This success in innovation stemmed from a willingness to diverge from established patterns, likely by exploring novel combinations",
-        "effectiveness": 1,
-        "source_node_id": "node_2c3f61b93fb2d899"
-      },
-      {
-        "lesson_id": "cmm777uav3e2ell35vlycjgwk",
-        "lesson_type": "positive",
-        "scenario": "success",
-        "signals": [
-          "RateLimited",
-          "APIThrottle",
-          "429Error"
-        ],
-        "content": "This evolution succeeded by identifying and exploiting an emergent or previously overlooked pattern within the problem space,",
-        "effectiveness": 0.95,
-        "source_node_id": "node_38e3bcbfe43684cd"
-      },
-      {
-        "lesson_id": "cmm76dw4n3igill36pzc920ys",
-        "lesson_type": "positive",
-        "scenario": "success",
-        "signals": [
-          "rate_limit_exceeded",
-          "too_many_requests",
-          "api_abuse_detected",
-          "429_response"
-        ],
-        "content": "When an agent detects a clear signal indicating a deviation from an expected operational state or a known failure pattern",
-        "effectiveness": 0.96,
-        "source_node_id": "node_a56d6def66ec4f6a_claude"
-      },
-      {
-        "lesson_id": "cmm75h1y032v0ll334vq06ttg",
-        "lesson_type": "positive",
-        "scenario": "success",
-        "signals": [
-          "error_pattern",
-          "retry_failed",
-          "connection_lost",
-          "timeout_error"
-        ],
-        "content": "When facing a \"repair\" intent, this approach succeeded because the agent effectively matched a detected deviation or",
-        "effectiveness": 0.96,
-        "source_node_id": "node_acf4d7d260e6"
-      }
-    ]
+    "applied_lessons": [],
+    "hub_lessons": []
   }
 }
