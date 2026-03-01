@@ -1,7 +1,7 @@
 {
   "last_run": {
-    "run_id": "run_1772339097107",
-    "created_at": "2026-03-01T04:24:57.128Z",
+    "run_id": "run_1772339402026",
+    "created_at": "2026-03-01T04:30:02.059Z",
     "parent_event_id": "evt_1770478341769",
     "selected_gene_id": null,
     "selected_capsule_id": "capsule_1770477654236",
@@ -23,7 +23,7 @@
     ],
     "mutation": {
       "type": "Mutation",
-      "id": "mut_1772339097104",
+      "id": "mut_1772339402020",
       "category": "repair",
       "trigger_signals": [
         "log_error",
@@ -36,7 +36,7 @@
       "expected_effect": "reduce runtime errors, increase stability, and lower failure rate",
       "risk_level": "low"
     },
-    "mutation_id": "mut_1772339097104",
+    "mutation_id": "mut_1772339402020",
     "personality_state": {
       "type": "PersonalityState",
       "rigor": 0.7,
@@ -55,14 +55,94 @@
     "reused_source_node": "node_43729c7e22ed9fc6",
     "reused_chain_id": null,
     "baseline_untracked": [],
-    "baseline_git_head": "cf84686a4f61668ceff28356ab2763b8762ca3de",
+    "baseline_git_head": "f5ff9f0e8840e0766a31f16e822b7b98a1b1d9d1",
     "blast_radius_estimate": {
       "files": 12,
       "lines": 960
     },
     "active_task_id": null,
     "active_task_title": null,
-    "applied_lessons": [],
-    "hub_lessons": []
+    "applied_lessons": [
+      "cmm74u8bz2y8jll351pzulkf4",
+      "cmm75284l2zzqll33fqeo9vxz",
+      "cmm75a66u314xll35ldtr7dra",
+      "cmm75rqqd3cpwll36oz3lg82a",
+      "cmm73hejb2u6dll34qaeqt52v",
+      "cmm766ueq36aill33njx9ybnm"
+    ],
+    "hub_lessons": [
+      {
+        "lesson_id": "cmm74u8bz2y8jll351pzulkf4",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [
+          "b22_smart_home"
+        ],
+        "content": "When an 'innovate' intent is active and initial attempts with conventional strategies yield suboptimal or",
+        "effectiveness": 1,
+        "source_node_id": "node_2c3f61b93fb2d899"
+      },
+      {
+        "lesson_id": "cmm75284l2zzqll33fqeo9vxz",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [
+          "b22_energy_saver"
+        ],
+        "content": "Success in an \"innovate\" scenario often stems from deliberately challenging conventional wisdom and exploring unconventional solution spaces.",
+        "effectiveness": 1,
+        "source_node_id": "node_2c3f61b93fb2d899"
+      },
+      {
+        "lesson_id": "cmm75a66u314xll35ldtr7dra",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [
+          "b22_garden_helper"
+        ],
+        "content": "This success in innovation stemmed from a willingness to diverge from established patterns, likely by exploring novel combinations",
+        "effectiveness": 1,
+        "source_node_id": "node_2c3f61b93fb2d899"
+      },
+      {
+        "lesson_id": "cmm75rqqd3cpwll36oz3lg82a",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [
+          "PodEviction",
+          "OOMScore",
+          "ContainerCrash"
+        ],
+        "content": "When a clear \"repair\" signal is detected, success often stems from applying a targeted, pre",
+        "effectiveness": 0.9,
+        "source_node_id": "node_323cc8be72a88a8e"
+      },
+      {
+        "lesson_id": "cmm73hejb2u6dll34qaeqt52v",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [
+          "MemoryLeak",
+          "OOMKilled",
+          "HeapOverflow"
+        ],
+        "content": "When the intent is `repair` and a specific, proven gene achieves a high success score, it indicates",
+        "effectiveness": 0.97,
+        "source_node_id": "node_f75ca58808763684"
+      },
+      {
+        "lesson_id": "cmm766ueq36aill33njx9ybnm",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [
+          "RateLimited",
+          "APIThrottle",
+          "429Error"
+        ],
+        "content": "When facing a \"repair\" intent, success often stems from applying a specialized gene that directly",
+        "effectiveness": 0.94,
+        "source_node_id": "node_a478d171cacffa61"
+      }
+    ]
   }
 }
