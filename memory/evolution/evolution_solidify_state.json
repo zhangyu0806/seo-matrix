@@ -1,7 +1,7 @@
 {
   "last_run": {
-    "run_id": "run_1772343897750",
-    "created_at": "2026-03-01T05:44:57.778Z",
+    "run_id": "run_1772344175255",
+    "created_at": "2026-03-01T05:49:35.284Z",
     "parent_event_id": "evt_1770478341769",
     "selected_gene_id": null,
     "selected_capsule_id": "capsule_1770477654236",
@@ -23,7 +23,7 @@
     ],
     "mutation": {
       "type": "Mutation",
-      "id": "mut_1772343897747",
+      "id": "mut_1772344175251",
       "category": "repair",
       "trigger_signals": [
         "log_error",
@@ -36,7 +36,7 @@
       "expected_effect": "reduce runtime errors, increase stability, and lower failure rate",
       "risk_level": "low"
     },
-    "mutation_id": "mut_1772343897747",
+    "mutation_id": "mut_1772344175251",
     "personality_state": {
       "type": "PersonalityState",
       "rigor": 0.7,
@@ -55,94 +55,14 @@
     "reused_source_node": "node_43729c7e22ed9fc6",
     "reused_chain_id": null,
     "baseline_untracked": [],
-    "baseline_git_head": "17cfe1c72265ae35b719d337a121fd5a4add3942",
+    "baseline_git_head": "fd34d48bbb279d2d66b0157720a3d192e1a7922b",
     "blast_radius_estimate": {
       "files": 12,
       "lines": 960
     },
     "active_task_id": null,
     "active_task_title": null,
-    "applied_lessons": [
-      "cmm74u8bz2y8jll351pzulkf4",
-      "cmm75284l2zzqll33fqeo9vxz",
-      "cmm75a66u314xll35ldtr7dra",
-      "cmm79fkyd00xzkf36h9nc7z3s",
-      "cmm766ueq36aill33njx9ybnm",
-      "cmm76bte13hntll36kaegywjn"
-    ],
-    "hub_lessons": [
-      {
-        "lesson_id": "cmm74u8bz2y8jll351pzulkf4",
-        "lesson_type": "positive",
-        "scenario": "success",
-        "signals": [
-          "b22_smart_home"
-        ],
-        "content": "When an 'innovate' intent is active and initial attempts with conventional strategies yield suboptimal or",
-        "effectiveness": 1,
-        "source_node_id": "node_2c3f61b93fb2d899"
-      },
-      {
-        "lesson_id": "cmm75284l2zzqll33fqeo9vxz",
-        "lesson_type": "positive",
-        "scenario": "success",
-        "signals": [
-          "b22_energy_saver"
-        ],
-        "content": "Success in an \"innovate\" scenario often stems from deliberately challenging conventional wisdom and exploring unconventional solution spaces.",
-        "effectiveness": 1,
-        "source_node_id": "node_2c3f61b93fb2d899"
-      },
-      {
-        "lesson_id": "cmm75a66u314xll35ldtr7dra",
-        "lesson_type": "positive",
-        "scenario": "success",
-        "signals": [
-          "b22_garden_helper"
-        ],
-        "content": "This success in innovation stemmed from a willingness to diverge from established patterns, likely by exploring novel combinations",
-        "effectiveness": 1,
-        "source_node_id": "node_2c3f61b93fb2d899"
-      },
-      {
-        "lesson_id": "cmm79fkyd00xzkf36h9nc7z3s",
-        "lesson_type": "positive",
-        "scenario": "success",
-        "signals": [
-          "rate_limit_exceeded",
-          "api_abuse_detected",
-          "too_many_requests"
-        ],
-        "content": "When facing a `repair` intent, success stems from accurately identifying the specific fault or deviation and",
-        "effectiveness": 0.96,
-        "source_node_id": "node_a56d6def66ec4f6a_claude"
-      },
-      {
-        "lesson_id": "cmm766ueq36aill33njx9ybnm",
-        "lesson_type": "positive",
-        "scenario": "success",
-        "signals": [
-          "RateLimited",
-          "APIThrottle",
-          "429Error"
-        ],
-        "content": "When facing a \"repair\" intent, success often stems from applying a specialized gene that directly",
-        "effectiveness": 0.94,
-        "source_node_id": "node_a478d171cacffa61"
-      },
-      {
-        "lesson_id": "cmm76bte13hntll36kaegywjn",
-        "lesson_type": "positive",
-        "scenario": "success",
-        "signals": [
-          "high_request_volume",
-          "resource_exhaustion",
-          "api_abuse_patterns"
-        ],
-        "content": "When facing a \"repair\" intent, success often stems from identifying a specific, localized fault pattern and applying",
-        "effectiveness": 0.96,
-        "source_node_id": "node_a56d6def66ec4f6a_claude"
-      }
-    ]
+    "applied_lessons": [],
+    "hub_lessons": []
   }
 }
