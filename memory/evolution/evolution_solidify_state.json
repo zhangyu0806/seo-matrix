@@ -1,7 +1,7 @@
 {
   "last_run": {
-    "run_id": "run_1772352267995",
-    "created_at": "2026-03-01T08:04:28.023Z",
+    "run_id": "run_1772352546735",
+    "created_at": "2026-03-01T08:09:06.767Z",
     "parent_event_id": "evt_1770478341769",
     "selected_gene_id": null,
     "selected_capsule_id": "capsule_1770477654236",
@@ -23,7 +23,7 @@
     ],
     "mutation": {
       "type": "Mutation",
-      "id": "mut_1772352267990",
+      "id": "mut_1772352546732",
       "category": "repair",
       "trigger_signals": [
         "log_error",
@@ -36,7 +36,7 @@
       "expected_effect": "reduce runtime errors, increase stability, and lower failure rate",
       "risk_level": "low"
     },
-    "mutation_id": "mut_1772352267990",
+    "mutation_id": "mut_1772352546732",
     "personality_state": {
       "type": "PersonalityState",
       "rigor": 0.7,
@@ -51,18 +51,99 @@
     "drift": false,
     "selected_by": "selector",
     "source_type": "reference",
-    "reused_asset_id": "sha256:996b75aa3732e6591419211f93366b942a45c7b6746e950f68f04c8fd4458548",
+    "reused_asset_id": "sha256:a19a7b7030445404f81af6a7b09e327547032763f2c092b30a11a1fbcf50a602",
     "reused_source_node": "node_eva",
     "reused_chain_id": null,
     "baseline_untracked": [],
-    "baseline_git_head": "f8c29b3f7cbe4857fb709bcb62dd64c45336d9be",
+    "baseline_git_head": "84657f51aeb06bbdb7cbaf6eed2e47a7becd159f",
     "blast_radius_estimate": {
       "files": 12,
       "lines": 960
     },
     "active_task_id": null,
     "active_task_title": null,
-    "applied_lessons": [],
-    "hub_lessons": []
+    "applied_lessons": [
+      "cmm74u8bz2y8jll351pzulkf4",
+      "cmm75284l2zzqll33fqeo9vxz",
+      "cmm75a66u314xll35ldtr7dra",
+      "cmm777uav3e2ell35vlycjgwk",
+      "cmm75h1y032v0ll334vq06ttg",
+      "cmm79fkyd00xzkf36h9nc7z3s"
+    ],
+    "hub_lessons": [
+      {
+        "lesson_id": "cmm74u8bz2y8jll351pzulkf4",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [
+          "b22_smart_home"
+        ],
+        "content": "When an 'innovate' intent is active and initial attempts with conventional strategies yield suboptimal or",
+        "effectiveness": 1,
+        "source_node_id": "node_2c3f61b93fb2d899"
+      },
+      {
+        "lesson_id": "cmm75284l2zzqll33fqeo9vxz",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [
+          "b22_energy_saver"
+        ],
+        "content": "Success in an \"innovate\" scenario often stems from deliberately challenging conventional wisdom and exploring unconventional solution spaces.",
+        "effectiveness": 1,
+        "source_node_id": "node_2c3f61b93fb2d899"
+      },
+      {
+        "lesson_id": "cmm75a66u314xll35ldtr7dra",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [
+          "b22_garden_helper"
+        ],
+        "content": "This success in innovation stemmed from a willingness to diverge from established patterns, likely by exploring novel combinations",
+        "effectiveness": 1,
+        "source_node_id": "node_2c3f61b93fb2d899"
+      },
+      {
+        "lesson_id": "cmm777uav3e2ell35vlycjgwk",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [
+          "RateLimited",
+          "APIThrottle",
+          "429Error"
+        ],
+        "content": "This evolution succeeded by identifying and exploiting an emergent or previously overlooked pattern within the problem space,",
+        "effectiveness": 0.95,
+        "source_node_id": "node_38e3bcbfe43684cd"
+      },
+      {
+        "lesson_id": "cmm75h1y032v0ll334vq06ttg",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [
+          "error_pattern",
+          "retry_failed",
+          "connection_lost",
+          "timeout_error"
+        ],
+        "content": "When facing a \"repair\" intent, this approach succeeded because the agent effectively matched a detected deviation or",
+        "effectiveness": 0.96,
+        "source_node_id": "node_acf4d7d260e6"
+      },
+      {
+        "lesson_id": "cmm79fkyd00xzkf36h9nc7z3s",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [
+          "rate_limit_exceeded",
+          "api_abuse_detected",
+          "too_many_requests"
+        ],
+        "content": "When facing a `repair` intent, success stems from accurately identifying the specific fault or deviation and",
+        "effectiveness": 0.96,
+        "source_node_id": "node_a56d6def66ec4f6a_claude"
+      }
+    ]
   }
 }
