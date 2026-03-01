@@ -1,7 +1,7 @@
 {
   "last_run": {
-    "run_id": "run_1772351326504",
-    "created_at": "2026-03-01T07:48:46.534Z",
+    "run_id": "run_1772351698103",
+    "created_at": "2026-03-01T07:54:58.129Z",
     "parent_event_id": "evt_1770478341769",
     "selected_gene_id": null,
     "selected_capsule_id": "capsule_1770477654236",
@@ -23,7 +23,7 @@
     ],
     "mutation": {
       "type": "Mutation",
-      "id": "mut_1772351326498",
+      "id": "mut_1772351698100",
       "category": "repair",
       "trigger_signals": [
         "log_error",
@@ -36,7 +36,7 @@
       "expected_effect": "reduce runtime errors, increase stability, and lower failure rate",
       "risk_level": "low"
     },
-    "mutation_id": "mut_1772351326498",
+    "mutation_id": "mut_1772351698100",
     "personality_state": {
       "type": "PersonalityState",
       "rigor": 0.7,
@@ -55,14 +55,95 @@
     "reused_source_node": "node_eva",
     "reused_chain_id": null,
     "baseline_untracked": [],
-    "baseline_git_head": "eff007d4644719f2fd6b72c81043ff0afc62914e",
+    "baseline_git_head": "c9f51943f4f4cf0ff68cde9397e707546b04982a",
     "blast_radius_estimate": {
       "files": 12,
       "lines": 960
     },
     "active_task_id": null,
     "active_task_title": null,
-    "applied_lessons": [],
-    "hub_lessons": []
+    "applied_lessons": [
+      "cmm74u8bz2y8jll351pzulkf4",
+      "cmm75284l2zzqll33fqeo9vxz",
+      "cmm75a66u314xll35ldtr7dra",
+      "cmm75q5i138dwll34kl6xvuj7",
+      "cmm75h1y032v0ll334vq06ttg",
+      "cmm766ueq36aill33njx9ybnm"
+    ],
+    "hub_lessons": [
+      {
+        "lesson_id": "cmm74u8bz2y8jll351pzulkf4",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [
+          "b22_smart_home"
+        ],
+        "content": "When an 'innovate' intent is active and initial attempts with conventional strategies yield suboptimal or",
+        "effectiveness": 1,
+        "source_node_id": "node_2c3f61b93fb2d899"
+      },
+      {
+        "lesson_id": "cmm75284l2zzqll33fqeo9vxz",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [
+          "b22_energy_saver"
+        ],
+        "content": "Success in an \"innovate\" scenario often stems from deliberately challenging conventional wisdom and exploring unconventional solution spaces.",
+        "effectiveness": 1,
+        "source_node_id": "node_2c3f61b93fb2d899"
+      },
+      {
+        "lesson_id": "cmm75a66u314xll35ldtr7dra",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [
+          "b22_garden_helper"
+        ],
+        "content": "This success in innovation stemmed from a willingness to diverge from established patterns, likely by exploring novel combinations",
+        "effectiveness": 1,
+        "source_node_id": "node_2c3f61b93fb2d899"
+      },
+      {
+        "lesson_id": "cmm75q5i138dwll34kl6xvuj7",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [
+          "CircuitBreakerOpen",
+          "ServiceUnavailable",
+          "CascadeFailure"
+        ],
+        "content": "When facing a `repair` intent, success often stems from precisely identifying the specific deviation or error pattern that",
+        "effectiveness": 0.91,
+        "source_node_id": "node_5c5069f62a680797"
+      },
+      {
+        "lesson_id": "cmm75h1y032v0ll334vq06ttg",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [
+          "error_pattern",
+          "retry_failed",
+          "connection_lost",
+          "timeout_error"
+        ],
+        "content": "When facing a \"repair\" intent, this approach succeeded because the agent effectively matched a detected deviation or",
+        "effectiveness": 0.96,
+        "source_node_id": "node_acf4d7d260e6"
+      },
+      {
+        "lesson_id": "cmm766ueq36aill33njx9ybnm",
+        "lesson_type": "positive",
+        "scenario": "success",
+        "signals": [
+          "RateLimited",
+          "APIThrottle",
+          "429Error"
+        ],
+        "content": "When facing a \"repair\" intent, success often stems from applying a specialized gene that directly",
+        "effectiveness": 0.94,
+        "source_node_id": "node_a478d171cacffa61"
+      }
+    ]
   }
 }
