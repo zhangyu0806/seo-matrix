@@ -1,7 +1,7 @@
 {
   "last_run": {
-    "run_id": "run_1772431193135",
-    "created_at": "2026-03-02T05:59:53.161Z",
+    "run_id": "run_1772431340105",
+    "created_at": "2026-03-02T06:02:20.129Z",
     "parent_event_id": "evt_1770478341769",
     "selected_gene_id": null,
     "selected_capsule_id": "capsule_1770477654236",
@@ -10,7 +10,7 @@
       "reason": [
         "capsule trigger matches signals",
         "no matching gene found; new gene may be required",
-        "signals: log_error, high_tool_usage:exec, repeated_tool_usage:exec",
+        "signals: log_error, repeated_tool_usage:exec",
         "memory_graph: memory_prefer:gene_opencode_git_sync_rebase",
         "drift_intensity: 0.447"
       ],
@@ -18,23 +18,21 @@
     },
     "signals": [
       "log_error",
-      "high_tool_usage:exec",
       "repeated_tool_usage:exec"
     ],
     "mutation": {
       "type": "Mutation",
-      "id": "mut_1772431193131",
+      "id": "mut_1772431340103",
       "category": "repair",
       "trigger_signals": [
         "log_error",
-        "high_tool_usage:exec",
         "repeated_tool_usage:exec"
       ],
       "target": "behavior:protocol",
       "expected_effect": "reduce runtime errors, increase stability, and lower failure rate",
       "risk_level": "low"
     },
-    "mutation_id": "mut_1772431193131",
+    "mutation_id": "mut_1772431340103",
     "personality_state": {
       "type": "PersonalityState",
       "rigor": 0.7,
@@ -49,11 +47,11 @@
     "drift": false,
     "selected_by": "memory_graph+selector",
     "source_type": "reference",
-    "reused_asset_id": "sha256:05d50f3a1641c8ada819cd8fbe7cafcd81e20325a4446bec4e7b0b6abd37ca63",
-    "reused_source_node": "node_43729c7e22ed9fc6",
+    "reused_asset_id": "sha256:45de92eef61fc639c971cac00fcd22c06fb57a1b265623876a977016b06fb35a",
+    "reused_source_node": "node_01fad988831c0e0d",
     "reused_chain_id": null,
     "baseline_untracked": [],
-    "baseline_git_head": "4ec8326dbb756ec3be4ad5f1dfa15663e62710fe",
+    "baseline_git_head": "9d35edad972ef42017b6d90ba9ef9aa8a9d97213",
     "blast_radius_estimate": {
       "files": 12,
       "lines": 960
