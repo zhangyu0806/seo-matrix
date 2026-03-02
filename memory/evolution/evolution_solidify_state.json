@@ -1,7 +1,7 @@
 {
   "last_run": {
-    "run_id": "run_1772424588103",
-    "created_at": "2026-03-02T04:09:48.133Z",
+    "run_id": "run_1772424801657",
+    "created_at": "2026-03-02T04:13:21.683Z",
     "parent_event_id": "evt_1770478341769",
     "selected_gene_id": null,
     "selected_capsule_id": "capsule_1770477654236",
@@ -10,7 +10,7 @@
       "reason": [
         "capsule trigger matches signals",
         "no matching gene found; new gene may be required",
-        "signals: log_error, high_tool_usage:exec, repeated_tool_usage:exec",
+        "signals: log_error, user_feature_request, high_tool_usage:exec, repeated_tool_usage:exec",
         "memory_graph: memory_prefer:gene_opencode_git_sync_rebase",
         "drift_intensity: 0.447"
       ],
@@ -18,15 +18,17 @@
     },
     "signals": [
       "log_error",
+      "user_feature_request",
       "high_tool_usage:exec",
       "repeated_tool_usage:exec"
     ],
     "mutation": {
       "type": "Mutation",
-      "id": "mut_1772424588101",
+      "id": "mut_1772424801655",
       "category": "repair",
       "trigger_signals": [
         "log_error",
+        "user_feature_request",
         "high_tool_usage:exec",
         "repeated_tool_usage:exec"
       ],
@@ -34,7 +36,7 @@
       "expected_effect": "reduce runtime errors, increase stability, and lower failure rate",
       "risk_level": "low"
     },
-    "mutation_id": "mut_1772424588101",
+    "mutation_id": "mut_1772424801655",
     "personality_state": {
       "type": "PersonalityState",
       "rigor": 0.7,
@@ -49,11 +51,11 @@
     "drift": false,
     "selected_by": "memory_graph+selector",
     "source_type": "reference",
-    "reused_asset_id": "sha256:6b3a91ee324d9b687e0ed073a860d68951102a04286f05b28307a85210b366a3",
-    "reused_source_node": "node_43729c7e22ed9fc6",
+    "reused_asset_id": "sha256:3a8a86bc3c4b18e92c6a2cb4cf99104a010c3fb4e9ef3e0a96f99089c2259128",
+    "reused_source_node": "node_eva",
     "reused_chain_id": null,
     "baseline_untracked": [],
-    "baseline_git_head": "8bff1b956fcb668a216a1941c4ad4c5023f99406",
+    "baseline_git_head": "d05380abbea8528fc6911de622d502f2026b1bde",
     "blast_radius_estimate": {
       "files": 12,
       "lines": 960
